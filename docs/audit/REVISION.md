@@ -8,7 +8,16 @@ This record includes repairs, proofs of previously compressed steps, improvement
 
 [Every finite simple automorphic loop is a group](../Proof.pdf) presents the proof verified in Lean as Theorem 1.1. The result is the original Theorem 1. The preprint now uses numbered results and proofs, section-based equation numbers, a worked example in Section 2 and a guide to the Lean modules in Appendix B. The introductory Lagrange property is a consequence by the cited reduction of Chein, Kinyon, Rajah and Vojtěchovský. The formal statement concerns Kinyon's conjecture itself.
 
-The final review clarified three points. The simultaneous right translation of odd order is constructed in even order with nontrivial inversion. In Example 2.6 the special feature is the odd prime order of the product of the two displacements. In Section 8 the common kernel belongs to the sums $D(a,b)+D(b,a)$. No change to the formal theorem or its proof was needed.
+The simultaneous right translation of odd order is constructed in even order with nontrivial inversion. In Example 2.6 the special feature is the odd prime order of the product of the two displacements. The common kernel in the exponent-two argument belongs to the sums $D(a,b)+D(b,a)$.
+
+The reading revision preserves the theorem and the Lean proof. These page numbers refer to the 28-page main preprint.
+
+- **Pages 9–12.** Table 1 collects the notation. The calculation in $A_5$ continues Example 2.6 and shows why multiplying $u$ by its commuting conjugate leaves a right translation. Formula (5.4) distinguishes $b$ from $u(c)$ and recovers $u^2$ from the point $x_u$.
+- **Pages 13–15.** The goal is to find a common fixed point of the translation squares. In Lemma 6.1 the permutation $\rho_i$ is the inverse of the one used in the formal proof. In Lemma 6.5 the set $Z_t$ is itself an abelian subgroup because its members commute. The radical of $Y$ is characteristic in $Y$, which supplies the normality needed in $H$.
+- **Pages 16–18.** Theorem 6.6 makes the second conjugate of $u$ by $L_c$ equal to $u$. Lemma 7.1 uses this simplification and retains the name $\xi$ from Lemma 6.1. In Proposition 7.5 the rotation can vary with the test point. In Proposition 7.7 a single right translation works for every loop involution.
+- **Pages 19–26.** The former Section 8 is now Appendix A. It explains the two common-kernel arguments before the operator calculations. The common kernel of the commutators is invariant under the original operators, which commute on that subspace. The letter $e$ always denotes the loop identity, $q$ is the fourth vector in $E$, and $\sigma_{a,b}$ denotes the line mapping. The auxiliary group law is cited as Theorem 6.2 of Jedlička, Kinyon and Vojtěchovský. Its proof remains in [Diamond.lean](../../Palomar/Diamond.lean).
+
+The sections below refer to the earlier local descent manuscript.
 
 ## Sections 1 and 2
 

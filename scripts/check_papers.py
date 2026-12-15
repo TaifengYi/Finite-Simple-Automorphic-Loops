@@ -93,10 +93,21 @@ def check_sources(name: str, tex: str) -> list[str]:
                     f"Missing or misordered manuscript items matching {pattern}")
         check_appendix(tex)
     elif name == "Proof":
-        tags = [l + str(n) for l, m in zip("RICEA", [4, 5, 9, 14, 7], strict=True)
+        tags = [l + str(n) for l, m in zip("RICE", [4, 5, 9, 14], strict=True)
                 for n in range(1, m + 1)]
-        require(re.findall(r"\\label\{form:([RICEA]\d+)\}", tex) == tags,
+        require(re.findall(r"\\label\{form:([^}]+)\}", tex) == tags,
                 "Missing or misordered equation labels in Proof.tex")
+        markers = [
+            r"\label{base:A5}", r"\label{sec:inner}", r"\label{tab:notation}",
+            r"\label{inner:orbit-square}", r"\label{sec:square}",
+            r"\label{squares:translations}", r"\label{sec:coprime}",
+            r"\begin{proof}[Proof of Theorem~\ref{thm:main}]", r"\appendix",
+            r"\label{sec:two}", r"\label{two:kernel}", r"\label{two:exponent}",
+            r"\label{sec:lean}", r"\begin{thebibliography}",
+        ]
+        positions = [tex.find(marker) for marker in markers]
+        require(min(positions) >= 0 and positions == sorted(positions),
+                "Check the example, notation table, main proof and appendices")
         require(all(tex.count(k) == 1 for k in (
             r"\author{Yi Taifeng}", r"\begin{abstract}", r"\end{abstract}",
             r"\begin{theorem}[Kinyon's conjecture]\label{thm:main}",
@@ -113,7 +124,7 @@ def check_sources(name: str, tex: str) -> list[str]:
             f"Title\n{title}\n\nAuthors\nYi Taifeng\n\nAbstract\n{abstract}\n\n"
         ), "Inconsistent preprint metadata")
         results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
-        require(len(results) == tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 47,
+        require(len(results) == tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 43,
                 "Check the number of statements and proofs in the preprint")
         labels = re.findall(r"\\label\{([^}]+)\}", tex)
         targets = set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", tex))
@@ -145,6 +156,10 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
         require("Theorem 1.1" in pages[0] and "Proof of Theorem 1.1" in text
                 and f"{len(pages)} pages." in (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8"),
                 "Main theorem, proof or page count does not match the preprint metadata")
+        require(0 < text.find("Table 1. Notation") < text.find("Theorem 6.6.")
+                < text.find("Proof of Theorem 1.1") < text.find("Appendix A. The case")
+                < text.find("Appendix B. The formal proof"),
+                "Check the order of the preprint's main results and appendices")
     require(text.count("AI declaration.") == 1 and "AI declaration." in pages[-1]
             and "Checking the Lean proof" in pages[-1] and DISCLOSURE in " ".join(pages[-1].split()),
             f"Check the declaration and instructions on the last page of {pdf.name}")

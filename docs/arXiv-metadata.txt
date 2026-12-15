@@ -14,7 +14,7 @@ MSC 2020
 20N05 (Primary), 20B15, 20D20 (Secondary)
 
 Suggested comments
-30 pages. Includes a guide to the Lean 4 formalization and instructions for checking the proof.
+28 pages. Includes a guide to the Lean 4 formalization and instructions for checking the proof.
 
 TeX file
 Proof.tex
