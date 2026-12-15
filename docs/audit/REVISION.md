@@ -4,6 +4,12 @@ The page references are to the 60-page source identified in the [audit](../MANUS
 
 This record includes repairs, proofs of previously compressed steps, improvements to bounds and changes to references. Only some entries are errors. The names of the Lean results and the distinction between the two proofs are given in the [audit](../MANUSCRIPT.md). The case analysis here uses external structure results as identified in the article and its Appendix C.
 
+## Main preprint
+
+[Every finite simple automorphic loop is a group](../Proof.pdf) presents the proof verified in Lean as Theorem 1.1. The result is the original Theorem 1. The preprint now uses numbered results and proofs, section-based equation numbers, a worked example in Section 2 and a guide to the Lean modules in Appendix B. The introductory Lagrange property is a consequence by the cited reduction of Chein, Kinyon, Rajah and Vojtěchovský. The formal statement concerns Kinyon's conjecture itself.
+
+The final review clarified three points. The simultaneous right translation of odd order is constructed in even order with nontrivial inversion. In Example 2.6 the special feature is the odd prime order of the product of the two displacements. In Section 8 the common kernel belongs to the sums $D(a,b)+D(b,a)$. No change to the formal theorem or its proof was needed.
+
 ## Sections 1 and 2
 
 - **Pages 1–2.** Define inner mappings and simplicity before stating the theorem. A nontrivial solvable simple loop is cyclic of prime order. The published exclusion used is for orders strictly below 2,500. The larger bound strictly below 4,096 is reported in [32, Proposition 3.9, p. 154] on the basis of unpublished computations. The example of disjoint two-element subsets concerns permutations induced by permutations of at least four letters. On four letters complementation itself sends each pair to a disjoint pair, so the restriction matters.

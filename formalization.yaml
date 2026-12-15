@@ -30,8 +30,8 @@ sources:
       This proof develops its inversion and centralizer arguments, then
       uses a different proof in even order. The supplementary library
       formalizes selected results from the original local descent proof.
-      The edited version is docs/LocalDescent.pdf. A separate article
-      following the Lean proof is docs/Proof.pdf.
+      The main preprint docs/Proof.pdf presents the proof verified in Lean.
+      The revision of the earlier argument is archived as docs/LocalDescent.pdf.
   - title: "Searching for small simple automorphic loops"
     authors: ["K. W. Johnson", "M. K. Kinyon", "G. P. Nagy", "P. Vojtěchovský"]
     type: "paper"

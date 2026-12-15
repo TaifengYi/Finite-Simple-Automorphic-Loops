@@ -7,7 +7,7 @@ The source is Yi Taifeng, *Finite simple automorphic loops and local descent*, t
 | [Revised manuscript](LocalDescent.pdf) · [LaTeX](LocalDescent.tex) | Full local descent argument with corrected examples, cross-references and appendices |
 | [Revision note](Errata.pdf) · [LaTeX](Errata.tex) | Four-page summary of changes and checks |
 | [Revision record by section](audit/REVISION.md) | Details of each mathematical repair, added justification and source discrepancy |
-| [Proof companion](Proof.pdf) · [LaTeX](Proof.tex) | The separate, classification-free proof of Theorem 1 verified by Lean |
+| [Main preprint](Proof.pdf) · [LaTeX](Proof.tex) | Theorem 1.1 gives the classification-free proof of the original Theorem 1 verified in Lean |
 
 The Lean theorem proves Theorem 1 by a different argument. It does not establish every intermediate claim in the original proof. The manuscript review and the separate numerical replays found the issues below. No issue identified so far invalidates Theorem 1. This assessment does not certify the external classification results or tables cited in the manuscript.
 

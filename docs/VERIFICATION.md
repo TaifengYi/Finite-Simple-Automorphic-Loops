@@ -137,14 +137,16 @@ To compare the finite group sources with an existing AxiomMath/CFSG checkout con
 
 ## Papers and numerical checks
 
-The editable sources are [the Lean proof article](Proof.tex), [the local descent manuscript](LocalDescent.tex) and [the correction note](Errata.tex), each with a matching PDF in this directory. From the repository root run
+The [main preprint](Proof.pdf) has a single self-contained [LaTeX source](Proof.tex). The earlier [local descent manuscript](LocalDescent.tex) and the [correction note](Errata.tex) are retained for reference. From the repository root run
 
 ```sh
 python3 scripts/check_papers.py --readback --build
 python3 scripts/check_audit.py
 ```
 
-- The [paper check](../scripts/check_papers.py) checks the numbered items and table data against the GAP inputs. With `--readback` it reads the supplied PDFs with Poppler's `pdftotext`. With `--build` it runs pdfLaTeX three times per paper in a temporary directory with shell escape disabled, checks references, formatting warnings and code extraction, and verifies that the instructions and AI declaration appear on the last page. Add `--output new-directory` to keep the PDFs. The local run used TeX Live 2025 with AMS, mathpazo, TikZ, booktabs, microtype, titlesec, upquote and the other packages in the preambles, and Poppler 25.03.0. Font and package versions can change the PDF bytes.
+To make an archive with only `Proof.tex`, add `--arxiv-source Kinyon-arXiv-source.tar.gz` to the first command. Choose a path that does not already exist. This is a local packaging step. The bibliography is part of the source and no BibTeX run is required. The [suggested arXiv metadata](arXiv-metadata.txt) is separate. The paper checker compares its title, author and abstract with the TeX file, and its page count with the PDF when PDF checks are enabled. To compile just the preprint, copy `docs/Proof.tex` to an empty directory and run `pdflatex -no-shell-escape -halt-on-error Proof.tex` three times there.
+
+- The [paper check](../scripts/check_papers.py) checks the main preprint's numbering, references, statement and proof counts, bibliography and source digest. It checks the earlier manuscript's numbered items and compares its table data with the GAP inputs. With `--readback` it reads the supplied PDFs with Poppler's `pdftotext`. With `--build` it runs pdfLaTeX three times per paper in a temporary directory with shell escape disabled, checks references, formatting warnings and code extraction, and verifies that the instructions and AI declaration appear on the last page. Add `--output new-directory` to keep the PDFs. The local run used TeX Live 2025 with amsart, Latin Modern, mathtools, booktabs, microtype, upquote and the other packages in the preambles, including mathpazo, TikZ and titlesec for the earlier documents, and Poppler 25.03.0. Font and package versions can change the PDF bytes.
 - The [audit script](../scripts/check_audit.py) replays four GAP scripts and two Python calculations. GAP 4.14.0 with CTblLib 1.3.11 reproduced all six stored transcripts together with Python. Use `GAP=/path/to/gap` to select a specific GAP executable. The [reconstructed companion](audit/Automorphic_Loops_Certificates.g) covers all 18 rows of Table 6 and all 13 non-order witnesses. The table inputs, computational evidence and [correction record](audit/REVISION.md) can be read separately. These replays do not check every argument or reference in the paper.
 
 ## Scope of registry preparation
