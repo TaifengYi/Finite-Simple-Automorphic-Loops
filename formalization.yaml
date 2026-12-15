@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Every finite simple automorphic loop is a group"
+  description: >-
+    A loop is automorphic when every element of its multiplication group
+    fixing the identity preserves multiplication. The theorem proves that
+    every finite simple automorphic loop admits a group structure with the
+    original multiplication and identity. The proof treats even order by
+    studying translations at involutions and odd order by applying
+    Glauberman's Z* theorem and the Feit–Thompson theorem. It requires no
+    classification of the finite simple groups.
+  authors: ["Yi Taifeng"]
+  responsible_maintainers: ["Yi Taifeng"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20N05", "20B15", "20D20", "68V20"]
+
+sources:
+  - title: "Finite simple automorphic loops and local descent"
+    authors: ["Yi Taifeng"]
+    type: "paper"
+    id: "60-page manuscript, SHA-256 3583950b2aa879a3d8fd7142352ae96eb8ab22865310ec92226e43699b5b2e45"
+    location: "Theorem 1, page 1"
+    relationship: "independently-proves"
+    note: >-
+      The statement and starting point are from the supplied manuscript.
+      This proof develops its inversion and centralizer arguments, then
+      uses a different proof in even order. The supplementary library
+      formalizes selected results from the original local descent proof.
+      The edited version is docs/LocalDescent.pdf. A separate article
+      following the Lean proof is docs/Proof.pdf.
+  - title: "Searching for small simple automorphic loops"
+    authors: ["K. W. Johnson", "M. K. Kinyon", "G. P. Nagy", "P. Vojtěchovský"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1006.3886"
+    location: "Problem 1.4"
+    relationship: "background"
+  - title: "Automorphic loops and their associated permutation groups"
+    authors: ["M. Kinyon"]
+    type: "other"
+    id: "LMS Symposium, Durham, 21 July 2015, lecture slides"
+    location: "Slide 25"
+    relationship: "background"
+  - title: "The structure of commutative automorphic loops"
+    authors: ["P. Jedlička", "M. K. Kinyon", "P. Vojtěchovský"]
+    type: "paper"
+    id: "https://arxiv.org/abs/0810.1065"
+    location: "Section 6"
+    relationship: "adapts"
+    note: "Auxiliary elementary abelian group in the exponent-two case."
+  - title: "The structure of automorphic loops"
+    authors: ["M. Kinyon", "K. Kunen", "J. D. Phillips", "P. Vojtěchovský"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1210.1642"
+    location: "Inversion, odd order and multiplication groups"
+    relationship: "background"
+  - title: "Solvability of commutative automorphic loops"
+    authors: ["A. Grishkov", "M. Kinyon", "G. P. Nagy"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1111.7138"
+    relationship: "background"
+    note: "The main proof proves the required exponent-two case directly."
+
+related_formalizations:
+  - id: "https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0"
+    relationship: "adapts"
+    note: >-
+      Selected Lean proofs of Baer–Suzuki, Glauberman's Z* theorem and
+      Feit–Thompson and their dependencies, ported to this toolchain.
+  - id: "https://github.com/Qiuzhen-CFSG/CFSG/tree/96b2a02085dc678f3e0a97b334c31ada599c55fd"
+    relationship: "builds-on"
+    note: "Supporting group theory through the copy distributed with AxiomMath/CFSG."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT 6.3 Astra"]
+      framework: "Codex"
+      tool_setup: >-
+        Lean 4 and Lake, with parallel work on individual proof components
+        and manuscript checks. The author reports access to Visual Studio
+        Code, Wolfram Alpha and Exa. Separate numerical checks use GAP
+        and Python and are outside the Lean proof.
+      prompting_notes: >-
+        Formalize the manuscript's result unconditionally in Lean, prepare
+        a Palomar comparison, and retain a record of manuscript errors.
+  notes: >-
+    GPT 6.3 Astra had access to Visual Studio Code, Wolfram Alpha and Exa.
+    GPT 6.3 Astra assisted substantially in Lean formalization, proof and
+    manuscript writing. The author takes full responsibility for its contents.
+
+status:
+  scope: >-
+    The proof in Solution and its complete dependency closure. The separate
+    Challenge module contains the single deliberate statement hole for
+    Comparator. It is excluded from the proof and the counts below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Palomar.finite_simple_automorphic_loop_is_group"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The theorem includes the one-point loop. The statement spells out
+    subloops by closure under multiplication and both divisions, and
+    normality by invariance under the identity stabilizer. The proof
+    replaces the manuscript's classification and numerical searches.
+    The separate audit states the scope of the comparison with the manuscript.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Parallel agents checked proof components and reviewed sections of the
+    manuscript. See docs/MANUSCRIPT.md for qualifications and independent
+    calculations. The proof and independent statement passed local
+    comparison and six kernel checks. See docs/VERIFICATION.md.
+    No human peer review or Palomar review is claimed.
+alignment:
+  namespace: "Palomar"
+  statements:
+    - source: "Yi Taifeng, Theorem 1"
+      lean: "Palomar.finite_simple_automorphic_loop_is_group"
+      module: "Solution"
+      status: "proved"
+      note: "The group structure is on the same type, with the given unit and multiplication."

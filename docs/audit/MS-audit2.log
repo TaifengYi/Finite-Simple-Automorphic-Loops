@@ -1,0 +1,11 @@
+GAP 4.14.0 CTblLib 1.3.11
+p. 22 two A4 classes and disjointness check passed
+p. 23 PSL3(4) subfield index = 120
+L3(4).2_1 outer involution class sizes [ 280 ]
+L3(4).2_2 outer involution class sizes [ 120 ]
+L3(4).2_3 outer involution class sizes [ 336 ]
+U4(2).2 outer involution class sizes [ 36, 540 ]
+Sz(8) order 4 classes [ 3, 4 ] nonreal [ 3, 4 ] inverses [ 4, 3 ]
+Sz(32) order 4 classes [ 3, 4 ] nonreal [ 3, 4 ] inverses [ 4, 3 ]
+S4(8) order 4 classes [ 7, 8 ] nonreal [  ] inverses [  ]
+All checks passed

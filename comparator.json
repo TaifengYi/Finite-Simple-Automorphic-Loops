@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Palomar.finite_simple_automorphic_loop_is_group"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

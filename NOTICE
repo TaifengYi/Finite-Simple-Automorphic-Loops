@@ -1,0 +1,13 @@
+Every finite simple automorphic loop is a group
+Copyright 2026 Yi Taifeng
+
+This distribution includes selected Lean source files from AxiomMath/CFSG
+at commit b74053fde8c09f763d5537cedc5270ef8a8676b0, released under the
+Apache License, Version 2.0. These include material from Qiuzhen-CFSG/CFSG
+by Tianjiao Nie and contributors, at commit
+96b2a02085dc678f3e0a97b334c31ada599c55fd, as ported by AxiomMath.
+
+Third-party copyrights remain with the respective contributors.
+The original licenses are in vendor/LICENSE and
+vendor/CFSG/ThirdParty/QiuzhenCFSG/LICENSE. See vendor/PROVENANCE.md
+for source locations, the scope of the copy and the local changes.

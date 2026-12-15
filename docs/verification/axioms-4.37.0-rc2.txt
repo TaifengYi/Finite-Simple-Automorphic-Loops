@@ -1,0 +1,68 @@
+Checked 1866 sources. Statement texts match. Only Challenge has a hole.
+Lean source SHA-256 8dc5d4280a6dd4d7086255f6d01d8de0684abb41c18a7313165dd4aa62f3a325
+Lean source and build configuration SHA-256 a9623d860ab3b114e9632aee97d78bd1c4d8ec2fab5111dc331b874fcf22a87d
+Pinned Mathlib 6111d4cc08ee82f5ff37ea57ea1340cbbdfad446
+$ lake build Solution Challenge Supplement
+Build completed successfully (12511 jobs).
+Checked all 9 dependency revisions and tracked files.
+$ lake env lean --version
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Project leanprover/lean4:v4.37.0-rc2  / Mathlib leanprover/lean4:v4.37.0-rc2
+Solution import closure SHA-256 44df492e7c448dab0209a91183c772c82b9b44a3143fef3ff3bbf740f69fd2cd
+Lean parsed 1866 headers. Solution reaches 1759 local modules including 1692 group proof modules. Supplement adds 106.
+$ lake env lean --stdin
+'Palomar.finite_simple_automorphic_loop_is_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.kinyon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.isGroup_of_finite_simple_automorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.associative_of_finite_simple_automorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.associative_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.associative_of_exponent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.simple_iff_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFSG.BaerSuzuki.baer_suzuki_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFSG.ZStar.glauberman_zStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFSG.FeitThompson.isSolvable_of_odd_natCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 declarations passed the axiom check.
+$ lake env lean --stdin
+'Palomar.Loop.fixed_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Diagonal.FourCoset.centralize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Diagonal.no_four_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Diagonal.full_diagonal_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Diagonal.SplitsFour.no_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Diagonal.nonconstant_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.outer_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.almost_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.LocalAction.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.LocalAction.strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.LocalAction.strict_descent_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.OrbitData.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.OrbitData.not_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.OrbitData.not_psl2_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.ClassAction.power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Loop.ClassAction.product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Character.stabilizer_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Character.not_prime_of_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.no_special_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.lift_inner_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.representative_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.fieldAction_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.subgeometry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.field_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.centralizer_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.field_order_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.fixed_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.norm_scalar_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.span_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.fixed_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.semilinear_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.Manuscript.lang_solution_fixed' depends on axioms: [propext]
+All 33 declarations passed the axiom check.
+
+$ python3 scripts/check_statement.py
+Project-free environment rejected import Solution
+Project-free environment rejected import Palomar.Basic
+Project-free environment rejected import Challenge
+The isolated and Lake-built Challenge exports are byte-identical.
+Bytes 2506062
+SHA-256 e81101178f6fc34d529dfc1ab4c67c1e28e9f8bfec81bcb1555f236659b5e0ae
+A third export differs only in 3 module name fields.

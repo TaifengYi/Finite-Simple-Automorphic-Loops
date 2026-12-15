@@ -1,0 +1,7 @@
+G2    each nontrivial sign retains four roots
+F4    middle B2 has eight roots, including either end choice at q=8
+D4    highest-root perpendicular system consists of three outer A1 factors
+E6    A5 retains 30 roots, coroot sign retains 32, graph fixes 24 of 72
+E6    20 grade-one roots have unique complementary partners, none graph mates
+E7    (centralizer root count, Weyl orbit size) [(56, 36), (62, 63), (72, 28)]
+E7    for each of the 126 choices, all perpendicular signs retain exactly ±alpha

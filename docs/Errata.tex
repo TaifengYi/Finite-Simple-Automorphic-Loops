@@ -1,0 +1,278 @@
+% Copyright 2026 Yi Taifeng. This companion is distributed under Apache-2.0.
+% Standalone LaTeX source. Compile three times with pdflatex to resolve links.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{132F3B}
+\definecolor{accent}{HTML}{075E62}
+\definecolor{muted}{HTML}{3E555D}
+\definecolor{rulecolor}{HTML}{8BA9AD}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Corrections and checks for the local descent manuscript},
+  pdfauthor={Yi Taifeng},pdfsubject={Revision note for Finite simple automorphic loops and local descent},
+  pdfkeywords={automorphic loops, primitivity, involutions, Lean 4}]{hyperref}
+\usepackage{bookmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.5pt plus .5pt minus .2pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.025}
+\frenchspacing
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Finite simple automorphic loops and local descent}
+\fancyhead[R]{\sffamily\small\color{muted}Yi Taifeng}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[R]{\sffamily\small\color{accent}\bfseries\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.8em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{accent}}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ink}}{}{0em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .8ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .7ex}{.8ex}
+\titlespacing*{\subsubsection}{0pt}{1.7ex plus .6ex}{.5ex}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\newcommand{\thm}[1]{\par\medskip\noindent{\sffamily\bfseries\color{accent}#1.}\enspace\ignorespaces}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\thinrule}{\par\noindent\textcolor{rulecolor}{\rule{\linewidth}{.55pt}}\par}
+\newcommand{\route}[2]{\noindent\hyperref[#1]{\textsf{#2}}\hfill\textsf{\pageref{#1}}\par\smallskip}
+
+\usepackage{upquote}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Corrections to the manuscript}{title}
+\noindent{\sffamily\small\bfseries\color{accent}YI TAIFENG\hfill MANUSCRIPT REVIEW\quad 1\,/\,4}
+\thinrule
+\vspace{2mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Corrections and checks for the\\local descent manuscript\par}
+\medskip
+\noindent Page numbers here refer to the original 60-page version of \emph{Finite simple automorphic
+loops and local descent}. Theorem~1 retains its statement. The Lean formalization
+proves it by a different route, without the classification or the numerical
+tables. The changes below are incorporated in \lean{LocalDescent.pdf}.
+
+\subsection*{Page 3\quad Specify the determinant of the block}
+\noindent Matrices in $\mathrm{SL}(V_2)$, extended by
+the identity on $V_3$, induce all of $\mathrm{Inn}(K)$.
+
+An arbitrary invertible block need not give an element of the projective
+special linear group. Over $\mathbb F_{11}$ take $A=\operatorname{diag}(2,1)$.
+For $c\ne0$ the determinant of $c\operatorname{diag}(A,I_3)$ is $2c^5$,
+which is $2$ or $-2$. Neither is one. The determinant-one blocks suffice
+because $\mathrm{SL}_2(q)$ maps onto $K=\mathrm{PSL}_2(q)$.
+Also $z=\operatorname{diag}(-I_2,I_3)$ has trace one. Taking traces of
+$gzg^{-1}=cz$ gives $c=1$. In odd characteristic the off-diagonal blocks
+of $g$ vanish.
+
+\subsection*{Page 25\quad Separate agreement from nontriviality}
+\noindent Since $u^8=(u^4)^2=u^2$ for every
+$u\in\mathbb F_4$, the two maps agree entrywise on the entire finite block.
+For $\omega\in\mathbb F_4\setminus\mathbb F_2$ the common action sends the class of
+$I+\omega E_{34}$ to the distinct class of $I+\omega^2 E_{34}$.
+
+The single transvection detects nontriviality. The uniform identity proves
+independence of the representative. Equality of the projective transvections
+would imply equality of their parameters by comparing diagonal entries first.
+
+\subsection*{Page 50\quad Give the field case of \texorpdfstring{$\mathrm{PSL}_3(4)$}{PSL3(4)} a separate row}
+\noindent Table~4 now refers $(n,q)=(3,4)$ to Table~3 on page~10 and the end of
+paragraph~11 on page~15. The comparison $\gcd(3,s^2-1)<s^2-s+1$ holds for
+$s\ge3$. Both sides are three at $s=2$.
+
+The index is exactly 120. If squaring entries fixes the projective class of
+$g\in\mathrm{SL}_3(4)$, write $\sigma(g)=gz$ with $z$ central.
+Then $\sigma(z)=z^2$, so $gz^{-1}$ is fixed and has entries in
+$\mathbb F_2$. Conversely, the subfield group maps injectively into the fixed
+subgroup. Its order is $168$, and $20\,160/168=120$.
+
+\subsection*{Page 57\quad Supply the Appendix D program}
+\noindent The cited program was missing from the files supplied with the manuscript. The reconstructed
+program checks all 18 rows of Table~6 and every test in Appendix~D. Its transcript
+and a separate numerical replay accompany it in the same folder.\par
+\smallskip\noindent{\small\lean{docs/audit/Automorphic_Loops_Certificates.g}}
+\vfill
+\thinrule
+\noindent{\sffamily\footnotesize\color{muted}Source PDF SHA-256}\par
+\noindent{\small\lean{3583950b2aa879a3d8fd7142352ae96eb8ab22865310ec92226e43699b5b2e45}}
+
+\clearpage
+\markboth{Strengthened results and proof details}{}
+\pdfbookmark[1]{Strengthened results and proof details}{details}
+\noindent{\sffamily\bfseries\Large\color{ink}Strengthened results and proof details\par}
+
+\subsection*{Pages 7--8\quad Fourth powers in an automorphism coset}
+The published \href{https://doi.org/10.1142/S0218196721920028}{correction}
+to Bors's exponent list concerns $20$. The conclusion needed for exponent $4$
+is unchanged. See Bors and Shalev,
+\href{https://doi.org/10.4171/JCA/51}{p.~99 after Theorem~1.13}.
+The Lean supplement proves Lemma~3 and also shows directly that for any
+finite nonabelian simple group $T$ and any $\alpha\in\mathrm{Aut}(T)$,
+\[
+ \exists x\in T,\qquad(\operatorname{inn}(x)\alpha)^4\ne\alpha^4 .
+\]
+This proof uses Baer--Suzuki and transfer. It handles the case of outer
+$\alpha^2$ and avoids the computation cited in the original proof. See
+\lean{docs/DISPLACEMENT.md}.
+
+\subsection*{Pages 12 and 14\quad Normalize the semilinear lift}
+Let $\sigma$ be an involution of a finite field and $M$ invertible. From
+$MM^\sigma=\nu I$ we obtain $M^\sigma M=\nu I$ by conjugating, and
+$M^\sigma M=\nu^\sigma I$ by applying $\sigma$. Thus $\nu$ is in the fixed
+field. By norm surjectivity choose $a$ with $aa^\sigma=\nu^{-1}$ and put
+$A=aM$. Then $u(v)=Av^\sigma$ satisfies $u^2=1$. For
+$\omega^\sigma\ne\omega$ the vectors $v+u(v)$ and
+$\omega v+\omega^\sigma u(v)$ are fixed. Their span contains
+$(\omega^\sigma-\omega)v$. Choosing a basis from the fixed vectors gives
+an invertible $X$ with $AX^\sigma=X$. The argument includes characteristic two.
+
+\subsection*{Page 16\quad Separate a source discrepancy from the calculation}
+The order error for $\mathrm{Fi}_{24}'$ occurs in reference~[27],
+Table~1. The manuscript itself flags the discrepancy and uses the correct
+order $2^{21}3^{16}5^2 7^3\cdot11\cdot13\cdot17\cdot23\cdot29$ in the indices.
+
+\subsection*{Pages 18--23\quad The identity orbit is already simple}
+In Theorem~5 the centralizer acts on a quotient of the fixed subloop.
+The $K$-orbit of its identity $j$ gives a subloop $\mathcal O$.
+Its setwise stabilizer in the image of the centralizer acts
+faithfully on $\mathcal O$. The multiplication group
+$M=\mathrm{Mlt}(\mathcal O)$ is normal in this stabilizer and contains $K$.
+Pass to a nontrivial simple quotient $\pi$. The group
+$\langle M,j\rangle\le\mathrm{Aut}(K)$ acts on this quotient, since
+conjugation by $j$ gives loop inversion and preserves the fibers. This
+works even if $j$ is outside the image of the centralizer.
+
+Every nontrivial normal subgroup of $\langle M,j\rangle$ contains $K$.
+Such a kernel would make the quotient a single point by transitivity of $K$.
+Hence the second action is faithful too.
+
+Now $\pi(u)=\pi(v)$ puts $L_uL_v^{-1}$ in that kernel. Hence
+$L_u=L_v$ and $u=v$. This proves the exact formula
+$|Q_0|=[K:C_K(j)]$. The same improvement holds after projection to a
+nonabelian simple factor in Lemma~6. In \S5.2 the resulting loop has order~$120$.
+
+\clearpage
+\markboth{Centralizers and the family arguments}{}
+\pdfbookmark[1]{Centralizers and the family arguments}{family}
+\noindent{\sffamily\bfseries\Large\color{ink}Centralizers and the family arguments\par}
+
+\subsection*{Pages 24--29\quad Specify the action on a component}
+In \S5.4 take rational points on the simply connected cover before
+passing to the finite image. The lifting argument uses a central
+isogeny with a scheme-theoretically central kernel. A finite kernel
+can be nonreduced in positive characteristic. The revision justifies
+the lift through the reduced identity component of the pullback and
+records the result from Milne used for this step.
+
+For the split field argument the parameter has order $s+1$ on the
+cover. Its projective image can have smaller order. For an eigenvalue $a$ of order $s+1$, the root multiplier
+$a^2\ne1$ detects the image. In the linear case with unequal blocks,
+the rank argument proves invariance for the action of
+$\langle C_G(S),J\rangle$. The claim about every abstract automorphism
+of the centralizer on pages~28--29 exceeds what this argument proves.
+
+\subsection*{Page 33\quad The nonalternating rational form}
+The value $2160$ in Table~3 is a valid upper bound for the degree in
+$\mathrm{PSU}_4(2)$. The exact degree is $540$. In an orthonormal basis,
+the group of rational isometries has order $8\cdot3\cdot2\cdot1=48$. Of the
+four unit vectors at the three-dimensional stage, the vector dual to
+the norm functional leaves an alternating plane and must be excluded.
+The center of $\mathrm{SU}_4(2)$ is trivial, so the degree is
+$25920/48$. The revised paragraph~30 includes this count.
+
+\subsection*{Pages 35 and 38\quad Keep track of fields and small factors}
+A nonsplit torus on an anisotropic plane can have no eigenline on that
+plane over the ground field. Use $\ker(z-I)$ and $\operatorname{im}(z-I)$
+for the fixed block and the plane. Only after extending the field should
+one use the two eigenlines.
+
+At $q=3$ in paragraph~43 the four sections are
+$\mathrm{PSL}_2(3)\cong A_4$. They are centerless and fail to be simple.
+Apply the projection part of Lemma~6, then \S5.1 on a three- or six-point
+class. The simple-factor conclusion of Lemma~6 does not apply.
+
+\subsection*{Pages 40--48\quad Rational conjugacy and exceptional groups}
+In the fusion arguments, $J\notin G$ excludes the unique involution of
+the cyclic outer group from $G/T$. This makes the power used there odd.
+For $E_6$, rational conjugacy requires connectedness of the full algebraic
+centralizer. See Digne and Michel,
+\href{https://doi.org/10.1112/plms.12121}{\emph{Quasi-semisimple elements}},
+\S4. If two distinct roots of grade one exchanged by the graph map added
+to a root, it would have to be the highest root. The coefficient of
+their sum at the fixed node~4 is even, but the highest root has coefficient
+three. Thus their root groups commute. For $E_7$ the revision treats both
+torus actions $q$ and $-q$ and lifts the coroot signs to the rational cover.
+
+\clearpage
+\phantomsection
+\section*{Checking the Lean proof}\label{sec:check}
+\markboth{Checking the Lean proof}{}
+\addcontentsline{toc}{section}{Checking the Lean proof}
+
+\subsection*{What the check establishes}
+\noindent\lean{Palomar.finite_simple_automorphic_loop_is_group} proves
+Theorem~1. The proof in \lean{Solution.lean} follows \lean{Proof.pdf}, independently
+of the case analysis in \lean{LocalDescent.pdf}. The supplement includes
+the fourth-power theorem, the descent results and matrix calculations.
+Its coverage of the family arguments is partial.
+
+The separate command \lean{python3 scripts/check_audit.py} repeats the
+numerical checks using GAP with CTblLib and Python. They include the
+five small degrees, five power witnesses, six product tests and two
+character comparisons of Appendix~D. See \lean{docs/MANUSCRIPT.md} for the
+scope of the checks and the detailed record of changes.
+
+\subsection*{Build and inspect the theorem}
+Install \href{https://lean-lang.org/install/}{Elan} and Git. Open a shell at
+the root of the accompanying repository, where \lean{lean-toolchain} pins
+Lean and \lean{lake-manifest.json} pins the dependencies. The first build
+requires network access and may take considerable time. Run
+\begin{small}
+\begin{verbatim}
+lake build Solution
+lake env lean --stdin <<'LEAN'
+import Solution
+#check Palomar.finite_simple_automorphic_loop_is_group
+#print axioms Palomar.finite_simple_automorphic_loop_is_group
+LEAN
+\end{verbatim}
+\end{small}
+The only axioms reported for the theorem should be \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. These are the usual Lean
+principles of propositional extensionality, classical choice and quotient
+soundness.
+
+\subsection*{Check the comparison and the supplement}
+With Python 3.11 or later, run the first two commands below. For the last
+command use Linux with Bubblewrap and working unprivileged user namespaces.
+\begin{small}
+\begin{verbatim}
+python3 scripts/verify.py --supplement
+python3 scripts/check_statement.py
+lake comparator --paranoid
+\end{verbatim}
+\end{small}
+The independent specification \lean{Challenge.lean} imports only Mathlib.
+Its single \lean{sorry} marks the statement for comparison. The proof
+imports no part of that file. Comparator checks the statements, the axioms
+and the proof. See \lean{docs/VERIFICATION.md} for the recorded runs.
+
+\vfill
+\thinrule
+\noindent{\small\color{muted}\textbf{AI declaration.}
+GPT 6.3 Astra had access to Visual Studio Code, Wolfram Alpha and Exa.
+GPT 6.3 Astra assisted substantially in Lean formalization, proof and
+manuscript writing. The author takes full responsibility for its contents.\par}
+\end{document}

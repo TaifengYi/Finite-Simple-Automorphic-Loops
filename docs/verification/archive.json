@@ -1,0 +1,49 @@
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl _private.CFSG.FeitThompson.Representations.FourTwoDefectTablePrefixes.0.CFSG.FeitThompson.defect_enum_two._proof_1_1: lean4lean took 10751\n[anonymous]:thmDecl _private.CFSG.FeitThompson.Representations.FourTwoDefectTablePrefixes.0.CFSG.FeitThompson.defect_enum_one._proof_1_1: lean4lean took 12136\n[anonymous]:thmDecl _private.CFSG.FeitThompson.Representations.FourTwoDefectTablePrefixes.0.CFSG.FeitThompson.defect_enum_three._proof_1_1: lean4lean took 8821\n[anonymous]:thmDecl _private.CFSG.FeitThompson.Representations.FourRowsCommonColumnCoordinate.0.CFSG.FeitThompson.defectTable_no_extension._proof_1_1: lean4lean took 15901\n[anonymous]:thmDecl ModuleCat.monoidalCategory._proof_4: lean4lean took 2303\n[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 100518\n[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1989\n[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1246\n[anonymous]:thmDecl FractionalIdeal.eq_one_div_of_mul_eq_one_right: lean4lean took 4181\n[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.piEquivOfFintype_comp_ofTensorProduct_eq: lean4lean took 1109\nchecked 109653 declarations\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 109656 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 109656 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 8.6s (index 0.0s), check 84.8s\ncon-leche: stats: check pool: 84.876s wall, 5 workers, 109656 records, busy 423.851s (99.8%); tail 0.071s after the last start, 5 busy then, 0.124s worker-time in it (35.0%)\ncon-leche: stats: slowest checks: 26.808s theorem _private.CFSG.FeitThompson.Representations.FourRowsCommonColumnCoordinate.0.CFSG.FeitThompson.defectTable_no_extension._proof_1_1 (#96812); 17.933s theorem _private.CFSG.FeitThompson.Representations.FourTwoDefectTablePrefixes.0.CFSG.FeitThompson.defect_enum_two._proof_1_1 (#96803); 13.584s theorem _private.CFSG.FeitThompson.Representations.FourTwoDefectTablePrefixes.0.CFSG.FeitThompson.defect_enum_three._proof_1_1 (#96805); 10.177s theorem _private.CFSG.FeitThompson.Representations.FourTwoDefectTablePrefixes.0.CFSG.FeitThompson.defect_enum_one._proof_1_1 (#96801)\ncon-leche: stats: peak RSS 3.09 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names": ["Palomar.finite_simple_automorphic_loop_is_group"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+   "definition_names": null,
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

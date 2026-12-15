@@ -1,0 +1,28 @@
+name = "Palomar"
+version = "0.1.0"
+defaultTargets = ["Palomar", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "6111d4cc08ee82f5ff37ea57ea1340cbbdfad446"
+
+[[lean_lib]]
+name = "Palomar"
+
+[[lean_lib]]
+name = "CFSG"
+srcDir = "vendor"
+leanOptions = { relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Supplement"

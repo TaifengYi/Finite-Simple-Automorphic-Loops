@@ -1,0 +1,37 @@
+module
+
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.FixedPointFree
+public import Mathlib.GroupTheory.Focal
+public import Mathlib.GroupTheory.Frattini
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.IsSubnormal
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Rank
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.RepresentationTheory.Character
+public import Mathlib.RepresentationTheory.Induced
+public import Mathlib.RepresentationTheory.Irreducible
+public import Mathlib.RepresentationTheory.Maschke
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring

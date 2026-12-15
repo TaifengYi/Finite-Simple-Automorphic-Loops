@@ -1,0 +1,49 @@
+A1: 2 roots, terminal components A1
+A2: 6 roots, terminal components A2
+A3: 12 roots, terminal components A1
+A4: 20 roots, terminal components A2
+A5: 30 roots, terminal components A1
+A6: 42 roots, terminal components A2
+A7: 56 roots, terminal components A1
+A8: 72 roots, terminal components A2
+A9: 90 roots, terminal components A1
+A10: 110 roots, terminal components A2
+A11: 132 roots, terminal components A1
+A12: 156 roots, terminal components A2
+B2: 8 roots, terminal components A1
+B3: 18 roots, terminal components A1 A1
+B4: 32 roots, terminal components A1 A1
+B5: 50 roots, terminal components A1 A1 A1
+B6: 72 roots, terminal components A1 A1 A1
+B7: 98 roots, terminal components A1 A1 A1 A1
+B8: 128 roots, terminal components A1 A1 A1 A1
+B9: 162 roots, terminal components A1 A1 A1 A1 A1
+B10: 200 roots, terminal components A1 A1 A1 A1 A1
+B11: 242 roots, terminal components A1 A1 A1 A1 A1 A1
+B12: 288 roots, terminal components A1 A1 A1 A1 A1 A1
+C2: 8 roots, terminal components A1
+C3: 18 roots, terminal components A1
+C4: 32 roots, terminal components A1
+C5: 50 roots, terminal components A1
+C6: 72 roots, terminal components A1
+C7: 98 roots, terminal components A1
+C8: 128 roots, terminal components A1
+C9: 162 roots, terminal components A1
+C10: 200 roots, terminal components A1
+C11: 242 roots, terminal components A1
+C12: 288 roots, terminal components A1
+D4: 24 roots, terminal components A1 A1 A1
+D5: 40 roots, terminal components A1 A1
+D6: 60 roots, terminal components A1 A1 A1 A1
+D7: 84 roots, terminal components A1 A1 A1
+D8: 112 roots, terminal components A1 A1 A1 A1 A1
+D9: 144 roots, terminal components A1 A1 A1 A1
+D10: 180 roots, terminal components A1 A1 A1 A1 A1 A1
+D11: 220 roots, terminal components A1 A1 A1 A1 A1
+D12: 264 roots, terminal components A1 A1 A1 A1 A1 A1 A1
+E6: 72 roots, terminal components A1
+E7: 126 roots, terminal components A1 A1 A1 A1
+E8: 240 roots, terminal components A1 A1 A1 A1
+F4: 48 roots, terminal components A1
+G2: 12 roots, terminal components A1
+All checks passed
