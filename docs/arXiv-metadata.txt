@@ -1,0 +1,23 @@
+Title
+Every finite simple automorphic loop is a group
+
+Authors
+Yi Taifeng
+
+Abstract
+We prove Kinyon's conjecture that every finite simple automorphic loop is a group. In the main case, when the order is even and inversion is nontrivial, we show that left translation by each nonidentity involution has order two. We find a single nonidentity right translation of odd order commuting with all these left translations. Primitivity then gives a regular normal subgroup of the multiplication group, which forces associativity. We treat odd order using Glauberman's $Z^*$-theorem and the Feit--Thompson theorem, and exponent two using a trilinear operation over $\mathbb{F}_2$. The proof is formalized in Lean 4 and does not require the classification of finite simple groups.
+
+Suggested primary category
+math.GR (Group Theory)
+
+MSC 2020
+20N05 (Primary), 20B15, 20D20 (Secondary)
+
+Suggested comments
+30 pages. Includes a guide to the Lean 4 formalization and instructions for checking the proof.
+
+TeX file
+Proof.tex
+
+Compiler
+pdfLaTeX. The bibliography is included in the source.

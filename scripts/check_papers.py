@@ -7,14 +7,19 @@ numerical inputs, and verify.py to build the proof and inspect its axioms.
 from __future__ import annotations
 
 import argparse
+import gzip
 from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
+
+from verify import fingerprint, sources
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 CLAIM = "Palomar.finite_simple_automorphic_loop_is_group"
@@ -73,8 +78,9 @@ def check_appendix(tex: str) -> None:
 
 def check_sources(name: str, tex: str) -> list[str]:
     where = tex.find(r"\section*{Checking the Lean proof}")
-    decl = tex.find(r"\textbf{AI declaration.}")
-    require(0 < where < decl and tex.count("AI declaration.") == 1
+    heading = r"\subsection*{AI declaration}" if name == "Proof" else r"\textbf{AI declaration.}"
+    decl = tex.find(heading)
+    require(0 < where < decl and tex.count("AI declaration") == 1
             and DISCLOSURE in " ".join(tex[decl:].split()), f"{name} back matter changed")
     commands = re.findall(r"\\begin{verbatim}\n(.*?)\n\\end{verbatim}", tex, re.S)
     require(commands[-2:] == [BUILD, CHECKS], f"{name} check instructions changed")
@@ -89,7 +95,35 @@ def check_sources(name: str, tex: str) -> list[str]:
     elif name == "Proof":
         tags = [l + str(n) for l, m in zip("RICEA", [4, 5, 9, 14, 7], strict=True)
                 for n in range(1, m + 1)]
-        require(re.findall(r"\\tag{([RICEA]\d+)}", tex) == tags, "Proof equation tags changed")
+        require(re.findall(r"\\label\{form:([RICEA]\d+)\}", tex) == tags,
+                "Missing or misordered equation labels in Proof.tex")
+        require(all(tex.count(k) == 1 for k in (
+            r"\author{Yi Taifeng}", r"\begin{abstract}", r"\end{abstract}",
+            r"\begin{theorem}[Kinyon's conjecture]\label{thm:main}",
+            r"\begin{proof}[Proof of Theorem~\ref{thm:main}]",
+            r"\lean{" + fingerprint(sources()) + "}",
+        )), "Check preprint author, abstract, main theorem and Lean source digest")
+        metadata = (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8")
+        abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+        abstract = " ".join(abstract.split()).replace("~", " ").replace(
+            r"\mathbb F_2", r"\mathbb{F}_2"
+        )
+        title = "Every finite simple automorphic loop is a group"
+        require("{" + title + "}" in tex and metadata.startswith(
+            f"Title\n{title}\n\nAuthors\nYi Taifeng\n\nAbstract\n{abstract}\n\n"
+        ), "Inconsistent preprint metadata")
+        results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
+        require(len(results) == tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 47,
+                "Check the number of statements and proofs in the preprint")
+        labels = re.findall(r"\\label\{([^}]+)\}", tex)
+        targets = set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", tex))
+        require(len(set(labels)) == len(labels) and targets <= set(labels),
+                "Duplicate or unresolved label in Proof.tex")
+        items = re.findall(r"\\bibitem\{([^}]+)\}", tex)
+        cited = {k for c in re.findall(r"\\cite(?:\[[^]]*\])?\{([^}]+)\}", tex)
+                 for k in c.split(",")}
+        require(len(items) == len(cited) == 18 and set(items) == cited,
+                "Duplicate, uncited or missing bibliography item in Proof.tex")
         for part in re.findall(r"\\lean{([A-Z][a-zA-Z0-9]*)}", tex):
             require((DOCS.parent / f"Palomar/{part}.lean").is_file(),
                     f"No principal module named {part}")
@@ -105,6 +139,12 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
     text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"]).decode()
     pages = text.rstrip("\f\n").split("\f")
     require("??" not in text and "\ufffd" not in text, f"Missing glyph or reference in {pdf.name}")
+    if pdf.stem == "Proof":
+        require(all(c in "\t\n\f\r" or ord(c) >= 32 for c in text),
+                "Unmapped control characters in the preprint")
+        require("Theorem 1.1" in pages[0] and "Proof of Theorem 1.1" in text
+                and f"{len(pages)} pages." in (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8"),
+                "Main theorem, proof or page count does not match the preprint metadata")
     require(text.count("AI declaration.") == 1 and "AI declaration." in pages[-1]
             and "Checking the Lean proof" in pages[-1] and DISCLOSURE in " ".join(pages[-1].split()),
             f"Check the declaration and instructions on the last page of {pdf.name}")
@@ -138,11 +178,34 @@ def build(name: str, commands: list[str], output: Path | None) -> None:
                 shutil.copyfileobj(src, dest)
 
 
+def package_preprint(path: Path) -> None:
+    """Prepare only the self-contained TeX source. No network access is needed."""
+    require(path.name.endswith(".tar.gz"), "Use a .tar.gz filename for the preprint source")
+    name = "Proof.tex"
+    data = (DOCS / name).read_bytes()
+    with path.open("xb") as output, gzip.GzipFile(
+        filename="", fileobj=output, mode="wb", mtime=0
+    ) as compressed, tarfile.open(
+        fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT
+    ) as archive:
+        entry = tarfile.TarInfo(name)
+        entry.size = len(data)
+        entry.mtime = 1797336000
+        archive.addfile(entry, BytesIO(data))
+    with tarfile.open(path, "r:gz") as archive:
+        require(archive.getnames() == [name], "Unexpected file in preprint archive")
+        source = archive.extractfile(name)
+        require(source is not None and source.read() == data, "Preprint archive differs from source")
+    print(f"Wrote {path} containing {name} only.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="Use pdfLaTeX and pdftotext")
     parser.add_argument("--readback", action="store_true", help="Read the supplied PDFs with pdftotext")
     parser.add_argument("--output", type=Path, help="Keep rebuilt PDFs in a new directory")
+    parser.add_argument("--arxiv-source", type=Path, metavar="FILE.tar.gz",
+                        help="Create a local source archive containing only Proof.tex")
     args = parser.parse_args()
     if args.output:
         require(args.build, "--output requires --build")
@@ -154,6 +217,8 @@ def main() -> None:
             check_pdf(DOCS / (name + ".pdf"), commands)
         if args.build:
             build(name, commands, args.output)
+    if args.arxiv_source:
+        package_preprint(args.arxiv_source)
 
 
 if __name__ == "__main__":
