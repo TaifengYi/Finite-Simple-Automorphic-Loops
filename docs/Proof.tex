@@ -114,9 +114,9 @@ Automorphic loops are closed under subloops and quotients~\cite{BP}.
 Thus each simple factor in a composition series of $B$ is a group by
 Theorem~\ref{thm:main}. Lagrange's theorem passes up the series by the
 reduction of Chein, Kinyon, Rajah and Vojtěchovský~\cite{CKRV}. Indeed,
-at the last step $\pi\colon B\to B/K$, we have $|A|=|A\cap K|\,|\pi(A)|$,
-where $|A\cap K|$ divides $|K|$ by induction and $|\pi(A)|$ divides
-$|B/K|$ by the group case.
+at the last step $\pi\colon B\to B/B_0$, we have $|A|=|A\cap B_0|\,|\pi(A)|$,
+where $|A\cap B_0|$ divides $|B_0|$ by induction and $|\pi(A)|$ divides
+$|B/B_0|$ by the group case.
 \end{proof}
 
 \subsection{Background}
@@ -293,11 +293,11 @@ a maximal subgroup of $G$.
 \begin{proof}
 The equivalence is Albert's block characterization of normal subloops
 \cite[Theorem~8]{Albert}, also stated in~\cite[Proposition~9]{GKN}.
-For maximality, let $H\le K\le G$. Equality of the cosets $L_xK$ and
-$L_yK$ defines a $G$-invariant equivalence relation since
-$gL_xK=L_{g(x)}K$. The class of $e$ is $K(e)$. If this is $\{e\}$,
-then $K=H$. If $K(e)=Q$, each $g\in G$ agrees at $e$ with some $k\in K$,
-so $k^{-1}g\in H\le K$ and $K=G$.
+For maximality, let $H\le H_1\le G$. Equality of the cosets $L_xH_1$ and
+$L_yH_1$ defines a $G$-invariant equivalence relation since
+$gL_xH_1=L_{g(x)}H_1$. The class of $e$ is $H_1(e)$. If this is $\{e\}$,
+then $H_1=H$. If $H_1(e)=Q$, each $g\in G$ agrees at $e$ with some $\eta\in H_1$,
+so $\eta^{-1}g\in H\le H_1$ and $H_1=G$.
 \end{proof}
 
 \subsection{Where simplicity enters}
@@ -942,13 +942,13 @@ use the solvable radical of $Y$ to control $Y\cap Z_t$.
 
 \begin{lemma}[Centralizing a normal subgroup]\label{tools:group}
 Let $H$ be a finite group with no nontrivial abelian normal subgroup.
-Suppose $\mathcal X\subseteq H$ generates a normal subgroup $Y$ of $H$. For
+Suppose $\Sigma\subseteq H$ generates a normal subgroup $Y$ of $H$. For
 $t\in H$ put
 \[
   I_t=\{u\in H\mid tut^{-1}=u^{-1},\ |u|\text{ odd}\},\qquad
   Z_t=I_t\cap C_H(I_t).
 \]
-If $[g,t]\in Z_t$ for every $g\in \mathcal X$, then $Y\le C_H(t)$.
+If $[g,t]\in Z_t$ for every $g\in \Sigma$, then $Y\le C_H(t)$.
 \end{lemma}
 
 \begin{proof}
@@ -957,7 +957,7 @@ Their products and inverses still have odd order,
 are inverted by $t$ and centralize $I_t$. Thus $Z_t$ is an abelian
 subgroup. It is normalized by $C_H(t)$, which permutes $I_t$.
 
-To see why $Y$ also normalizes $Z_t$, take $g\in \mathcal X$ and put
+To see why $Y$ also normalizes $Z_t$, take $g\in \Sigma$ and put
 $v=[g,t]=gtg^{-1}t^{-1}\in Z_t$. There is a square root $m=v^{(|v|+1)/2}$ in
 $\langle v\rangle$. Since $t$ inverts $m$, we have
 \[
@@ -969,7 +969,7 @@ It follows that $Y\cap Z_t$ is abelian and normal in $Y$. It lies in
 the solvable radical of $Y$, the largest solvable normal subgroup of
 $Y$. This radical is characteristic in $Y$ and hence normal in $H$.
 If nontrivial, its last nontrivial derived subgroup would be abelian
-and normal in $H$. Thus $Y\cap Z_t=1$. Every $[g,t]$ with $g\in \mathcal X$
+and normal in $H$. Thus $Y\cap Z_t=1$. Every $[g,t]$ with $g\in \Sigma$
 belongs to this intersection by normality of $Y$ and the hypothesis.
 Consequently $Y$ centralizes $t$.
 \end{proof}
@@ -1016,8 +1016,11 @@ $J\ne1$ & The labels cannot all coincide. If $J=1$ every displacement
 is trivial and Appendix~\ref{sec:two} applies.\\
 Even order & A nonidentity loop involution (Lemma~\ref{regular:parity}) and
 the parity argument excluding normal $2$-subgroups in $H$ (Lemma~\ref{inner:fixed}).\\
-Finiteness & The use of Baer--Suzuki in Lemma~\ref{tools:baer} and the comparison
-of two sets of rotations of equal size in Lemma~\ref{squares:odd}.\\
+Finiteness & Repetition of powers of $T$ in Proposition~\ref{regular:criterion},
+Baer--Suzuki in Lemma~\ref{tools:baer} and the count of rotations in
+Lemma~\ref{squares:odd}. Element orders enter both the extraction of odd-order
+square roots (Lemmas~\ref{tools:group} and~\ref{coprime:product}) and the
+divisibility argument in Lemma~\ref{coprime:mixed}.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1317,50 +1320,47 @@ calculation with squares will suffice to control the odd rotations. Figure~\ref{
 \clearpage
 \section{Translation squares}\label{sec:square}
 
-In a group the equality $bb=e$ settles the question at once, since
-$b(bx)=(bb)x$. In a loop the change of parentheses is precisely what
-we have to understand.
-Fix $c\ne e$ with $cc=e$. Instead of tracking $h_b=L_b^2$ on every
-point, we ask whether it moves $c$. The commutator $[h_b,P_c]$ detects
-this motion because the displacement determines its point.
-
-Here is the plan. We will show that every such commutator is an odd
-rotation commuting with all the odd rotations at $c$. The rotations with
-this property form an abelian subgroup $Z_t$, where $t=P_c$. Why should the
-commutators vanish? We cannot appeal directly to the trivial radical
-of $H$, since we do not know that $Z_t$ is normal in $H$. The key is to collect
-the squares into the normal subgroup $Y$ of $H$. The commutators then
-lie in $Y\cap Z_t$, and Lemma~\ref{tools:group} shows why this
-intersection is trivial.
+Let $b$ be a loop involution. In a group $b(bx)=(bb)x=x$. In a loop the change of
+parentheses is precisely what we have to understand. Fix $c\ne e$
+with $cc=e$ and put $t=P_c$. To decide whether $h_b=L_b^2$ moves
+this one point, we can test whether $[h_b,t]=1$, since the
+displacement determines its point. Our aim is to show that each
+such commutator is an odd rotation commuting with every odd rotation
+at $c$.
 
 To measure the change of parentheses, write $z=ac$ and put
 \[
  \alpha_z=L_z^{-1}L_a L_c,\qquad k_z=[t,\alpha_z^{-1}].
 \]
-Thus $(ac)\alpha_z(x)=a(cx)$, and $\alpha_z\in H$ since it fixes $e$.
-In a group $\alpha_z=1$ and $h_b=1$. The point of the following
-identity is that even in a loop their commutators with $t$ are related.
+Then $(ac)\alpha_z(x)=a(cx)$, and $\alpha_z\in H$ since it fixes $e$.
+In a group both $\alpha_z$ and $h_b$ are trivial. In the loop we can
+still relate their commutators with $t$.
 
 \begin{center}
 \vspace{4pt}
 \setlength{\fboxsep}{8pt}
 \fbox{\begin{minipage}{.94\linewidth}
 \textbf{Proof of Theorem~\ref{squares:translations} in outline.}
-For $c\ne e$ we want $[h_b,t]=1$ for every loop involution $b$.
-The link to the change of parentheses is
+The key identity is
 \[
   [h_b,t]=[P_b,h_c]=h_c\,k_{bc}\,h_c^{-1}
       \qquad\text{(Proposition~\ref{squares:exchange}).}
 \]
 Since $t^2=1$, it inverts $k_z=t\alpha_z^{-1}t\alpha_z$.
-Lemma~\ref{squares:shift} shows that $k_z$ centralizes $I_t$, and
-Lemma~\ref{squares:odd} gives it odd order. Hence
-$k_z\in Z_t=I_t\cap C_H(I_t)$. Conjugation by $h_c$ preserves $Z_t$,
-so $[h_b,t]\in Z_t$.
+Lemmas~\ref{squares:shift} and~\ref{squares:odd} show that $k_z$
+centralizes $I_t$ and has odd order. Hence $k_z\in Z_t=I_t\cap C_H(I_t)$.
+As $h_c$ commutes with $t$, it normalizes $Z_t$, so $[h_b,t]\in Z_t$.
 
-By Proposition~\ref{inner:radical} and Lemma~\ref{tools:group} this forces
-$Y\le C_H(t)$. Thus $Y$ fixes $c$ (Lemma~\ref{squares:group}), whence
-$Y=1$ by Lemma~\ref{inner:fixed}.
+\smallskip
+Why must the commutators vanish? The group $Z_t$ is abelian,
+but we do not know that $H$ normalizes it. The squares $h_b$ generate
+a normal subgroup $Y$ of $H$, so $[h_b,t]\in Y\cap Z_t$.
+The key step in Lemma~\ref{tools:group} is that $Y$ normalizes $Z_t$.
+Thus $Y\cap Z_t$ is abelian and normal in $Y$. It lies in the
+solvable radical of $Y$, which is characteristic in $Y$ and hence
+normal in $H$. Proposition~\ref{inner:radical} forces this radical
+to be trivial. Consequently $Y$ fixes $c$ (Lemma~\ref{squares:group}),
+and Lemma~\ref{inner:fixed} gives $Y=1$.
 \end{minipage}}
 \end{center}
 \vspace{4pt}
@@ -1654,7 +1654,8 @@ Conjugation by $g\in H$ sends $h_b$ to $h_{g(b)}$, so $Y\trianglelefteq H$.
 Fix $c$ and put $t=P_c$. Proposition~\ref{squares:exchange} places
 $[h_b,t]$ in $Z_t$ for every generator $h_b$. By
 Proposition~\ref{inner:radical}, $H$ has no nontrivial abelian normal
-subgroup. Thus Lemma~\ref{tools:group} gives $Y\le C_H(t)$.
+subgroup. Lemma~\ref{tools:group} with $\Sigma=\{h_b\mid b^2=e\}$
+gives $Y\le C_H(t)$.
 By Lemma~\ref{inner:pair} this says that $Y$ fixes $c$.
 \end{proof}
 
@@ -1825,20 +1826,22 @@ For $r=(345)$, $x_{\iota_r}=r$ and the square commutes for every $b$.}
 \label{fig:A5}
 \end{figure}
 
-Figure~\ref{fig:A5} shows why the order calculation alone cannot
-finish the proof. In a group the two paths agree by associativity,
-which is precisely what we have yet to prove for the loop. We first
-recover the horizontal powers and then use coprimality to make the
-square commute for every loop involution $b$.
+In Figure~\ref{fig:A5} the square commutes by associativity. In the
+loop we must first recover the powers of the horizontal translation
+and then use coprimality to make the square commute for every loop
+involution $b$.
 
 \subsection{Recovering powers of translations}
 
-By definition $s(z)=zw=R_w(z)$. If $s$ commutes with $R_w$, agreement
-at $z$ will give agreement along the entire orbit of $z$. The first
-factor of $s=uX$ commutes with $R_w$ because $u\in H$ fixes $w$
-by Lemma~\ref{coprime:commutation}.
-For the second factor $X=P_{cb}$ we need a criterion for a displacement
-to commute with a right translation.
+Since $s(z)=zw$, commutation with $R_w$ would give agreement along
+the orbit of $z$. The factor $u$ of $s=uX$ already commutes with
+$R_w$ since it fixes $w$ (Lemma~\ref{coprime:commutation}).
+How can we handle $X=P_{cb}$?
+
+\smallskip\noindent\textit{Idea.}
+Compare $ba$ and $ba^{-1}$ to show that $P_a$ and its conjugate by
+$L_b$ have equal squares. Two elements of odd order with equal
+squares coincide.
 
 \begin{lemma}\label{coprime:product}
 In any automorphic loop, suppose $a,b\in Q$, the displacement $P_a$ has odd order and $P_b$
@@ -1849,21 +1852,18 @@ commutes with both $P_a$ and $\tau_a$. Then
 \end{lemma}
 
 \begin{proof}
-The permutation $R_aR_{a^{-1}}^{-1}=\tau_a P_a$ commutes with $P_b$.
-By Section~\ref{sec:base}, $R_a$ and $R_{a^{-1}}$ commute, so
-$R_{a^{-1}}^{-1}R_a$ also centralizes $P_b$. Thus
+Since $R_a$ and $R_{a^{-1}}$ commute and $R_aR_{a^{-1}}^{-1}=\tau_a P_a$
+centralizes $P_b$, the two conjugates of $P_b$ coincide. Put
 \[
-  Z:={}^{R_a}P_b={}^{R_{a^{-1}}}P_b .
+ \Pi_R={}^{R_a}P_b={}^{R_{a^{-1}}}P_b,\qquad \Pi_L={}^{L_b}P_a .
 \]
-Put $W={}^{L_b}P_a$. Computing the displacements at $ba$ and $ba^{-1}$
-by the left and right product formulas gives
+The two product formulas at $ba$ and $ba^{-1}$ give
 \[
-  WP_b=ZP_a,\qquad W^{-1}P_b=ZP_a^{-1}.
+ \Pi_LP_b=\Pi_RP_a,\qquad \Pi_L^{-1}P_b=\Pi_RP_a^{-1}.
 \]
-Equating the two expressions for $Z$ yields
-$W^2=P_bP_a^2P_b^{-1}=P_a^2$. Both $W$ and $P_a$ have odd order,
-so uniqueness of the odd-order square root gives $W=P_a$. It follows
-that $Z=P_b$, proving \eqref{form:C6}.
+Eliminating $\Pi_R$ gives $\Pi_L^2=P_bP_a^2P_b^{-1}=P_a^2$.
+For $m=|P_a|=|\Pi_L|$ odd, raising both squares to the power
+$(m+1)/2$ gives $\Pi_L=P_a$. Hence $\Pi_R=P_b$, proving \eqref{form:C6}.
 \end{proof}
 
 \begin{lemma}\label{coprime:orbit}
@@ -1879,10 +1879,10 @@ For every $n\in\mathbb Z$ we have
 \end{lemma}
 
 \begin{proof}
-Choose a loop involution $b$ with $u=P_b t$, so that $X=P_{cb}$.
-We verify the hypotheses of \eqref{form:C6} for $(w,cb)$.
-First $P_w$ has odd order by Lemma~\ref{coprime:transport}. Next,
-$P_w=\xi J\xi^{-1}J$ since $\xi(e)=w$. By \eqref{form:C3}, $\xi$ commutes
+Choose $b$ with $b^2=e$ and $u=P_b t$, so $X=P_{cb}$. We apply
+Lemma~\ref{coprime:product} to $(w,cb)$. By Lemma~\ref{coprime:transport},
+$P_w$ has odd order. Since $\xi(e)=w$, we have $P_w=\xi J\xi^{-1}J$.
+By \eqref{form:C3}, $\xi$ commutes
 with $X$, and $J$ inverts $X$. Thus $\xi J\xi^{-1}$ also inverts $X$, and
 $P_w$ centralizes $X$ as the product of two permutations inverting it.
 Finally $u(w)=w$ implies $[P_w,u]=1$. Conjugating by $L_c$ and
@@ -1907,10 +1907,8 @@ $R_w^n(z)=s^n(z)$, and the definition of $\xi$ gives
 $s^n(z)=L_z(\xi^n(e))=zw^n$.
 \end{proof}
 
-In Figure~\ref{fig:A5}, $\alpha_z=1$ and $s=R_r$ for $u=\iota_r$, so
-the same rotation works at every $z$. In the loop, $w=\alpha_z(x_u)$
-may change with $z$. We can nevertheless prescribe $w$ in advance
-by varying the rotation.
+In Figure~\ref{fig:A5}, $u=\iota_r$ works at every $z$. In the loop,
+we can keep $w=\alpha_z(x_u)$ fixed by varying $u$ with $z$.
 
 \begin{proposition}\label{coprime:powers}
 Let $c\ne e$ be a loop involution. For all $y\in S_c$ and $n\in\mathbb Z$,
@@ -1938,6 +1936,10 @@ and $L_{x^{-1}}=L_x^{-1}$. By Proposition~\ref{coprime:powers} with
 $n=-1$ every point of $S_c$ has this property. So does every loop
 involution by Theorem~\ref{squares:translations}.
 
+\smallskip\noindent\textit{Idea.}
+If the commutator fixes $e,x,y$, it is an automorphism commuting
+with both translations. We can then take powers in either entry.
+
 \begin{lemma}\label{coprime:mixed}
 In any finite automorphic loop, if $x,y$ both have the inverse property, the order of $[R_x,L_y]$
 divides both $|R_x|$ and $|L_y|$. In particular $R_x$ and $L_y$ commute
@@ -1945,9 +1947,7 @@ when their orders are coprime.
 \end{lemma}
 
 \begin{proof}
-With $[g,p]=gpg^{-1}p^{-1}$, put $k=[R_x,L_y]=R_xL_yR_x^{-1}L_y^{-1}$.
-Following the points $e,x,y$
-through the four permutations in order of application gives
+Put $k=[R_x,L_y]=R_xL_yR_x^{-1}L_y^{-1}$. Reading from right to left gives
 \[
  \begin{array}{rcccccccc}
   e &\xrightarrow{L_y^{-1}}& y^{-1}
@@ -1963,19 +1963,17 @@ through the four permutations in order of application gives
 For example, the third step of the first row uses $L_yL_{y^{-1}}=1$,
 and the last step of the third row uses $R_xR_{x^{-1}}=1$.
 
-Since $k$ fixes $e$, it belongs to $H$ and is a loop automorphism.
-It also fixes $x,y$, so it commutes with $R_x,L_y$. Consequently
-$R_xL_y=kL_yR_x$ can be iterated in either variable, giving
+Thus $k\in H$ fixes $x,y$ and commutes with $R_x,L_y$. Iterating
+$R_xL_y=kL_yR_x$ in either variable gives
 \[
   k^n=[R_x^n,L_y]=[R_x,L_y^n]\qquad(n\ge0).
 \]
 Taking $n=|R_x|$ and $n=|L_y|$ proves the two divisibilities.
 \end{proof}
 
-The choice of $c$ determined the set $S_c$. Once we have chosen a
-nonidentity $x\in S_c$, the preceding lemma applies to $x$ and
-\emph{any} loop involution $b$. This is what allows us to centralize
-a whole normal subgroup of $G$ with one right translation.
+We chose $S_c$ using just one $c$. A single nonidentity $x\in S_c$
+now gives a translation $R_x$ commuting with $L_b$ for \emph{every}
+loop involution $b$.
 
 \begin{proposition}\label{coprime:even}
 A finite simple automorphic loop of even order with nontrivial inversion
@@ -2035,11 +2033,13 @@ then $Q$ contains an element of order $p$.
 \end{corollary}
 
 \begin{proof}
-Choose a composition factor $Q_i/Q_{i-1}$ with $p\mid |Q_i/Q_{i-1}|$.
-It is a group by Theorem~\ref{thm:main}, so Cauchy's theorem for
-groups gives an element of order $p$ in this factor. Let $x\in Q_i$ be any lift. Its powers form a cyclic group by Lemma~\ref{base:powers},
-and the quotient map sends this group onto one of order $p$.
-Thus $p\mid |x|$ and $x^{|x|/p}$ has order $p$.
+In a composition series, the cosets of $Q_{i-1}$ partition $Q_i$
+into sets of size $|Q_{i-1}|$. Thus $|Q|=\prod_i|Q_i/Q_{i-1}|$, so
+$p$ divides the order of some factor. By Theorem~\ref{thm:main} this
+factor is a group. Lift an element of order $p$ given by Cauchy's
+theorem to $x\in Q_i$. The cyclic group generated by $x$
+(Lemma~\ref{base:powers}) has image of order $p$, so $p\mid |x|$
+and $x^{|x|/p}$ has order $p$.
 \end{proof}
 
 \subsection{From an element to a subloop}
@@ -2108,7 +2108,7 @@ operator. Irreducibility then reduces closure to finding one nonzero
 vector killed by all the $d(a,b)$. The step from a trilinear
 operation to such a vector is a result in linear algebra,
 Proposition~\ref{two:kernel}. Readers interested only in this step
-may begin at the four hypotheses below Lemma~\ref{two:identities}.
+may begin at the three hypotheses below Lemma~\ref{two:identities}.
 
 \subsection{The auxiliary vector space}
 
@@ -2147,9 +2147,9 @@ By \eqref{form:E1} the map
 \begin{equation*}
   A(gx,gy)\,u\,A(x,y)^{-1}\in H
 \end{equation*}
-sends $x+y$ to $gx+gy$. Thus for any $H$-invariant subspace $W$, the coset
-relation $x\sim y$ defined by $x+y\in W$ is $G$-invariant. Its class at $0$
-is $W$. By primitivity (Lemma~\ref{base:primitive}), $W=0$ or $W=V$.
+sends $x+y$ to $gx+gy$. Thus for any $H$-invariant subspace $V_0$, the coset
+relation $x\sim y$ defined by $x+y\in V_0$ is $G$-invariant. Its class at $0$
+is $V_0$. By primitivity (Lemma~\ref{base:primitive}), $V_0=0$ or $V_0=V$.
 
 To recover the product, use the automorphism $\theta_x$ to obtain
 $(x(xy))\backslash x=\theta_x(y\backslash x)=x(x(y\backslash x))$.
@@ -2557,11 +2557,9 @@ and preserves the operation, so
 \[
   D(Tx,Ty)Tz=T D(x,y)z\qquad(x,y,z\in V).
 \]
-\item[(iv)] For $a,b\in M$, if $d(a,b)=0$ then $a+b\in M$.
 \end{enumerate}
-We will check these hypotheses for the loop when we return to it.
-Condition (iv) records the final passage from vanishing to closure.
-The common kernel argument itself needs only (i)--(iii).
+We will verify these three conditions for the loop after proving
+Proposition~\ref{two:kernel}.
 
 \subsection{How to find a common kernel}
 A finite commuting family of square-zero operators on a nonzero space
@@ -2731,7 +2729,7 @@ The definition makes $E$ symmetric within each pair $a,b$ and $c,q$.
 To see the symmetry across the pairs, collect the terms of \eqref{form:E13} in which
 $d(a,b)$ acts in the first argument of $D$. Write
 \begin{equation*}
-  K(a,b,c,q)=D(d(a,b)c,q)+D(d(a,b)q,c).
+  \Phi(a,b,c,q)=D(d(a,b)c,q)+D(d(a,b)q,c).
 \end{equation*}
 Compute $[D(a,c),D(b,q)]$ in both orders using \eqref{form:E12}, and use (i)
 to rewrite each inner value of $D$. As the bracket is symmetric in
@@ -2740,19 +2738,19 @@ characteristic two, this gives
   D(d(a,b)c,q)+D(b,d(a,q)c)
     =D(d(a,b)q,c)+D(a,d(b,c)q).
 \end{equation*}
-Thus $K(a,b,c,q)=D(b,d(a,q)c)+D(a,d(b,c)q)$. Using this formula twice,
+Thus $\Phi(a,b,c,q)=D(b,d(a,q)c)+D(a,d(b,c)q)$. Using this formula twice,
 we obtain
 \begin{equation*}
 \begin{aligned}
-  K(a,c,q,b)&=D(c,d(a,b)q)+D(a,d(c,q)b),\\
-  K(a,q,c,b)&=D(q,d(a,b)c)+D(a,d(q,c)b).
+  \Phi(a,c,q,b)&=D(c,d(a,b)q)+D(a,d(c,q)b),\\
+  \Phi(a,q,c,b)&=D(q,d(a,b)c)+D(a,d(q,c)b).
 \end{aligned}
 \end{equation*}
 The last terms cancel on addition, leaving exactly the terms in \eqref{form:E13}
-in which $d(a,b)$ acts in the second argument of $D$. Since $K$ is
+in which $d(a,b)$ acts in the second argument of $D$. Since $\Phi$ is
 symmetric in its last two entries, we have
 \begin{equation*}
-  E(a,b,c,q)=K(a,b,c,q)+K(a,c,b,q)+K(a,q,b,c).
+  E(a,b,c,q)=\Phi(a,b,c,q)+\Phi(a,c,b,q)+\Phi(a,q,b,c).
 \end{equation*}
 The sum on the right is unchanged by any permutation of $b,c,q$.
 Together with the symmetry in $a,b$ this proves full symmetry of $E$.
@@ -2839,8 +2837,14 @@ $M=\{a\mid L_a^2=1\}$ and the operation of Lemma~\ref{two:extension}.
 Proposition~\ref{two:span} gives spanning. The symmetry in Lemma~\ref{two:extension}, together with Lemma~\ref{two:identities},
 gives (i) and (ii). For $a,b\in M$ the map $I+D(a,b)=A(a,b)^{-1}$
 belongs to $H$. It preserves $M$ and the operation by equivariance,
-which is (iii). Finally \eqref{form:E9} says that $d(a,b)=0$ is
-equivalent to $\theta_{a+b}=I$, so (iv) holds as well.
+which is (iii).
+
+To turn the common kernel into a statement about the loop, we need
+one more implication. It follows directly from
+$\theta_{a+b}=I+d(a,b)$ in \eqref{form:E9}.
+\[
+ \textup{(iv)}\qquad a,b\in M,\quad d(a,b)=0\quad\Longrightarrow\quad a+b\in M .
+\]
 
 \begin{proposition}\label{two:exponent}
 Let $Q$ be a nontrivial finite simple automorphic loop. If $J=1$, then
@@ -2922,7 +2926,10 @@ already gives closure under the two divisions, by injectivity of the
 restricted translations. The order in \lean{elementOrder} is the first
 positive return of $e$ under $L_x$, equivalently the order of $x$ by
 Lemma~\ref{base:powers}. To check both corollaries and the examples after
-building \lean{Solution.lean}, run \lean{python3 scripts/check_index.py --lean}.
+building \lean{Solution.lean}, run
+\begin{center}
+\verb|python3 scripts/check_index.py --lean|
+\end{center}
 
 \subsection{Supplementary checks}
 The file \lean{docs/EXAMPLES.md} contains separate Lean checks for
@@ -3060,10 +3067,8 @@ Lemma~\ref{coprime:mixed} are proved inside \lean{inverse_pair_coprime}.
 
 The auxiliary addition in Appendix~\ref{sec:two} is \lean{diamond}.
 Its group laws are proved in \lean{Diamond.lean}.
-For Proposition~\ref{two:kernel}, \lean{Ternary.Laws} includes the closure
-condition (iv) as a field, \lean{add_mem}. The argument for the common
-kernel uses only (i)--(iii). Condition (iv) is used to pass from $U=V$
-to $M=V$. In
+The field \lean{Ternary.Laws.add_mem} supplies the closure step in
+the return to the loop. In
 Proposition~\ref{two:exponent} Lean proves associativity, including for
 the one-element loop. The final deduction of order two in the
 nontrivial case is made in the text.

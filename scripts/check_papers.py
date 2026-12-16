@@ -162,6 +162,8 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
     if pdf.stem == "Proof":
         require(all(c in "\t\n\f\r" or ord(c) >= 32 for c in text),
                 "Unmapped control characters in the preprint")
+        require("python3 scripts/check_index.py --lean" in extracted(text).splitlines(),
+                "Appendix B must reproduce the index command with two ASCII hyphens")
         require("Theorem 1.1" in pages[0] and "Proof of Theorem 1.1" in text
                 and f"{len(pages)} pages." in (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8"),
                 "Main theorem, proof or page count does not match the preprint metadata")

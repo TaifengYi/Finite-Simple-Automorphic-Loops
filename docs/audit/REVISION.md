@@ -12,6 +12,11 @@ The simultaneous right translation of odd order is constructed in even order wit
 
 ### Current preprint, 36 pages
 
+- Lemma 4.5 uses $\Sigma$ for its generating set. Lemma 6.5 explicitly takes $\Sigma=\{h_b\mid b^2=e\}$. The subgroup $K$ in Lemma 5.3 realizes the $K$ of Lemma 4.4. Other uses of $K$ in the exposition have been separated. The subspace in Lemma A.1 and the conjugates in Lemma 7.3 no longer share the notation $W$ with Lemma A.10.
+- Table 1 includes the repetition of powers in Proposition 3.3, the odd-order square roots and the divisibility argument in Lemma 7.6. The opening of Section 6 gives a single outline. Lemma 7.3 recovers both elements by raising their common square to the power $(m+1)/2$, where $m$ is their common odd order.
+- Corollary 8.1 makes the factor-order argument explicit. Fibers of each quotient in the composition series are cosets of equal size. This justifies the choice of a factor whose order is divisible by $p$.
+- The closure implication (iv) first appears on returning to the loop, after Proposition A.11. Appendix B sets the index command verbatim. The earlier PDF turned the two hyphens of `--lean` into an en dash although the TeX source used two hyphens. The paper checker now tests the command extracted from the PDF.
+
 - In Section 6 the subgroup $Z_t$ is abelian. Normality in $H$ has not been established at this point. Lemma 4.5 places $Y\cap Z_t$ inside the solvable radical of $Y$, which is normal in $H$. Proposition 6.4 retains the conjugating factor in $[h_b,t]=h_c k_{bc}h_c^{-1}$.
 - Tables 1 and 2 collect the hypotheses and notation. The orbit pictures distinguish the dihedral action in Example 2.6 from the action of a single translation in Example 2.7. Section 7 identifies all thirteen odd rotations in the example in $A_5$, including the identity.
 - Cauchy's theorem follows by lifting an element from a simple section and taking a power. The same argument gives no assurance that lifts will generate a subloop of the required prime-power order. Section 8 separates these questions and records the obstruction to using the same equivariance argument for simple nonassociative Moufang loops.
