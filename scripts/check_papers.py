@@ -103,12 +103,13 @@ def check_sources(name: str, tex: str) -> list[str]:
             r"\label{sec:odd}", r"\label{regular:odd}", r"\label{sec:tools}",
             r"\label{tools:baer}", r"\label{tools:paired}", r"\label{tools:group}",
             r"\label{sec:inner}",
-            r"\label{tab:notation}",
-            r"\label{inner:orbit-square}", r"\label{sec:square}",
-            r"\label{tab:shift}", r"\label{squares:exchange}", r"\label{squares:group}",
-            r"\label{squares:translations}", r"\label{sec:coprime}",
-            r"\begin{proof}[Proof of Theorem~\ref{thm:main}]", r"\appendix",
-            r"\label{sec:two}", r"\label{two:kernel}", r"\label{two:exponent}",
+            r"\label{tab:uses}", r"\label{tab:notation}",
+            r"\label{inner:orbit-square}", r"\label{fig:dihedral}", r"\label{sec:square}",
+            r"\label{fig:orbits}", r"\label{fig:exchange}", r"\label{squares:exchange}", r"\label{squares:group}",
+            r"\label{squares:translations}", r"\label{sec:coprime}", r"\label{fig:A5}",
+            r"\begin{proof}[Proof of Theorem~\ref{thm:main}]", r"\label{sec:outlook}", r"\label{outlook:cauchy}", r"\appendix",
+            r"\label{sec:two}", r"\label{fig:line}",
+            r"\label{two:kernel}", r"\label{two:exponent}",
             r"\label{sec:lean}", r"\subsection{Lean glossary}",
             r"\subsection{Reading the index}", r"\begin{thebibliography}",
         ]
@@ -132,7 +133,7 @@ def check_sources(name: str, tex: str) -> list[str]:
         ), "Inconsistent preprint metadata")
         results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
         # Theorems 1.3 and 1.4 repeat Proposition 3.3 and Theorem 6.6.
-        require(len(results) == 49 and tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 47,
+        require(len(results) == 50 and tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 48,
                 "Check the number of statements and proofs in the preprint")
         labels = re.findall(r"\\label\{([^}]+)\}", tex)
         targets = set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", tex))
@@ -141,7 +142,7 @@ def check_sources(name: str, tex: str) -> list[str]:
         items = re.findall(r"\\bibitem\{([^}]+)\}", tex)
         cited = {k for c in re.findall(r"\\cite(?:\[[^]]*\])?\{([^}]+)\}", tex)
                  for k in c.split(",")}
-        require(len(items) == len(cited) == 18 and set(items) == cited,
+        require(len(items) == len(cited) == 19 and set(items) == cited,
                 "Duplicate, uncited or missing bibliography item in Proof.tex")
         for part in re.findall(r"\\lean{([A-Z][a-zA-Z0-9]*)}", tex):
             require((DOCS.parent / f"Palomar/{part}.lean").is_file(),
@@ -167,9 +168,10 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
         require(0 < text.find("Figure 1. Main dependencies") < text.find("Example 2.6.")
                 < text.find("Example 2.7 (Why simplicity matters)")
                 < text.find("Lemma 4.3 (") < text.find("Lemma 4.4 (") < text.find("Lemma 4.5 (")
-                < text.find("Table 1. Notation") < text.find("Table 2. Notation")
+                < text.find("Table 1. Where the hypotheses") < text.find("Table 2. Notation")
                 < text.find("Theorem 6.6.")
-                < text.find("Proof of Theorem 1.1") < text.find("Appendix A. The case")
+                < text.find("Proof of Theorem 1.1") < text.find("Corollary 8.1 (")
+                < text.find("Appendix A. The case")
                 < text.find("Appendix B. The formal proof") < text.find("Lean glossary.")
                 < text.find("Declarations for Sections 2"),
                 "Check the order of the preprint's main results and appendices")

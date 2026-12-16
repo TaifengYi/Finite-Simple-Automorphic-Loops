@@ -71,7 +71,9 @@ The library contains the necessary group proofs as source. A first build may tak
 
 The [preprint](docs/Proof.pdf) opens with the conjecture and the Lagrange property. Theorems 1.3 and 1.4 isolate the regularity criterion and the translation identity. The diagram on page 3 shows where the three cases separate. On page 5, compare the calculation in $A_5$ with an eight-element automorphic loop in which an involution's translation has order four.
 
-For the main case, start with the group lemmas 4.3–4.5. Tables 1 and 2 explain the notation. Section 6 opens with the proof outline for Theorem 6.6. The main proof ends on page 20. Appendix A treats the known exponent-two case. Appendix B and the [linked glossary and declaration index](docs/DECLARATIONS.md) relate the paper to Lean. The last page gives the verification commands. The [checks of the examples](docs/EXAMPLES.md) can be run separately.
+For the main case, start with the group lemmas 4.3–4.5. Table 1 shows where the hypotheses enter. Table 2 collects the notation for Sections 5–7. Section 6 explains how the commutators detect motion of a single involution. Compare the orbit diagrams in Figures 2 and 3, then follow the same example in $A_5$ through Section 7. The proof of Theorem 1.1 ends there.
+
+Section 8 deduces Cauchy's theorem and discusses the Sylow existence question. Appendix A treats exponent two and isolates the common kernel criterion in Proposition A.11. Appendix B and the [linked glossary and declaration index](docs/DECLARATIONS.md) relate the paper to Lean. After `lake build Solution`, use `python3 scripts/check_index.py --lean` to verify the [examples and fixed subloop argument](docs/EXAMPLES.md) and the [Lagrange and Cauchy corollaries](docs/CONSEQUENCES.md).
 
 The [proof guide](docs/PROOF.md) gives definitions, the strategy and the odd-order argument. The proof retains the use of inversion and translation centralizers from Yi Taifeng's earlier manuscript, then takes a different route. It requires no classification of finite simple groups, enumeration of small loops, character table data or solvability theorem for loops.
 

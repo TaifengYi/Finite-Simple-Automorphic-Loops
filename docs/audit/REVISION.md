@@ -6,11 +6,19 @@ This record includes repairs, proofs of previously compressed steps, improvement
 
 ## Main preprint
 
-[Every finite simple automorphic loop is a group](../Proof.pdf) presents the proof verified in Lean as Theorem 1.1. The result is the original Theorem 1. The preprint now uses numbered results and proofs, section-based equation numbers, a worked example in Section 2 and a guide to the Lean modules in Appendix B. The introductory Lagrange property is a consequence by the cited reduction of Chein, Kinyon, Rajah and Vojtěchovský. The formal statement concerns Kinyon's conjecture itself.
+[Every finite simple automorphic loop is a group](../Proof.pdf) presents the proof verified in Lean as Theorem 1.1. The result is the original Theorem 1. The preprint now uses numbered results and proofs, section-based equation numbers, a worked example in Section 2 and a guide to the Lean modules in Appendix B. The introductory Lagrange property is a consequence by the cited reduction of Chein, Kinyon, Rajah and Vojtěchovský. The principal formal statement concerns Kinyon's conjecture. Both the Lagrange and Cauchy properties have [separate Lean proofs](../CONSEQUENCES.md).
 
 The simultaneous right translation of odd order is constructed in even order with nontrivial inversion. In Example 2.6 the special feature is the odd prime order of the product of the two displacements. The common kernel in the exponent-two argument belongs to the sums $D(a,b)+D(b,a)$.
 
-### Current preprint, 32 pages
+### Current preprint, 36 pages
+
+- In Section 6 the subgroup $Z_t$ is abelian. Normality in $H$ has not been established at this point. Lemma 4.5 places $Y\cap Z_t$ inside the solvable radical of $Y$, which is normal in $H$. Proposition 6.4 retains the conjugating factor in $[h_b,t]=h_c k_{bc}h_c^{-1}$.
+- Tables 1 and 2 collect the hypotheses and notation. The orbit pictures distinguish the dihedral action in Example 2.6 from the action of a single translation in Example 2.7. Section 7 identifies all thirteen odd rotations in the example in $A_5$, including the identity.
+- Cauchy's theorem follows by lifting an element from a simple section and taking a power. The same argument gives no assurance that lifts will generate a subloop of the required prime-power order. Section 8 separates these questions and records the obstruction to using the same equivariance argument for simple nonassociative Moufang loops.
+- Proposition A.11 needs the spanning assumption and conditions (i)–(iii). Condition (iv) enters in Proposition A.12. The structure `Ternary.Laws` bundles all four. In Lemma A.10 the three-term relation gives $3W=0$, so $W=0$ in characteristic two.
+- The new Lean checks import the main result. The proof sources compared for Theorem 1.1 remain unchanged.
+
+### Earlier preprint, 32 pages
 
 - Pages 1–5 present the Lagrange corollary, two independently usable theorems and the proof diagram. Corollary 1.2 gives the composition series argument and the two factors of $|A|$ at a quotient step. Appendix A uses Section 2 directly. Lemma 7.6 is an independent input to Proposition 7.7. Lemma 2.2 names the two-point principle. In Lemma 2.5 only the injectivity and the resulting order equality need simplicity and nontrivial inversion. Example 2.7 shows that $cc=e$ can coexist with $L_c^2=R_c^2=J\ne1$ and $P_c=P_e$. The proper normal subloop has order two.
 - Section 4 now includes the three group lemmas as Lemmas 4.3–4.5 (formerly G.1–G.3). The guide refers to them by number. In Lemma 4.4, $J$ belongs to the ambient group $\Omega$ and $K\le\Omega$. The lemma requires neither $J\in K$ nor $J^2=1$. Lemmas 4.4 and 4.5 contain the abstract arguments previously in Lemmas 5.3 and 6.5. The new Lemmas 5.3 and 6.5 give the relevant loop calculations. The principal proposition and theorem numbers have been retained.
