@@ -12,6 +12,7 @@ The simultaneous right translation of odd order is constructed in even order wit
 
 ### Current preprint, 36 pages
 
+- Reference [8] cites the full Feit–Thompson paper, pp. 775–1029. The title now links to the [journal issue](https://msp.org/pjm/1963/13-3/index.xhtml). The earlier DOI covered only Chapter I, pp. 775–787.
 - Lemma 4.5 uses $\Sigma$ for its generating set. Lemma 6.5 explicitly takes $\Sigma=\{h_b\mid b^2=e\}$. The subgroup $K$ in Lemma 5.3 realizes the $K$ of Lemma 4.4. Other uses of $K$ in the exposition have been separated. The subspace in Lemma A.1 and the conjugates in Lemma 7.3 no longer share the notation $W$ with Lemma A.10.
 - Table 1 includes the repetition of powers in Proposition 3.3, the odd-order square roots and the divisibility argument in Lemma 7.6. The opening of Section 6 gives a single outline. Lemma 7.3 recovers both elements by raising their common square to the power $(m+1)/2$, where $m$ is their common odd order.
 - Corollary 8.1 makes the factor-order argument explicit. Fibers of each quotient in the composition series are cosets of equal size. This justifies the choice of a factor whose order is divisible by $p$.
