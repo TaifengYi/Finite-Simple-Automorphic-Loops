@@ -12,9 +12,35 @@ For the two examples see [the separate Lean checks](EXAMPLES.md).
 
 After `lake build Solution`, run `python3 scripts/check_index.py --lean`
 from the project root to check the source links, resolve the names and
-check the example proofs. To regenerate this file use `--write`.
+check the examples and the fixed subloop argument. To regenerate this file use `--write`.
 
-| Result | Lean declarations in proof order |
+## Lean glossary
+
+Here `L` is the loop and `ha` is a proof of `L.Automorphic`. The set
+`L.involutionSquares` generates $Y$.
+
+| Paper | Expression | Source |
+| --- | --- | --- |
+| $L_x$ | `L.left x` | [`Palomar.Loop.left`](../Palomar/Basic.lean#L32) |
+| $P_x$ | `L.coreStep ha x` | [`Palomar.Loop.coreStep`](../Palomar/InnerAction.lean#L127) |
+| $R_x$ | `L.right x` | [`Palomar.Loop.right`](../Palomar/Basic.lean#L33) |
+| $\tau_x$ | `L.twist x` | [`Palomar.Loop.twist`](../Palomar/InnerRotation.lean#L25) |
+| $G$ | `L.mlt` | [`Palomar.Loop.mlt`](../Palomar/Basic.lean#L38) |
+| $\alpha_z$ | `L.shiftInner c z` | [`Palomar.Loop.shiftInner`](../Palomar/OddTransport.lean#L24) |
+| $H$ | `L.inn` | [`Palomar.Loop.inn`](../Palomar/InnerAction.lean#L23) |
+| $\{h_b\mid b^2=e\}$ | `L.involutionSquares` | [`Palomar.Loop.involutionSquares`](../Palomar/InnerSquare.lean#L153) |
+| $J$ | `L.inversion ha` | [`Palomar.Loop.inversion`](../Palomar/Inversion.lean#L115) |
+| $A(x,y)$ | `L.leftInner x y` | [`Palomar.Loop.leftInner`](../Palomar/Diamond.lean#L50) |
+| $d_x$ | `L.label ha x` | [`Palomar.Loop.label`](../Palomar/Labels.lean#L23) |
+| $x+y$ | `L.diamond x y` | [`Palomar.Loop.diamond`](../Palomar/Diamond.lean#L41) |
+
+## Results
+
+Lemma 5.1 in the paper starts from the fixed subloop. The Lean proof uses
+maximality of the stabilizer to establish the normalizer equality first. The
+[separate checks](EXAMPLES.md) also verify the fixed subloop proof.
+
+| Result | Lean declarations |
 | --- | --- |
 | Lemma 2.1 | [`Palomar.Loop.simple_iff_normal`](../Palomar/Simplicity.lean#L120)<br>[`Palomar.Loop.inn_maximal`](../Palomar/InnerAction.lean#L34) |
 | Lemma 2.2 | [`Palomar.Loop.transport_mul`](../Palomar/Inversion.lean#L50)<br>[`Palomar.Loop.transport_power`](../Palomar/Powers.lean#L43) |
@@ -27,10 +53,10 @@ check the example proofs. To regenerate this file use `--write`.
 | Corollary 3.4 | [`Palomar.Loop.centralizer_eq_bot_of_normalized`](../Palomar/Socle.lean#L151)<br>[`Palomar.normal_nonsolvable_of_nonabelian`](../Palomar/Radical.lean#L18) |
 | Lemma 4.1 | [`Palomar.Loop.even_iff_involution`](../Palomar/Parity.lean#L76) |
 | Proposition 4.2 | [`Palomar.Loop.even_of_group_theorems`](../Palomar/Isolated.lean#L131) |
-| Lemma G.1 | [`Palomar.odd_prime_inverted`](../Palomar/OddRotation.lean#L24) |
-| Lemma G.2 | [`Palomar.Paired.trivial_of_centralizer`](../Palomar/InnerCommutator.lean#L94) |
-| Lemma G.3 | [`Palomar.InvolutionDisplacement.centralizes`](../Palomar/InnerSquare.lean#L119) |
-| Lemma 5.1 | [`Palomar.Loop.inn_normal_fixed`](../Palomar/InnerAction.lean#L87)<br>[`Palomar.Loop.inn_normal_twoGroup`](../Palomar/InnerAction.lean#L97) |
+| Lemma 4.3 | [`Palomar.odd_prime_inverted`](../Palomar/OddRotation.lean#L24) |
+| Lemma 4.4 | [`Palomar.Paired.trivial_of_centralizer`](../Palomar/InnerCommutator.lean#L94) |
+| Lemma 4.5 | [`Palomar.InvolutionDisplacement.centralizes`](../Palomar/InnerSquare.lean#L119) |
+| Lemma 5.1 | [`Palomar.Loop.inn_normalizer`](../Palomar/InnerAction.lean#L73)<br>[`Palomar.Loop.inn_normal_fixed`](../Palomar/InnerAction.lean#L87)<br>[`Palomar.Loop.inn_normal_twoGroup`](../Palomar/InnerAction.lean#L97) |
 | Lemma 5.2 | [`Palomar.Loop.labels_fix_product`](../Palomar/InnerAction.lean#L171)<br>[`Palomar.Loop.involution_step`](../Palomar/InnerAction.lean#L185)<br>[`Palomar.Loop.commute_innerStep_iff`](../Palomar/InnerUnique.lean#L62)<br>[`Palomar.Loop.shift_pair_inverted`](../Palomar/InnerEven.lean#L167) |
 | Lemma 5.3 | [`Palomar.Loop.inn_abelian_sqrt`](../Palomar/InnerRadical.lean#L81)<br>[`Palomar.difference_factorization`](../Palomar/InnerRadical.lean#L54) |
 | Proposition 5.4 | [`Palomar.Loop.inn_abelian_eq_bot`](../Palomar/InnerRadical.lean#L110)<br>[`Palomar.Loop.inn_normal_nonsolvable`](../Palomar/InnerRadical.lean#L196) |

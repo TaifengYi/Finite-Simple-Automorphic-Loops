@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "DECLARATIONS.md"
-RESULT = re.compile(r"\\begin\{(theorem|lemma|proposition|corollary|tool|example)\}"
+RESULT = re.compile(r"\\begin\{(theorem|lemma|proposition|corollary|example)\}"
                     r"(?:\[[^\n]*\])?\\label\{([^}]+)\}")
 ROW = re.compile(r"^(?:\\ref\{([^}]+)\})? & \\lean\{(\w+)\} & (.*)\\\\$", re.M)
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -26,11 +26,11 @@ def numbers(tex):
     counts = Counter()
     for section, part in enumerate(tex.split(r"\section{")[1:], 1):
         for kind, key in RESULT.findall(part):
-            counter = "G" if kind == "tool" else ("A" if section == 8 else str(section))
+            counter = "A" if section == 8 else str(section)
             counts[counter] += 1
             if section == 1 or kind == "example":
                 continue
-            name = "Lemma" if kind == "tool" else kind.capitalize()
+            name = kind.capitalize()
             titles[key] = f"{name} {counter}.{counts[counter]}"
     return titles
 
@@ -44,6 +44,28 @@ def link(path, name):
     hits = [i for i, line in enumerate(lines, 1) if re.search(pattern, line)]
     require(len(hits) == 1, f"Expected one source location for {name} in {path}, got {hits}")
     return f"[`Palomar.{name}`](../{path}#L{hits[0]})"
+
+
+def glossary(tex):
+    """Locate the definitions used by the glossary and check their applications."""
+    sources = {
+        "left": "Basic", "right": "Basic", "mlt": "Basic", "inn": "InnerAction",
+        "inversion": "Inversion", "label": "Labels", "coreStep": "InnerAction",
+        "twist": "InnerRotation", "shiftInner": "OddTransport",
+        "involutionSquares": "InnerSquare", "leftInner": "Diamond", "diamond": "Diamond",
+    }
+    notation = tex.split(r"\subsection{Lean glossary}")[1].split(r"\subsection{Reading the index}")[0]
+    items = re.findall(r"(\$[^$\n]+\$) & \\lean\{(L\.(\w+)[ \w]*)\}", notation)
+    require(len(items) == len(sources) and {n for _, _, n in items} == sources.keys(),
+            "Check the twelve expressions in the notation table")
+    lines = ["| Paper | Expression | Source |", "| --- | --- | --- |"]
+    checks = ["section", "variable {Q : Type} (L : Palomar.Loop Q) (ha : L.Automorphic) (x y c z : Q)"]
+    for symbol, expr, name in items:
+        location = link(f"Palomar/{sources[name]}.lean", "Loop." + name)
+        lines.append(f"| {symbol} | `{expr}` | {location} |")
+        checks.append("#check " + expr)
+    checks.append("end")
+    return "\n".join(lines), "\n".join(checks)
 
 
 def index():
@@ -63,7 +85,8 @@ def index():
             names.append("Palomar." + name)
             current.append(link(f"Palomar/{module}.lean", name))
     require(list(rows) == list(titles) and len(rows) == 45, "Incomplete or reordered result list")
-    require(len(names) == 88, "Check the number of declarations in Appendix B")
+    require(len(names) == 89, "Check the number of declarations in Appendix B")
+    table, checks = glossary(tex)
     target = "finite_simple_automorphic_loop_is_group"
     doc = f"""# From the preprint to Lean
 
@@ -79,14 +102,27 @@ For the two examples see [the separate Lean checks](EXAMPLES.md).
 
 After `lake build Solution`, run `python3 scripts/check_index.py --lean`
 from the project root to check the source links, resolve the names and
-check the example proofs. To regenerate this file use `--write`.
+check the examples and the fixed subloop argument. To regenerate this file use `--write`.
 
-| Result | Lean declarations in proof order |
+## Lean glossary
+
+Here `L` is the loop and `ha` is a proof of `L.Automorphic`. The set
+`L.involutionSquares` generates $Y$.
+
+{table}
+
+## Results
+
+Lemma 5.1 in the paper starts from the fixed subloop. The Lean proof uses
+maximality of the stabilizer to establish the normalizer equality first. The
+[separate checks](EXAMPLES.md) also verify the fixed subloop proof.
+
+| Result | Lean declarations |
 | --- | --- |
 """
     for key, links in rows.items():
         doc += f"| {titles[key]} | {'<br>'.join(links)} |\n"
-    return doc, ["Palomar." + target, "Palomar.kinyon", *names]
+    return doc, ["Palomar." + target, "Palomar.kinyon", *names], checks
 
 
 def check_lean(source, expected):
@@ -105,21 +141,23 @@ def main():
     parser.add_argument("--write", action="store_true", help="regenerate docs/DECLARATIONS.md")
     parser.add_argument("--lean", action="store_true", help="requires lake build Solution")
     args = parser.parse_args()
-    doc, names = index()
+    doc, names, checks = index()
     if args.write:
         OUTPUT.write_text(doc, encoding="utf-8")
     require(OUTPUT.read_text(encoding="utf-8") == doc, "Stale declaration links. Use --write.")
-    print("Source links checked for Theorem 1.1 and all 45 results in Appendix B.")
+    print("Source links checked for Theorem 1.1, all 45 results and the 12 glossary entries.")
     if args.lean:
-        check_lean("import Solution\n" + "".join(f"#print axioms {n}\n" for n in names), names)
+        queries = "".join(f"#print axioms {n}\n" for n in names)
+        check_lean("import Solution\n" + checks + "\n" + queries, names)
         examples = (DOCS / "EXAMPLES.md").read_text(encoding="utf-8")
         blocks = re.findall(r"^```lean\n(.*?)^```$", examples, re.S | re.M)
-        require(len(blocks) == 2, "Expected two example files")
+        require(len(blocks) == 3, "Expected the two examples and Lemma 5.1")
         check_lean(blocks[0], ["EditorialChecks.example_permutations",
                                "EditorialChecks.group_calculation"])
         check_lean(blocks[1], [f"Palomar.OrderEight.{n}" for n in
                               ("factorization", "displacement_apply", "kernel_central", "order_eight")])
-        print("All indexed names and both examples checked.")
+        check_lean(blocks[2], ["EditorialChecks.fixed_and_normalizer"])
+        print("Checked the glossary, index, both examples and the fixed subloop argument.")
 
 
 if __name__ == "__main__":
