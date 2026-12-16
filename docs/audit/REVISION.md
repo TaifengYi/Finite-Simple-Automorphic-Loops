@@ -10,7 +10,17 @@ This record includes repairs, proofs of previously compressed steps, improvement
 
 The simultaneous right translation of odd order is constructed in even order with nontrivial inversion. In Example 2.6 the special feature is the odd prime order of the product of the two displacements. The common kernel in the exponent-two argument belongs to the sums $D(a,b)+D(b,a)$.
 
-The reading revision preserves the theorem and the Lean proof. These page numbers refer to the 28-page main preprint.
+### Current preprint, 32 pages
+
+- Pages 1–5 present the Lagrange corollary, two independently usable theorems and the proof diagram. Appendix A uses Section 2 directly. Lemma 7.6 is an independent input to Proposition 7.7. Lemma 2.2 names the two-point principle. In Lemma 2.5 only the injectivity and the resulting order equality need simplicity and nontrivial inversion. Example 2.7 shows that $cc=e$ can coexist with $L_c^2=R_c^2=J\ne1$ and $P_c=P_e$. The proper normal subloop has order two.
+- Pages 10–11 collect the group arguments. Lemmas G.2 and G.3 contain the abstract arguments previously in Lemmas 5.3 and 6.5. The new Lemmas 5.3 and 6.5 give the relevant loop calculations. The principal proposition and theorem numbers have been retained.
+- Pages 11–20 follow the example in $A_5$ through the two translation results. Tables 1 and 2 separate notation at $c$ from notation at a variable point $z$. The commutator in Proposition 6.4 is $[h_b,t]=h_c k_{bc} h_c^{-1}$. Conjugation by $h_c$ preserves $Z_t$. Lemma G.3 yields centralization, Lemma 6.5 gives the common fixed point $c\ne e$, and Lemma 5.1 then gives $Y=1$. The condition $c\ne e$ matters because all the squares already fix $e$.
+- Pages 21–28 explain the scope of the alternative to the primitive group classification used in the earlier solvability proof. The linearization first treats pairs in $M$ and only then extends by linearity.
+- Pages 28–32 index the proof in Lean and give the checking instructions and disclosure. See [the declarations with source links](../DECLARATIONS.md) and [the separate Lean checks of both examples](../EXAMPLES.md). These changes leave the formal proof inputs unchanged.
+
+### Earlier reading revision, 28 pages
+
+The following page and lemma numbers refer to that version.
 
 - **Pages 9–12.** Table 1 collects the notation. The calculation in $A_5$ continues Example 2.6 and shows why multiplying $u$ by its commuting conjugate leaves a right translation. Formula (5.4) distinguishes $b$ from $u(c)$ and recovers $u^2$ from the point $x_u$.
 - **Pages 13–15.** The goal is to find a common fixed point of the translation squares. In Lemma 6.1 the permutation $\rho_i$ is the inverse of the one used in the formal proof. In Lemma 6.5 the set $Z_t$ is itself an abelian subgroup because its members commute. The radical of $Y$ is characteristic in $Y$, which supplies the normality needed in $H$.
