@@ -69,7 +69,9 @@ The library contains the necessary group proofs as source. A first build may tak
 
 ## How the proof works
 
-The [preprint](docs/Proof.pdf) states the theorem on page 1 and gives the strategy on page 2. For the main case, read Example 2.6 and then turn to the notation table and the calculation in $A_5$ on page 9. Sections 5–7 prove the two translation results and finish the main proof on page 18. Appendix A gives a direct proof of the known exponent-two case. Appendix B connects the argument to Lean. The last page contains the commands for checking the theorem.
+The [preprint](docs/Proof.pdf) opens with the conjecture and the Lagrange property. Theorems 1.3 and 1.4 isolate the regularity criterion and the translation identity. The diagram on page 3 shows where the three cases separate. On page 5, compare the calculation in $A_5$ with an eight-element automorphic loop in which an involution's translation has order four.
+
+For the main case, see the notation on pages 12 and 15 and the proof outline on page 15. The main proof ends on page 20. Appendix A treats the known exponent-two case. Appendix B and the [linked declaration index](docs/DECLARATIONS.md) relate the paper to Lean. The last page gives the verification commands. The [checks of the examples](docs/EXAMPLES.md) can be run separately.
 
 The [proof guide](docs/PROOF.md) gives definitions, the strategy and the odd-order argument. The proof retains the use of inversion and translation centralizers from Yi Taifeng's earlier manuscript, then takes a different route. It requires no classification of finite simple groups, enumeration of small loops, character table data or solvability theorem for loops.
 

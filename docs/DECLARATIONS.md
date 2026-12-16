@@ -1,0 +1,63 @@
+# From the preprint to Lean
+
+Theorem 1.1 is [`Palomar.finite_simple_automorphic_loop_is_group`](../Solution.lean#L32).
+It uses [`Palomar.kinyon`](../Palomar/Main.lean#L23). Theorems 1.3 and 1.4 restate
+Proposition 3.3 and Theorem 6.6. The paper derives Corollary 1.2 using the
+published reduction for the Lagrange property. It is outside the formalization.
+
+Each link opens a declaration or a field used in the proof. Some rows give
+the ingredients of a written argument. See [Appendix B](Proof.pdf#page=28)
+for differences in hypotheses, intermediate identities and conclusions.
+For the two examples see [the separate Lean checks](EXAMPLES.md).
+
+After `lake build Solution`, run `python3 scripts/check_index.py --lean`
+from the project root to check the source links, resolve the names and
+check the example proofs. To regenerate this file use `--write`.
+
+| Result | Lean declarations in proof order |
+| --- | --- |
+| Lemma 2.1 | [`Palomar.Loop.simple_iff_normal`](../Palomar/Simplicity.lean#L120)<br>[`Palomar.Loop.inn_maximal`](../Palomar/InnerAction.lean#L34) |
+| Lemma 2.2 | [`Palomar.Loop.transport_mul`](../Palomar/Inversion.lean#L50)<br>[`Palomar.Loop.transport_power`](../Palomar/Powers.lean#L43) |
+| Lemma 2.3 | [`Palomar.Loop.power_add`](../Palomar/Powers.lean#L58)<br>[`Palomar.Loop.commute_left_right_power`](../Palomar/Powers.lean#L101) |
+| Lemma 2.4 | [`Palomar.Loop.aaip`](../Palomar/Inversion.lean#L88)<br>[`Palomar.Loop.inversion_normalizes`](../Palomar/Inversion.lean#L168) |
+| Lemma 2.5 | [`Palomar.Loop.label_equivariant`](../Palomar/Labels.lean#L45)<br>[`Palomar.Loop.label_injective`](../Palomar/Labels.lean#L59)<br>[`Palomar.Loop.coreStep_injective`](../Palomar/InnerUnique.lean#L26)<br>[`Palomar.Loop.coreStep_power`](../Palomar/DiagonalPower.lean#L19) |
+| Lemma 3.1 | [`Palomar.Diagonal.biaffine_simple`](../Palomar/DiagonalDefects.lean#L168) |
+| Lemma 3.2 | [`Palomar.Loop.irreducible_defect`](../Palomar/Affine.lean#L97)<br>[`Palomar.Affine.Laws.w2`](../Palomar/AffineLie.lean#L177)<br>[`Palomar.Affine.Laws.vanishes`](../Palomar/AffineLie.lean#L189) |
+| Proposition 3.3 | [`Palomar.Loop.associative_of_regular_normal`](../Palomar/Affine.lean#L190) |
+| Corollary 3.4 | [`Palomar.Loop.centralizer_eq_bot_of_normalized`](../Palomar/Socle.lean#L151)<br>[`Palomar.normal_nonsolvable_of_nonabelian`](../Palomar/Radical.lean#L18) |
+| Lemma 4.1 | [`Palomar.Loop.even_iff_involution`](../Palomar/Parity.lean#L76) |
+| Proposition 4.2 | [`Palomar.Loop.even_of_group_theorems`](../Palomar/Isolated.lean#L131) |
+| Lemma G.1 | [`Palomar.odd_prime_inverted`](../Palomar/OddRotation.lean#L24) |
+| Lemma G.2 | [`Palomar.Paired.trivial_of_centralizer`](../Palomar/InnerCommutator.lean#L94) |
+| Lemma G.3 | [`Palomar.InvolutionDisplacement.centralizes`](../Palomar/InnerSquare.lean#L119) |
+| Lemma 5.1 | [`Palomar.Loop.inn_normal_fixed`](../Palomar/InnerAction.lean#L87)<br>[`Palomar.Loop.inn_normal_twoGroup`](../Palomar/InnerAction.lean#L97) |
+| Lemma 5.2 | [`Palomar.Loop.labels_fix_product`](../Palomar/InnerAction.lean#L171)<br>[`Palomar.Loop.involution_step`](../Palomar/InnerAction.lean#L185)<br>[`Palomar.Loop.commute_innerStep_iff`](../Palomar/InnerUnique.lean#L62)<br>[`Palomar.Loop.shift_pair_inverted`](../Palomar/InnerEven.lean#L167) |
+| Lemma 5.3 | [`Palomar.Loop.inn_abelian_sqrt`](../Palomar/InnerRadical.lean#L81)<br>[`Palomar.difference_factorization`](../Palomar/InnerRadical.lean#L54) |
+| Proposition 5.4 | [`Palomar.Loop.inn_abelian_eq_bot`](../Palomar/InnerRadical.lean#L110)<br>[`Palomar.Loop.inn_normal_nonsolvable`](../Palomar/InnerRadical.lean#L196) |
+| Proposition 5.5 | [`Palomar.Loop.exists_odd_rotation`](../Palomar/OddRotation.lean#L83)<br>[`Palomar.Loop.odd_inner_pair`](../Palomar/InnerRotation.lean#L141) |
+| Lemma 5.6 | [`Palomar.Loop.twist_factor`](../Palomar/InnerRotation.lean#L100)<br>[`Palomar.Loop.twist_conj`](../Palomar/InnerRotation.lean#L123)<br>[`Palomar.Loop.commute_twist_of_core`](../Palomar/InnerRotation.lean#L173) |
+| Lemma 6.1 | [`Palomar.Loop.right_orbit`](../Palomar/DiagonalDelta.lean#L84)<br>[`Palomar.Loop.displacement_shift_sq`](../Palomar/InnerEven.lean#L58) |
+| Lemma 6.2 | [`Palomar.Loop.shift_difference_commutes`](../Palomar/InnerEven.lean#L194)<br>[`Palomar.Loop.shift_commute_odd`](../Palomar/ShiftOdd.lean#L159) |
+| Lemma 6.3 | [`Palomar.Loop.shift_difference_odd`](../Palomar/ShiftOdd.lean#L178) |
+| Proposition 6.4 | [`Palomar.Loop.square_step_commutator`](../Palomar/InnerShift.lean#L49)<br>[`Palomar.Loop.square_step_exchange`](../Palomar/InnerShift.lean#L76)<br>[`Palomar.Loop.square_step_odd`](../Palomar/InnerShiftOdd.lean#L19) |
+| Lemma 6.5 | [`Palomar.Loop.involutionSquares_normal`](../Palomar/InnerSquare.lean#L157)<br>[`Palomar.Loop.central_involutionSquares`](../Palomar/InnerSquare.lean#L172) |
+| Theorem 6.6 | [`Palomar.Loop.left_square_of_involution`](../Palomar/InnerSquare.lean#L193)<br>[`Palomar.Loop.involution_right_sq`](../Palomar/InnerShift.lean#L33) |
+| Lemma 7.1 | [`Palomar.Loop.right_displacement_centralizes`](../Palomar/DiagonalDelta.lean#L146) |
+| Lemma 7.2 | [`Palomar.Loop.step_quotient`](../Palomar/DiagonalQuotient.lean#L83)<br>[`Palomar.Loop.exists_step_rotation`](../Palomar/DiagonalQuotient.lean#L44)<br>[`Palomar.Loop.shift_preserves_odd`](../Palomar/DiagonalTransport.lean#L150) |
+| Lemma 7.3 | [`Palomar.Loop.coreStep_commuting_product`](../Palomar/InnerDirections.lean#L41) |
+| Lemma 7.4 | [`Palomar.Loop.commute_right_shift`](../Palomar/DiagonalTransport.lean#L84)<br>[`Palomar.Loop.right_shift_power`](../Palomar/DiagonalTransport.lean#L125) |
+| Proposition 7.5 | [`Palomar.Loop.right_power_of_step_inverted`](../Palomar/DiagonalTransport.lean#L160)<br>[`Palomar.Loop.left_power_of_step_inverted`](../Palomar/DiagonalTransport.lean#L178) |
+| Lemma 7.6 | [`Palomar.Loop.inverse_pair_commutes`](../Palomar/DiagonalPair.lean#L136)<br>[`Palomar.Loop.inverse_pair_coprime`](../Palomar/DiagonalCoprime.lean#L26) |
+| Proposition 7.7 | [`Palomar.Loop.exists_right_centralizing_involutions`](../Palomar/DiagonalCoprime.lean#L90)<br>[`Palomar.Loop.associative_of_centralizing_involutions`](../Palomar/InvolutionClosure.lean#L81) |
+| Lemma A.1 | [`Palomar.Loop.diamond_irreducible`](../Palomar/Diamond.lean#L338)<br>[`Palomar.Loop.mul_diamond_squares`](../Palomar/DiamondAction.lean#L33) |
+| Lemma A.2 | [`Palomar.Loop.edge_commutator_sq`](../Palomar/Minority.lean#L109)<br>[`Palomar.Loop.left_commutator_sq`](../Palomar/Minority.lean#L112) |
+| Lemma A.3 | [`Palomar.Loop.line_diamond`](../Palomar/Line.lean#L83)<br>[`Palomar.Loop.line_move`](../Palomar/Line.lean#L100)<br>[`Palomar.Loop.line_conj`](../Palomar/LineAction.lean#L51)<br>[`Palomar.Loop.line_fixed_left_iff`](../Palomar/LineAction.lean#L42) |
+| Proposition A.4 | [`Palomar.Loop.exists_involutive_translation`](../Palomar/TranslationSylow.lean#L177)<br>[`Palomar.Loop.involutivePoints_span`](../Palomar/TernaryLoop.lean#L115) |
+| Lemma A.5 | [`Palomar.Loop.left_commute_square_image`](../Palomar/Sandwich.lean#L142)<br>[`Palomar.Loop.leftInner_fixes_square_image`](../Palomar/Sandwich.lean#L196) |
+| Lemma A.6 | [`Palomar.Ternary.exists_trilinear`](../Palomar/TernaryExtension.lean#L47)<br>[`Palomar.Loop.exists_ternary_laws`](../Palomar/TernaryLoop.lean#L145) |
+| Lemma A.7 | [`Palomar.Ternary.Trilinear.laws`](../Palomar/TernaryExtension.lean#L137)<br>[`Palomar.Loop.square_diamond_eq`](../Palomar/TernaryLoop.lean#L80) |
+| Lemma A.8 | [`Palomar.Ternary.Laws.zero_comp`](../Palomar/Ternary.lean#L29)<br>[`Palomar.Ternary.Laws.left_left`](../Palomar/TernaryProducts.lean#L118)<br>[`Palomar.Ternary.Laws.right_left`](../Palomar/TernaryProducts.lean#L145)<br>[`Palomar.Ternary.Laws.right_right`](../Palomar/TernaryProducts.lean#L155) |
+| Lemma A.9 | [`Palomar.Ternary.Laws.derivation`](../Palomar/TernaryProducts.lean#L224) |
+| Lemma A.10 | [`Palomar.Ternary.Laws.four_central`](../Palomar/TernaryLie.lean#L129) |
+| Lemma A.11 | [`Palomar.Ternary.Laws.exists_fixed`](../Palomar/TernaryFixed.lean#L86) |
+| Proposition A.12 | [`Palomar.Loop.associative_of_inversion_eq_one`](../Palomar/ExponentTwo.lean#L31) |

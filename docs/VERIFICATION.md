@@ -135,6 +135,18 @@ The two compilers agree down to the exported proof data. Substituting the 4.37.0
 
 To compare the finite group sources with an existing AxiomMath/CFSG checkout containing [the pinned commit](https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0), run `python3 scripts/vendor_inventory.py /path/to/CFSG`. The inventory found 1,408 files unchanged, 282 adapted and two added. It also matched both licenses and the upstream third-party inventory.
 
+## Checking Appendix B and the examples
+
+After building `Solution`, run `python3 scripts/check_index.py --lean` at the project root.
+The checker reads the tables from the paper, locates each name in its source file,
+compares the resulting links with [the index](DECLARATIONS.md) and asks Lean to print
+the axioms of the listed declarations and the two main entry points. It then checks
+the two standalone proofs in [the examples](EXAMPLES.md) with Lean. The permitted
+axioms are `propext`, `Classical.choice` and `Quot.sound`. Without `--lean` only
+the source links and the table coverage are checked. These checks cannot establish
+the mathematical correspondence between a prose statement and a Lean declaration.
+Appendix B discusses the cases where the formal proof uses different intermediate steps.
+
 ## Papers and numerical checks
 
 The [main preprint](Proof.pdf) has a single self-contained [LaTeX source](Proof.tex). The earlier [local descent manuscript](LocalDescent.tex) and the [correction note](Errata.tex) are retained for reference. From the repository root run
@@ -146,7 +158,7 @@ python3 scripts/check_audit.py
 
 To make an archive with only `Proof.tex`, add `--arxiv-source Kinyon-arXiv-source.tar.gz` to the first command. Choose a path that does not already exist. This is a local packaging step. The bibliography is part of the source and no BibTeX run is required. The [suggested arXiv metadata](arXiv-metadata.txt) is separate. The paper checker compares its title, author and abstract with the TeX file, and its page count with the PDF when PDF checks are enabled. To compile just the preprint, copy `docs/Proof.tex` to an empty directory and run `pdflatex -no-shell-escape -halt-on-error Proof.tex` three times there.
 
-- The [paper check](../scripts/check_papers.py) checks the main preprint's numbering, references, statement and proof counts, bibliography and source digest. It also checks that the notation table precedes Theorem 6.6 and that the proof of Theorem 1.1 closes before the two appendices. It checks the earlier manuscript's numbered items and compares its table data with the GAP inputs. With `--readback` it reads the supplied PDFs with Poppler's `pdftotext`. With `--build` it runs pdfLaTeX three times per paper in a temporary directory with shell escape disabled, checks references, formatting warnings and code extraction, and verifies that the instructions and AI declaration appear on the last page. Add `--output new-directory` to keep the PDFs. The local run used TeX Live 2025 with amsart, Latin Modern, mathtools, booktabs, microtype, upquote and the other packages in the preambles, including mathpazo, TikZ and titlesec for the earlier documents, and Poppler 25.03.0. Font and package versions can change the PDF bytes.
+- The [paper check](../scripts/check_papers.py) checks the main preprint's numbering, references, statement and proof counts, bibliography and source digest. It also checks that the diagram, both examples and the two notation tables precede Theorem 6.6 and that the proof of Theorem 1.1 closes before the two appendices. It checks the earlier manuscript's numbered items and compares its table data with the GAP inputs. With `--readback` it reads the supplied PDFs with Poppler's `pdftotext`. With `--build` it runs pdfLaTeX three times per paper in a temporary directory with shell escape disabled, checks references, formatting warnings and code extraction, and verifies that the instructions and AI declaration appear on the last page. Add `--output new-directory` to keep the PDFs. The local run used TeX Live 2025 with amsart, Latin Modern, mathtools, booktabs, microtype, upquote, TikZ, float and the other packages in the preambles, including mathpazo and titlesec for the earlier documents, and Poppler 25.03.0. Font and package versions can change the PDF bytes.
 - The [audit script](../scripts/check_audit.py) replays four GAP scripts and two Python calculations. GAP 4.14.0 with CTblLib 1.3.11 reproduced all six stored transcripts together with Python. Use `GAP=/path/to/gap` to select a specific GAP executable. The [reconstructed companion](audit/Automorphic_Loops_Certificates.g) covers all 18 rows of Table 6 and all 13 non-order witnesses. The table inputs, computational evidence and [correction record](audit/REVISION.md) can be read separately. These replays do not check every argument or reference in the paper.
 
 ## Scope of registry preparation
