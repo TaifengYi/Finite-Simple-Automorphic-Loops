@@ -138,10 +138,11 @@ To compare the finite group sources with an existing AxiomMath/CFSG checkout con
 ## Checking Appendix B and the examples
 
 After building `Solution`, run `python3 scripts/check_index.py --lean` at the project root.
-The checker reads the tables from the paper, locates each name in its source file,
-compares the resulting links with [the index](DECLARATIONS.md) and asks Lean to print
-the axioms of the listed declarations and the two main entry points. It then checks
-the two standalone proofs in [the examples](EXAMPLES.md) with Lean. The permitted
+The checker reads Appendix B, locates each name in its source file and compares the
+links with [the glossary and index](DECLARATIONS.md). Lean checks all twelve expressions
+in the glossary with the types of the loop, variables and automorphicity proof in scope.
+It prints the axioms of the 89 indexed declarations and both main entry points. It then checks
+[both examples and the fixed subloop proof of Lemma 5.1](EXAMPLES.md) with Lean. The permitted
 axioms are `propext`, `Classical.choice` and `Quot.sound`. Without `--lean` only
 the source links and the table coverage are checked. These checks cannot establish
 the mathematical correspondence between a prose statement and a Lean declaration.

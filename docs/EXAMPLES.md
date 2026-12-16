@@ -1,10 +1,10 @@
-# Two examples from Section 2
+# Lean checks of Examples 2.6 and 2.7 and the fixed subloop argument
 
 From the repository root, after `lake build Solution`, run
-`python3 scripts/check_index.py --lean` to check both Lean blocks and
-the declarations in Appendix B. Alternatively, save either block as
+`python3 scripts/check_index.py --lean` to check all three Lean blocks and
+the declarations in Appendix B. Alternatively, save any block as
 a separate file and run `lake env lean /path/to/file.lean`. The proof
-of Theorem 1.1 imports neither example.
+of Theorem 1.1 is independent of these checks.
 
 ## Example 2.6 in the alternating group
 
@@ -359,4 +359,82 @@ theorem order_eight :
 #print axioms order_eight
 
 end Palomar.OrderEight
+```
+
+
+## Lemma 5.1 via the fixed subloop
+
+The main project proves the normalizer equality by maximality and then identifies
+the fixed points. This independent proof follows the new order of the paper.
+Every element of the normalizer preserves the common fixed set. This makes that
+set a normal subloop, so simplicity and nontriviality of the subgroup force the
+set to be the singleton identity. The normalizer must therefore fix the identity.
+
+```lean
+/-
+Copyright 2026 Yi Taifeng. Distributed under the Apache License, Version 2.0.
+
+Alternative argument for the first two conclusions of Lemma 5.1.
+Run lake env lean /path/to/FixedSubloop.lean from the project root.
+This independent check is outside the import tree of Solution.
+-/
+import Palomar.Simplicity
+import Palomar.InnerAction
+
+open Equiv Subgroup
+namespace EditorialChecks
+
+variable {Q : Type*} (L : Palomar.Loop Q) {N : Subgroup (Perm Q)}
+
+def commonFixed (N : Subgroup (Perm Q)) : Set Q := {x | ∀ n ∈ N, n x = x}
+
+theorem preserves_commonFixed {g : Perm Q}
+    (hg : g ∈ normalizer (N : Set (Perm Q))) {x : Q} (hx : x ∈ commonFixed N) :
+    g x ∈ commonFixed N := by
+  intro n hn
+  have h := ((normalizer (N : Set (Perm Q))).inv_mem hg n).mp hn
+  rw [inv_inv] at h
+  have he := hx _ h
+  rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_eq_iff_eq] at he
+  exact he
+
+theorem commonFixed_normal (ha : L.Automorphic) (hn : N ≤ L.inn)
+    (hN : L.inn ≤ normalizer (N : Set (Perm Q))) :
+    L.NormalSubloop (commonFixed N) := by
+  have aut (n : Perm Q) (h : n ∈ N) : L.IsAut n :=
+    ha n (L.inn_le_mlt (hn h)) (L.inn_fix (hn h))
+  refine ⟨fun _ h => L.inn_fix (hn h), ?_, ?_, ?_, ?_⟩
+  · intro x y hx hy n h
+    rw [aut _ h x y, hx n h, hy n h]
+  · intro x y hx hy n h
+    have hc := (L.commute_translations (aut n h) (hx n h)).1
+    change (n * (L.left x)⁻¹) y = _
+    rw [hc.inv_right.eq, Perm.mul_apply, hy n h]
+  · intro x y hx hy n h
+    have hc := (L.commute_translations (aut n h) (hy n h)).2
+    change (n * (L.right y)⁻¹) x = _
+    rw [hc.inv_right.eq, Perm.mul_apply, hx n h]
+  · intro g hg he x hx
+    exact preserves_commonFixed (hN (L.mem_inn.mpr ⟨hg,he⟩)) hx
+
+theorem fixed_and_normalizer (ha : L.Automorphic) (hs : L.Simple)
+    (hn : N ≤ L.inn) (hne : N ≠ ⊥) (hN : L.inn ≤ normalizer (N : Set (Perm Q))) :
+    commonFixed N = {L.e} ∧ L.mlt ⊓ normalizer (N : Set (Perm Q)) = L.inn := by
+  have hF := commonFixed_normal L ha hn hN
+  have he : commonFixed N = {L.e} := by
+    rcases L.simple_iff_normal.mp hs _ hF with h | h
+    · exact h
+    · exfalso
+      apply hne
+      refine bot_unique fun n hn' => mem_bot.mpr (Perm.ext fun x => ?_)
+      have hx : x ∈ commonFixed N := h.symm ▸ Set.mem_univ x
+      exact hx n hn'
+  refine ⟨he, le_antisymm ?_ (le_inf L.inn_le_mlt hN)⟩
+  intro g hg
+  have hf := preserves_commonFixed hg.2 hF.one
+  rw [he] at hf
+  exact L.mem_inn.mpr ⟨hg.1, hf⟩
+
+#print axioms fixed_and_normalizer
+end EditorialChecks
 ```
