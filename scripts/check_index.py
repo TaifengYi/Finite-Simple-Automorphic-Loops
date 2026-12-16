@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link Appendix B to the proof sources and optionally check its names and examples."""
+"""Link Appendix B to the proof sources and optionally check its names, examples and corollaries."""
 import argparse
 from collections import Counter
 from pathlib import Path
@@ -26,9 +26,9 @@ def numbers(tex):
     counts = Counter()
     for section, part in enumerate(tex.split(r"\section{")[1:], 1):
         for kind, key in RESULT.findall(part):
-            counter = "A" if section == 8 else str(section)
+            counter = "A" if section == 9 else str(section)
             counts[counter] += 1
-            if section == 1 or kind == "example":
+            if section in (1, 8) or kind == "example":
                 continue
             name = kind.capitalize()
             titles[key] = f"{name} {counter}.{counts[counter]}"
@@ -86,23 +86,26 @@ def index():
             current.append(link(f"Palomar/{module}.lean", name))
     require(list(rows) == list(titles) and len(rows) == 45, "Incomplete or reordered result list")
     require(len(names) == 89, "Check the number of declarations in Appendix B")
+    for key, name in [("intro:lagrange", "lagrange"), ("outlook:cauchy", "exists_elementOrder_eq_prime")]:
+        row = r"Corollary~\ref{" + key + r"} & \lean{Palomar.Loop." + name + "}"
+        require(tex.count(row) == 1, f"Missing or duplicated corollary entry for {key}")
     table, checks = glossary(tex)
     target = "finite_simple_automorphic_loop_is_group"
     doc = f"""# From the preprint to Lean
 
 Theorem 1.1 is {link("Solution.lean", target)}.
 It uses {link("Palomar/Main.lean", "kinyon")}. Theorems 1.3 and 1.4 restate
-Proposition 3.3 and Theorem 6.6. The paper derives Corollary 1.2 using the
-published reduction for the Lagrange property. It is outside the formalization.
+Proposition 3.3 and Theorem 6.6. The [separate Lean proofs](CONSEQUENCES.md) of Corollaries 1.2 and 8.1
+are `Palomar.Loop.lagrange` and `Palomar.Loop.exists_elementOrder_eq_prime`.
 
 Each link opens a declaration or a field used in the proof. Some rows give
-the ingredients of a written argument. See [Appendix B](Proof.pdf#page=28)
+the ingredients of a written argument. See [Appendix B](Proof.pdf#page=32)
 for differences in hypotheses, intermediate identities and conclusions.
 For the two examples see [the separate Lean checks](EXAMPLES.md).
 
 After `lake build Solution`, run `python3 scripts/check_index.py --lean`
 from the project root to check the source links, resolve the names and
-check the examples and the fixed subloop argument. To regenerate this file use `--write`.
+check the examples, the fixed subloop argument and both corollaries. To regenerate this file use `--write`.
 
 ## Lean glossary
 
@@ -157,7 +160,12 @@ def main():
         check_lean(blocks[1], [f"Palomar.OrderEight.{n}" for n in
                               ("factorization", "displacement_apply", "kernel_central", "order_eight")])
         check_lean(blocks[2], ["EditorialChecks.fixed_and_normalizer"])
-        print("Checked the glossary, index, both examples and the fixed subloop argument.")
+        extra = (DOCS / "CONSEQUENCES.md").read_text(encoding="utf-8")
+        proofs = re.findall(r"^```lean\n(.*?)^```$", extra, re.S | re.M)
+        require(len(proofs) == 1, "Expected one Lean file proving the two corollaries")
+        check_lean(proofs[0], [f"Palomar.Loop.{n}" for n in
+                               ("lagrange", "exists_elementOrder_eq_prime", "cauchy")])
+        print("Checked the glossary, index, both examples, fixed subloop proof and both corollaries.")
 
 
 if __name__ == "__main__":

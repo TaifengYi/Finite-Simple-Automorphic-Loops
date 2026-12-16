@@ -2,17 +2,17 @@
 
 Theorem 1.1 is [`Palomar.finite_simple_automorphic_loop_is_group`](../Solution.lean#L32).
 It uses [`Palomar.kinyon`](../Palomar/Main.lean#L23). Theorems 1.3 and 1.4 restate
-Proposition 3.3 and Theorem 6.6. The paper derives Corollary 1.2 using the
-published reduction for the Lagrange property. It is outside the formalization.
+Proposition 3.3 and Theorem 6.6. The [separate Lean proofs](CONSEQUENCES.md) of Corollaries 1.2 and 8.1
+are `Palomar.Loop.lagrange` and `Palomar.Loop.exists_elementOrder_eq_prime`.
 
 Each link opens a declaration or a field used in the proof. Some rows give
-the ingredients of a written argument. See [Appendix B](Proof.pdf#page=28)
+the ingredients of a written argument. See [Appendix B](Proof.pdf#page=32)
 for differences in hypotheses, intermediate identities and conclusions.
 For the two examples see [the separate Lean checks](EXAMPLES.md).
 
 After `lake build Solution`, run `python3 scripts/check_index.py --lean`
 from the project root to check the source links, resolve the names and
-check the examples and the fixed subloop argument. To regenerate this file use `--write`.
+check the examples, the fixed subloop argument and both corollaries. To regenerate this file use `--write`.
 
 ## Lean glossary
 
@@ -85,5 +85,5 @@ maximality of the stabilizer to establish the normalizer equality first. The
 | Lemma A.8 | [`Palomar.Ternary.Laws.zero_comp`](../Palomar/Ternary.lean#L29)<br>[`Palomar.Ternary.Laws.left_left`](../Palomar/TernaryProducts.lean#L118)<br>[`Palomar.Ternary.Laws.right_left`](../Palomar/TernaryProducts.lean#L145)<br>[`Palomar.Ternary.Laws.right_right`](../Palomar/TernaryProducts.lean#L155) |
 | Lemma A.9 | [`Palomar.Ternary.Laws.derivation`](../Palomar/TernaryProducts.lean#L224) |
 | Lemma A.10 | [`Palomar.Ternary.Laws.four_central`](../Palomar/TernaryLie.lean#L129) |
-| Lemma A.11 | [`Palomar.Ternary.Laws.exists_fixed`](../Palomar/TernaryFixed.lean#L86) |
+| Proposition A.11 | [`Palomar.Ternary.Laws.exists_fixed`](../Palomar/TernaryFixed.lean#L86) |
 | Proposition A.12 | [`Palomar.Loop.associative_of_inversion_eq_one`](../Palomar/ExponentTwo.lean#L31) |
