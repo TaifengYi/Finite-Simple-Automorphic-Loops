@@ -106,7 +106,7 @@ The archive contains only `Proof.tex`. The [metadata](docs/arXiv-metadata.txt) c
 
 The problem comes from Johnson, Kinyon, Nagy and Vojtěchovský, [Problem 1.4](https://arxiv.org/abs/1006.3886), and [Kinyon's 2015 Durham lecture](https://www.maths.dur.ac.uk/events/Meetings/LMS/2015/PGTS15/talks/0663kiny.pdf), slide 25. The [structure theory](https://arxiv.org/abs/1210.1642) motivates the inversion and multiplication group arguments. The auxiliary law follows Jedlička, Kinyon and Vojtěchovský, [§6](https://arxiv.org/abs/0810.1065). The earlier [commutative solvability theorem](https://arxiv.org/abs/1111.7138) supplies background. All loop arguments needed here are proved in Lean. See [formalization.yaml](formalization.yaml) for the source relationships. Priority and novelty have not been established.
 
-Yi Taifeng is the project author and responsible maintainer. Proof components and manuscript calculations were checked in parallel by AI agents. There has been no separate human peer review or Palomar review of this package. It has not been submitted.
+Yi Taifeng is the project author and responsible maintainer. Proof components and manuscript calculations were checked in parallel by AI agents. The Lean 4 proof has been submitted, and accepted by the Palomar repository. The repository link is https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1.
 
 The project is licensed under [Apache-2.0](LICENSE). Credit for the incorporated group proofs belongs to their respective contributors. See [NOTICE](NOTICE) and [vendor/PROVENANCE.md](vendor/PROVENANCE.md).
 
