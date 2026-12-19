@@ -16,7 +16,7 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Verified locally.** Comparator accepted the statement, the axioms and all six kernel checks on Lean 4.37.0 and on the compiler selected by the pinned Mathlib revision. The `main` branch uses Lean 4.37.0. The `palomar` branch uses Lean 4.37.0-rc2 to align exactly with that revision of Mathlib. The only file that differs is `lean-toolchain`. No submission has been made.
+**Verified locally.** Comparator accepted the statement, the axioms and all six kernel checks on Lean 4.37.0 and on the compiler selected by the pinned Mathlib revision. The `main` branch uses Lean 4.37.0. The `palomar` branch uses Lean 4.37.0-rc2 to align exactly with that revision of Mathlib. The only file that differs is `lean-toolchain`. The Lean 4 proof has been submitted, and accepted in the Palomar repository.
 
 ## What Lean proves
 
