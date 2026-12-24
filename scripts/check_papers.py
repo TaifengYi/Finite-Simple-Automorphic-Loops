@@ -24,6 +24,15 @@ from verify import fingerprint, sources
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 CLAIM = "Palomar.finite_simple_automorphic_loop_is_group"
 PAPERS = ("Proof", "LocalDescent", "Errata")
+COMPACT = "Proof-Compact"
+PROJECT_URL = "https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops"
+PREPRINT_DISCLOSURE = (
+    "The author made substantial use of GPT 6.3 Astra in Codex to develop the proof, "
+    "formalize it in Lean 4, and draft and revise the manuscript. AI agents also "
+    "checked individual arguments and calculations. The model had access to "
+    "Visual Studio Code, Wolfram Alpha and Exa. The author takes full responsibility "
+    "for the mathematics, code and text."
+)
 DISCLOSURE = (
     "GPT 6.3 Astra had access to Visual Studio Code, Wolfram Alpha and Exa. "
     "GPT 6.3 Astra assisted substantially in Lean formalization, proof and manuscript "
@@ -78,10 +87,16 @@ def check_appendix(tex: str) -> None:
 
 def check_sources(name: str, tex: str) -> list[str]:
     where = tex.find(r"\section*{Checking the Lean proof}")
-    heading = r"\subsection*{AI declaration}" if name == "Proof" else r"\textbf{AI declaration.}"
-    decl = tex.find(heading)
-    require(0 < where < decl and tex.count("AI declaration") == 1
-            and DISCLOSURE in " ".join(tex[decl:].split()), f"{name} back matter changed")
+    if name == "Proof":
+        decl = tex.find(r"\textbf{AI Declaration.}")
+        require(0 < tex.find(r"\maketitle") < decl < tex.find(r"\section{Introduction}") < where
+                and tex.count("AI Declaration") == 1
+                and PREPRINT_DISCLOSURE in " ".join(tex[decl:].replace("~", " ").split()),
+                "The preprint must disclose AI use between the abstract and introduction")
+    else:
+        decl = tex.find(r"\textbf{AI declaration.}")
+        require(0 < where < decl and tex.count("AI declaration") == 1
+                and DISCLOSURE in " ".join(tex[decl:].split()), f"{name} back matter changed")
     commands = re.findall(r"\\begin{verbatim}\n(.*?)\n\\end{verbatim}", tex, re.S)
     require(commands[-2:] == [BUILD, CHECKS], f"{name} check instructions changed")
     if name == "LocalDescent":
@@ -113,7 +128,7 @@ def check_sources(name: str, tex: str) -> list[str]:
             r"\label{sec:two}", r"\label{fig:line}",
             r"\label{two:kernel}", r"\label{two:exponent}",
             r"\label{sec:lean}", r"\subsection{Following the argument}",
-            r"\subsection{Independent checks}", r"\begin{thebibliography}",
+            r"\subsection{Additional checks}", r"\begin{thebibliography}",
         ]
         positions = [tex.find(marker) for marker in markers]
         require(min(positions) >= 0 and positions == sorted(positions),
@@ -161,14 +176,30 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
     text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"]).decode()
     pages = text.rstrip("\f\n").split("\f")
     require("??" not in text and "\ufffd" not in text, f"Missing glyph or reference in {pdf.name}")
-    if pdf.stem == "Proof":
+    if pdf.stem in ("Proof", COMPACT):
+        narrow = pdf.stem == COMPACT
         require(all(c in "\t\n\f\r" or ord(c) >= 32 for c in text),
                 "Unmapped control characters in the preprint")
         require("python3 scripts/check_index.py --lean" in extracted(text).splitlines(),
                 "Appendix B must reproduce the index command with two ASCII hyphens")
-        require("Theorem 1.1" in pages[0] and "Proof of Theorem 1.1" in text
-                and f"{len(pages)} pages." in (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8"),
-                "Main theorem, proof or page count does not match the preprint metadata")
+        require("Theorem 1.1" in pages[int(narrow)] and "Proof of Theorem 1.1" in text,
+                f"Check Theorem 1.1 and its proof in {pdf.name}")
+        if not narrow:
+            require(f"{len(pages)} pages." in (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8"),
+                    "Page count does not match the preprint metadata")
+        require(text.count("AI Declaration.") == 1
+                and 0 < pages[0].find("Abstract.") < pages[0].find("AI Declaration.")
+                < pages[0].find("1. Introduction")
+                and PREPRINT_DISCLOSURE in " ".join(pages[0].split()),
+                f"Check the first-page AI Declaration in {pdf.name}")
+        require("the fibre of" in " ".join(pages[1].split()) and "Counting fibres" in pages[1],
+                "Corollary 1.2 must explain the count of fibres")
+        require(not re.search(r"^[ \t]*[xX]\.[ \t]*$", text, re.M),
+                f"Stranded variable in {pdf.name}")
+        refs = text.split("[3] AxiomMath,", 1)[-1].split("[4] R. Baer", 1)[0]
+        require(PROJECT_URL in pages[-1] and "[3] AxiomMath," in text and all(
+            f"https://github.com/{org}/CFSG" in refs for org in ("AxiomMath", "Qiuzhen-CFSG")
+        ), f"Check printed repository addresses in {pdf.name}")
         require(0 < text.find("Figure 1. Main dependencies") < text.find("Example 2.6.")
                 < text.find("Example 2.7 (A nontrivial commutator on six points)")
                 < text.find("Lemma 4.3 (") < text.find("Lemma 4.4 (") < text.find("Lemma 4.5 (")
@@ -180,10 +211,10 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
                 < text.find("Proof of Theorem 1.1") < text.find("Corollary 8.1 (")
                 < text.find("Appendix A. The case")
                 < text.find("Appendix B. The formal proof") < text.find("Following the argument.")
-                < text.find("Independent checks.") < text.find("Group theory inputs."),
+                < text.find("Additional checks.") < text.find("Group theory inputs."),
                 "Check the order of the preprint's main results and appendices")
         compact = " ".join(text.split())
-        require("the inversion map J(x) = x" in " ".join(pages[1].split())
+        require("the inversion map J(x) = x" in " ".join(pages[1 + int(narrow)].split())
                 and "smallest possible order of a nonassociative automorphic loop" in compact
                 and "Lemma 6.3 fails without simplicity" in compact
                 and "we keep x fixed but vary the rotation" in compact
@@ -192,13 +223,16 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
         appendix = [p for p in pages if "Appendix B. The formal proof" in p]
         require(len(appendix) == 1 and all(t in appendix[0] for t in (
             "docs/DECLARATIONS.md", "docs/SECTION6.md", "docs/DIHEDRAL.md",
-            "Group theory inputs.", "Supplement.lean"
+            "Group theory inputs.", "Supplement.lean", PROJECT_URL, "Additional checks."
         )), "Appendix B must fit on a single page with its repository links")
         require("Lean glossary." not in text and "Declarations for Sections 2" not in text,
                 "The Lean tables belong in the repository")
-    require(text.count("AI declaration.") == 1 and "AI declaration." in pages[-1]
-            and "Checking the Lean proof" in pages[-1] and DISCLOSURE in " ".join(pages[-1].split()),
-            f"Check the declaration and instructions on the last page of {pdf.name}")
+    else:
+        require(text.count("AI declaration.") == 1 and "AI declaration." in pages[-1]
+                and DISCLOSURE in " ".join(pages[-1].split()),
+                f"Check the declaration on the last page of {pdf.name}")
+    require("Checking the Lean proof" in pages[-1],
+            f"Check the instructions on the last page of {pdf.name}")
     for block in commands:
         require(extracted(block) in extracted(text), f"Unrecoverable code in {pdf.name}")
     print(f"{pdf.name} has {len(pages)} pages and {len(commands)} readable code blocks.")
@@ -207,12 +241,14 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
 def build(name: str, commands: list[str], output: Path | None) -> None:
     with tempfile.TemporaryDirectory(prefix="kinyon-paper-") as temp:
         cwd = Path(temp)
-        tex = name + ".tex"
+        tex = ("Proof" if name == COMPACT else name) + ".tex"
+        inputs = (["-jobname=" + COMPACT, r"\def\CompactProof{1}\input{Proof.tex}"]
+                  if name == COMPACT else [tex])
         shutil.copyfile(DOCS / tex, cwd / tex)
-        env = dict(os.environ, SOURCE_DATE_EPOCH="1798113600" if name == "Proof" else "1797336000", FORCE_SOURCE_DATE="1", TZ="UTC")
+        env = dict(os.environ, SOURCE_DATE_EPOCH="1798113600" if name in ("Proof", COMPACT) else "1797336000", FORCE_SOURCE_DATE="1", TZ="UTC")
         for _ in range(3):
             result = subprocess.run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
-                                     "-halt-on-error", tex], env=env, cwd=cwd,
+                                     "-halt-on-error", *inputs], env=env, cwd=cwd,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             log = result.stdout.decode(errors="replace")
             require(result.returncode == 0, log[-2000:])
@@ -264,10 +300,12 @@ def main() -> None:
     for name in PAPERS:
         tex = (DOCS / (name + ".tex")).read_text(encoding="utf-8")
         commands = check_sources(name, tex)
-        if args.readback:
-            check_pdf(DOCS / (name + ".pdf"), commands)
-        if args.build:
-            build(name, commands, args.output)
+        layouts = (name, COMPACT) if name == "Proof" else (name,)
+        for layout in layouts:
+            if args.readback:
+                check_pdf(DOCS / (layout + ".pdf"), commands)
+            if args.build:
+                build(layout, commands, args.output)
     if args.arxiv_source:
         package_preprint(args.arxiv_source)
 
