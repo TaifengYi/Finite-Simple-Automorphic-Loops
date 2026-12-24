@@ -5,14 +5,17 @@ It uses [`Palomar.kinyon`](../Palomar/Main.lean#L23). Theorems 1.3 and 1.4 resta
 Proposition 3.3 and Theorem 6.6. The [separate Lean proofs](CONSEQUENCES.md) of Corollaries 1.2 and 8.1
 are `Palomar.Loop.lagrange` and `Palomar.Loop.exists_elementOrder_eq_prime`.
 
-Each link opens a declaration or a field used in the proof. Some rows give
-the ingredients of a written argument. See [Appendix B](Proof.pdf#page=32)
-for differences in hypotheses, intermediate identities and conclusions.
-For the two examples see [the separate Lean checks](EXAMPLES.md).
+The table links numbered results to declarations or fields used in their proofs.
+The [Section 6 proofs](SECTION6.md) give the statements in the notation of the
+revised paper, including both parts of Lemma 6.1. For Example 2.6 see
+[the alternating group calculation](EXAMPLES.md). For Example 2.7 and the
+counterexample to dropping simplicity in Lemma 6.3 see [the dihedral loops](DIHEDRAL.md).
 
-After `lake build Solution`, run `python3 scripts/check_index.py --lean`
-from the project root to check the source links, resolve the names and
-check the examples, the fixed subloop argument and both corollaries. To regenerate this file use `--write`.
+Run `python3 scripts/check_index.py` to compare the labels in [the paper](Proof.tex)
+with [the index data](declarations.json). Use `--write` to regenerate the links.
+Use `--section6` after building the [listed dependencies](SECTION6.md)
+to check the new proofs in isolation. After `lake build Solution`, use `--lean`
+for the index, supplementary proofs and both corollaries.
 
 ## Lean glossary
 
@@ -62,10 +65,11 @@ maximality of the stabilizer to establish the normalizer equality first. The
 | Proposition 5.4 | [`Palomar.Loop.inn_abelian_eq_bot`](../Palomar/InnerRadical.lean#L110)<br>[`Palomar.Loop.inn_normal_nonsolvable`](../Palomar/InnerRadical.lean#L196) |
 | Proposition 5.5 | [`Palomar.Loop.exists_odd_rotation`](../Palomar/OddRotation.lean#L83)<br>[`Palomar.Loop.odd_inner_pair`](../Palomar/InnerRotation.lean#L141) |
 | Lemma 5.6 | [`Palomar.Loop.twist_factor`](../Palomar/InnerRotation.lean#L100)<br>[`Palomar.Loop.twist_conj`](../Palomar/InnerRotation.lean#L123)<br>[`Palomar.Loop.commute_twist_of_core`](../Palomar/InnerRotation.lean#L173) |
-| Lemma 6.1 | [`Palomar.Loop.right_orbit`](../Palomar/DiagonalDelta.lean#L84)<br>[`Palomar.Loop.displacement_shift_sq`](../Palomar/InnerEven.lean#L58) |
+| Lemma 6.1a | [`Palomar.Loop.right_orbit`](../Palomar/DiagonalDelta.lean#L84)<br>[`Palomar.Loop.step_product_conj`](../Palomar/InnerRectangle.lean#L108) |
+| Lemma 6.1b | [`Palomar.Loop.displacement_shift_sq`](../Palomar/InnerEven.lean#L58) |
 | Lemma 6.2 | [`Palomar.Loop.shift_difference_commutes`](../Palomar/InnerEven.lean#L194)<br>[`Palomar.Loop.shift_commute_odd`](../Palomar/ShiftOdd.lean#L159) |
-| Lemma 6.3 | [`Palomar.Loop.shift_difference_odd`](../Palomar/ShiftOdd.lean#L178) |
-| Proposition 6.4 | [`Palomar.Loop.square_step_commutator`](../Palomar/InnerShift.lean#L49)<br>[`Palomar.Loop.square_step_exchange`](../Palomar/InnerShift.lean#L76)<br>[`Palomar.Loop.square_step_odd`](../Palomar/InnerShiftOdd.lean#L19) |
+| Lemma 6.3 | [`Palomar.Loop.step_mul_step`](../Palomar/ShiftOdd.lean#L136)<br>[`Palomar.Loop.shift_difference_odd`](../Palomar/ShiftOdd.lean#L178)<br>[`Palomar.Loop.not_commutative_of_involution`](../Palomar/Parity.lean#L82) |
+| Proposition 6.4 | [`Palomar.Loop.square_step_commutator`](../Palomar/InnerShift.lean#L49)<br>[`Palomar.Loop.square_step_exchange`](../Palomar/InnerShift.lean#L76)<br>[`Palomar.Loop.square_step_centralizes`](../Palomar/InnerShift.lean#L130)<br>[`Palomar.Loop.square_step_odd`](../Palomar/InnerShiftOdd.lean#L19) |
 | Lemma 6.5 | [`Palomar.Loop.involutionSquares_normal`](../Palomar/InnerSquare.lean#L157)<br>[`Palomar.Loop.central_involutionSquares`](../Palomar/InnerSquare.lean#L172) |
 | Theorem 6.6 | [`Palomar.Loop.left_square_of_involution`](../Palomar/InnerSquare.lean#L193)<br>[`Palomar.Loop.involution_right_sq`](../Palomar/InnerShift.lean#L33) |
 | Lemma 7.1 | [`Palomar.Loop.right_displacement_centralizes`](../Palomar/DiagonalDelta.lean#L146) |
@@ -87,3 +91,37 @@ maximality of the stabilizer to establish the normalizer equality first. The
 | Lemma A.10 | [`Palomar.Ternary.Laws.four_central`](../Palomar/TernaryLie.lean#L129) |
 | Proposition A.11 | [`Palomar.Ternary.Laws.exists_fixed`](../Palomar/TernaryFixed.lean#L86) |
 | Proposition A.12 | [`Palomar.Loop.associative_of_inversion_eq_one`](../Palomar/ExponentTwo.lean#L31) |
+
+## Reading the proofs
+
+* In Lemma 3.1 both products appear in the proof of `biaffine_simple`. In Lemma 5.1
+  the library first proves the normalizer equality by maximality. A fixed point
+  $x$ then has $L_x$ in the centralizer and hence in $H$, forcing $x=e$.
+  The [independent check](EXAMPLES.md) uses the paper's fixed subloop argument.
+* The two parts of Lemma 6.1 are in [SECTION6.md](SECTION6.md). The proof of
+  `orbit_at_pair` also handles negative powers. The auxiliary permutation
+  $\rho_i$ in 6.1b is the inverse of the corresponding permutation in
+  `InnerEven.lean`. The point identities of Lemma 6.2 appear together in
+  `shift_at_pair`. The proof of `shift_centralizes_rotations` uses the square
+  identity directly, without a simplicity assumption.
+* For Lemma 6.3 the library derives noncommutativity from nontrivial inversion,
+  simplicity and an involution distinct from the identity. See
+  `shift_odd_of_nontrivial_inversion` for the combined statement. The identity
+  in Proposition 6.4 follows by taking the inverse of `square_step_commutator`
+  and using `square_step_exchange`. See `exchange_at_pair` and `exchange_central`.
+* In Lemma 7.1 the library proves commutation before imposing $L_c^2=1$.
+  For Lemma 7.2 the existence of the rotation, the power formulas and injectivity
+  of $P$ give the bijection and order equality. Both divisibilities of Lemma 7.6
+  occur in `inverse_pair_coprime`.
+* In Appendix A, `Diamond.lean` proves the group laws for the auxiliary addition.
+  The field `Ternary.Laws.add_mem` supplies closure. Proposition A.12 includes the
+  one-element loop in its associativity statement. The paper then deduces order
+  two in the nontrivial case.
+
+## Finite group results
+
+| Result | Source |
+| --- | --- |
+| Baer–Suzuki | [BaerSuzuki.lean](../vendor/CFSG/GroupTheory/BaerSuzuki.lean) |
+| Glauberman's Z-star theorem | [ZStar.lean](../vendor/CFSG/LocalAnalysis/ZStar.lean) |
+| Feit–Thompson | [OddOrderTheorem.lean](../vendor/CFSG/FeitThompson/OddOrderTheorem.lean) |

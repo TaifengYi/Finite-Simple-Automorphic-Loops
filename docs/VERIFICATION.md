@@ -7,7 +7,7 @@
 | `main` | [4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) | [Accepted](verification/lean-4.37.0.json) | [Selected output](verification/axioms-4.37.0.txt) |
 | `palomar` | [4.37.0-rc2](https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc2) | [Accepted](verification/lean-4.37.0-rc2.json) | [Selected output](verification/axioms-4.37.0-rc2.txt) |
 
-Both branches have the same sources and [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446). The single difference is `lean-toolchain`. The release build uses Lean 4.37.0. Mathlib at this commit [specifies 4.37.0-rc2](https://github.com/leanprover-community/mathlib4/blob/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446/lean-toolchain), so the second branch matches that version for Palomar. The two builds used separate build directories. No submission or registry review has taken place.
+Both branches have the same sources and [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446). The recorded builds differed only in `lean-toolchain`. The updated exposition and independent Markdown proofs on `main` do not change the proof sources. The release build uses Lean 4.37.0. Mathlib at this commit [specifies 4.37.0-rc2](https://github.com/leanprover-community/mathlib4/blob/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446/lean-toolchain), so the second branch matches that version for Palomar. The two builds used separate build directories. These records concern the original local builds. See the [registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) for the registered proof.
 
 ## What to check first
 
@@ -135,21 +135,53 @@ The two compilers agree down to the exported proof data. Substituting the 4.37.0
 
 To compare the finite group sources with an existing AxiomMath/CFSG checkout containing [the pinned commit](https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0), run `python3 scripts/vendor_inventory.py /path/to/CFSG`. The inventory found 1,408 files unchanged, 282 adapted and two added. It also matched both licenses and the upstream third-party inventory.
 
-## Checking Appendix B, the examples and the corollaries
+## Checking the paper against Lean
 
-After building `Solution`, run `python3 scripts/check_index.py --lean` at the project root.
-The checker reads Appendix B, locates each name in its source file and compares the
-links with [the glossary and index](DECLARATIONS.md). Lean checks all twelve expressions
-in the glossary with the types of the loop, variables and automorphicity proof in scope.
-It prints the axioms of the 89 indexed declarations and both main entry points. It then checks
-[both examples and the fixed subloop proof of Lemma 5.1](EXAMPLES.md), followed by the
-[Lagrange and Cauchy corollaries](CONSEQUENCES.md). The corollaries import the
-main proof. These separate files are checked directly by Lean, outside the
-comparator run for Theorem 1.1. The permitted
-axioms are `propext`, `Classical.choice` and `Quot.sound`. Without `--lean` only
-the source links and the table coverage are checked. These checks cannot establish
-the mathematical correspondence between a prose statement and a Lean declaration.
-Appendix B discusses the cases where the formal proof uses different intermediate steps.
+After building `Solution`, run `python3 scripts/check_index.py --lean` from the project root.
+The script compares the labels in [Proof.tex](Proof.tex) with [declarations.json](declarations.json),
+locates the source lines and checks the [generated glossary and index](DECLARATIONS.md).
+It checks 12 glossary expressions, 93 distinct declarations across 46 numbered results and
+the two main entry points. It then checks the separate proofs for
+[the dihedral examples](DIHEDRAL.md), [Section 6](SECTION6.md),
+[the other examples and fixed subloop argument](EXAMPLES.md) and
+[the two corollaries](CONSEQUENCES.md).
+The permitted axioms are `propext`,
+`Classical.choice` and `Quot.sound`. The independent blocks live outside the library
+imported by `Solution`, and are checked separately from Comparator.
+
+Without options the script only checks sources, links and table coverage. Use `--write` to
+regenerate the index. To verify the new proofs without rebuilding the odd-order
+theorems, see [the shorter build and `--section6` command](SECTION6.md).
+The [index notes](DECLARATIONS.md#reading-the-proofs) describe differences in how the
+proofs are organized. Resolving names alone cannot establish equivalence of a prose
+argument and a formal statement.
+
+### Checks on the 34-page revision
+
+On 24 December 2026, a fresh build of `Solution` used Lean 4.37.0-rc2
+and local copies of the pinned dependency sources. This is the compiler
+specified by the Mathlib revision above. The independent statement passed
+`scripts/check_statement.py`. The SHA-256 digests of the new `Challenge` and
+`Solution` exports matched the recorded 4.37.0-rc2 digests above. The earlier
+Comparator runs remain the evidence for kernel replay.
+
+The full `scripts/check_index.py --lean` run checked 131 axiom reports.
+These covered the 93 indexed declarations, the two main entry points, 16
+checks for the dihedral construction, 10 for the statements in Section 6,
+seven for the other examples and fixed subloop argument, and three for
+the two corollaries. All were within the permitted axiom set.
+
+The source digest in the paper covers the original Lean files. The following
+digests identify the revised paper and the two separately checked files.
+A clean three-pass build reproduced the PDF byte for byte in the same TeX
+environment.
+
+| File | SHA-256 |
+| --- | --- |
+| [Proof.tex](Proof.tex) | `9937baac86be5ed6bef0cd3f902655d64bff19440a10a2bbe77a66eee44efe2b` |
+| [Proof.pdf](Proof.pdf) | `58ba4bf80ffefbf0be853403d655bcda94b303009e3add92372b5bc28ddee432` |
+| [DIHEDRAL.md](DIHEDRAL.md) | `b5f63be1dc8d51292712201c3577ff5aa0faefa5c5015e18e5f315ad1b62a08b` |
+| [SECTION6.md](SECTION6.md) | `73325191c679ca98758b9a0beeaa672d494994d8a6083497ef04f61bf586166a` |
 
 ## Papers and numerical checks
 

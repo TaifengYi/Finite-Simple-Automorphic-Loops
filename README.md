@@ -16,7 +16,7 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Verified locally.** Comparator accepted the statement, the axioms and all six kernel checks on Lean 4.37.0 and on the compiler selected by the pinned Mathlib revision. The `main` branch uses Lean 4.37.0. The `palomar` branch uses Lean 4.37.0-rc2 to align exactly with that revision of Mathlib. The only file that differs is `lean-toolchain`. The Lean 4 proof has been submitted, and accepted in the Palomar repository.
+**Verified locally.** Comparator accepted the statement, the axioms and all six kernel checks on Lean 4.37.0 and on the compiler selected by the pinned Mathlib revision. The `main` branch uses Lean 4.37.0. The `palomar` branch uses Lean 4.37.0-rc2 to align exactly with that revision of Mathlib. The proof sources agree across the two toolchains. The revised preprint and independent checks are on `main`. The Lean 4 proof has been submitted, and accepted in the Palomar repository.
 
 ## What Lean proves
 
@@ -69,11 +69,11 @@ The library contains the necessary group proofs as source. A first build may tak
 
 ## How the proof works
 
-The [preprint](docs/Proof.pdf) opens with the conjecture and the Lagrange property. Theorems 1.3 and 1.4 isolate the regularity criterion and the translation identity. The diagram on page 3 shows where the three cases separate. On page 5, compare the calculation in $A_5$ with an eight-element automorphic loop in which an involution's translation has order four.
+The [preprint](docs/Proof.pdf) starts with two overlapping left cosets in a six-element loop. Theorem 1.1 nevertheless implies the Lagrange property. Figure 1 separates the three cases of the proof. Example 2.6 uses $A_5$ to illustrate a rotation, and [Example 2.7](docs/Proof.pdf#page=6) shows a nontrivial commutator.
 
-For the main case, start with the group lemmas 4.3–4.5. Table 1 shows where the hypotheses enter. Table 2 collects the notation for Sections 5–7. Section 6 explains how the commutators detect motion of a single involution. Compare the orbit diagrams in Figures 2 and 3, then follow the same example in $A_5$ through Section 7. The proof of Theorem 1.1 ends there.
+For the main case, start with Lemmas 4.3–4.5. Table 1 identifies the hypotheses and Table 2 collects the notation. On [page 15](docs/Proof.pdf#page=15), the two reflections in Figure 3 give the three-cycle $[h_b,t]$. Lemma 6.1a follows the orbit of a right translation. Lemma 6.1b expresses the action in coordinates at a point. The [order-16 example](docs/Proof.pdf#page=18) shows exactly why the odd-order conclusion of Lemma 6.3 needs simplicity. Section 7 finishes the main proof. Section 8 gives Cauchy's theorem, and Appendix A treats exponent two.
 
-Section 8 deduces Cauchy's theorem and discusses the Sylow existence question. Appendix A treats exponent two and isolates the common kernel criterion in Proposition A.11. Appendix B and the [linked glossary and declaration index](docs/DECLARATIONS.md) relate the paper to Lean. After `lake build Solution`, use `python3 scripts/check_index.py --lean` to verify the [examples and fixed subloop argument](docs/EXAMPLES.md) and the [Lagrange and Cauchy corollaries](docs/CONSEQUENCES.md).
+[Appendix B](docs/Proof.pdf#page=32) points to the [glossary and declaration index](docs/DECLARATIONS.md), [dihedral examples](docs/DIHEDRAL.md) and [Lean proofs for all of Section 6](docs/SECTION6.md). After `lake build Solution`, run `python3 scripts/check_index.py --lean` for all checks, including the [other examples and fixed subloop proof](docs/EXAMPLES.md) and the [two corollaries](docs/CONSEQUENCES.md). To check the new material separately, use [the shorter build](docs/SECTION6.md) and `python3 scripts/check_index.py --section6`.
 
 The [proof guide](docs/PROOF.md) gives definitions, the strategy and the odd-order argument. The proof retains the use of inversion and translation centralizers from Yi Taifeng's earlier manuscript, then takes a different route. It requires no classification of finite simple groups, enumeration of small loops, character table data or solvability theorem for loops.
 
@@ -104,7 +104,7 @@ The archive contains only `Proof.tex`. The [metadata](docs/arXiv-metadata.txt) c
 
 ## Sources, responsibility and license
 
-The problem comes from Johnson, Kinyon, Nagy and Vojtěchovský, [Problem 1.4](https://arxiv.org/abs/1006.3886), and [Kinyon's 2015 Durham lecture](https://www.maths.dur.ac.uk/events/Meetings/LMS/2015/PGTS15/talks/0663kiny.pdf), slide 25. The [structure theory](https://arxiv.org/abs/1210.1642) motivates the inversion and multiplication group arguments. The auxiliary law follows Jedlička, Kinyon and Vojtěchovský, [§6](https://arxiv.org/abs/0810.1065). The earlier [commutative solvability theorem](https://arxiv.org/abs/1111.7138) supplies background. All loop arguments needed here are proved in Lean. See [formalization.yaml](formalization.yaml) for the source relationships. Priority and novelty have not been established.
+The problem comes from Johnson, Kinyon, Nagy and Vojtěchovský, [Problem 1.4](https://arxiv.org/abs/1006.3886), and [Kinyon's 2015 Durham lecture](https://www.maths.dur.ac.uk/events/Meetings/LMS/2015/PGTS15/talks/0663kiny.pdf), slide 25. The [structure theory](https://arxiv.org/abs/1210.1642) motivates the inversion and multiplication group arguments. The auxiliary law follows Jedlička, Kinyon and Vojtěchovský, [`6](https://arxiv.org/abs/0810.1065). The earlier [commutative solvability theorem](https://arxiv.org/abs/1111.7138) supplies background. All loop arguments needed here are proved in Lean. See [formalization.yaml](formalization.yaml) for the source relationships. Priority and novelty have not been established.
 
 Yi Taifeng is the project author and responsible maintainer. Proof components and manuscript calculations were checked in parallel by AI agents. The Lean 4 proof has been submitted, and accepted by the Palomar repository. The repository link is https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1.
 

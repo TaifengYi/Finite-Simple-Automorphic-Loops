@@ -1,8 +1,12 @@
-# Lean checks of Examples 2.6 and 2.7 and the fixed subloop argument
+# Example 2.6, an additional example and the fixed subloop argument
+
+The revised [Example 2.7 and the counterexample following Lemma 6.3](DIHEDRAL.md) have
+their own Lean proofs. The eight-element example from the earlier draft is retained
+below for comparison.
 
 From the repository root, after `lake build Solution`, run
 `python3 scripts/check_index.py --lean` to check all three Lean blocks and
-the declarations in Appendix B. Alternatively, save any block as
+the declarations in the [index](DECLARATIONS.md). Alternatively, save any block as
 a separate file and run `lake env lean /path/to/file.lean`. The proof
 of Theorem 1.1 is independent of these checks.
 
@@ -101,7 +105,7 @@ end WorkedExample
 end EditorialChecks
 ```
 
-## Example 2.7 on eight elements
+## Additional example on eight elements
 
 Here `Bool` represents the two-element field. The proof checks the finite
 identities by kernel reduction. Induction in the multiplication group then

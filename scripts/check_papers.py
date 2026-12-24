@@ -99,19 +99,21 @@ def check_sources(name: str, tex: str) -> list[str]:
                 "Missing or misordered equation labels in Proof.tex")
         markers = [
             r"\label{intro:lagrange}", r"\label{intro:regular}", r"\label{intro:square}",
-            r"\label{fig:proof}", r"\label{base:A5}", r"\label{base:eight}",
+            r"\label{fig:proof}", r"\label{base:A5}", r"\label{base:dihedral}",
             r"\label{sec:odd}", r"\label{regular:odd}", r"\label{sec:tools}",
             r"\label{tools:baer}", r"\label{tools:paired}", r"\label{tools:group}",
             r"\label{sec:inner}",
             r"\label{tab:uses}", r"\label{tab:notation}",
             r"\label{inner:orbit-square}", r"\label{fig:dihedral}", r"\label{sec:square}",
-            r"\label{fig:orbits}", r"\label{fig:exchange}", r"\label{squares:exchange}", r"\label{squares:group}",
+            r"\label{fig:orbits}", r"\label{squares:orbit}", r"\label{squares:transport}",
+            r"\label{squares:shift}", r"\label{squares:odd}", r"\subsection{Where simplicity is needed}",
+            r"\label{fig:exchange}", r"\label{squares:exchange}", r"\label{squares:group}",
             r"\label{squares:translations}", r"\label{sec:coprime}", r"\label{fig:A5}",
             r"\begin{proof}[Proof of Theorem~\ref{thm:main}]", r"\label{sec:outlook}", r"\label{outlook:cauchy}", r"\appendix",
             r"\label{sec:two}", r"\label{fig:line}",
             r"\label{two:kernel}", r"\label{two:exponent}",
-            r"\label{sec:lean}", r"\subsection{Lean glossary}",
-            r"\subsection{Reading the index}", r"\begin{thebibliography}",
+            r"\label{sec:lean}", r"\subsection{Following the argument}",
+            r"\subsection{Independent checks}", r"\begin{thebibliography}",
         ]
         positions = [tex.find(marker) for marker in markers]
         require(min(positions) >= 0 and positions == sorted(positions),
@@ -133,7 +135,7 @@ def check_sources(name: str, tex: str) -> list[str]:
         ), "Inconsistent preprint metadata")
         results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
         # Theorems 1.3 and 1.4 repeat Proposition 3.3 and Theorem 6.6.
-        require(len(results) == 50 and tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 48,
+        require(len(results) == 51 and tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 49,
                 "Check the number of statements and proofs in the preprint")
         labels = re.findall(r"\\label\{([^}]+)\}", tex)
         targets = set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", tex))
@@ -145,7 +147,7 @@ def check_sources(name: str, tex: str) -> list[str]:
         require(len(items) == len(cited) == 19 and set(items) == cited,
                 "Duplicate, uncited or missing bibliography item in Proof.tex")
         for part in re.findall(r"\\lean{([A-Z][a-zA-Z0-9]*)}", tex):
-            require((DOCS.parent / f"Palomar/{part}.lean").is_file(),
+            require((DOCS.parent / (f"{part}.lean" if part == "Solution" else f"Palomar/{part}.lean")).is_file(),
                     f"No principal module named {part}")
     print(f"{name}.tex source checks passed.")
     return commands
@@ -168,15 +170,25 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
                 and f"{len(pages)} pages." in (DOCS / "arXiv-metadata.txt").read_text(encoding="utf-8"),
                 "Main theorem, proof or page count does not match the preprint metadata")
         require(0 < text.find("Figure 1. Main dependencies") < text.find("Example 2.6.")
-                < text.find("Example 2.7 (Why simplicity matters)")
+                < text.find("Example 2.7 (A nontrivial commutator on six points)")
                 < text.find("Lemma 4.3 (") < text.find("Lemma 4.4 (") < text.find("Lemma 4.5 (")
                 < text.find("Table 1. Where the hypotheses") < text.find("Table 2. Notation")
-                < text.find("Theorem 6.6.")
+                < text.find("Figure 3. Apply") < text.find("Lemma 6.1a (")
+                < text.find("Lemma 6.1b (") < text.find("Lemma 6.2.")
+                < text.find("Lemma 6.3. Let") < text.find("Where simplicity is needed.")
+                < text.find("Proposition 6.4.") < text.find("Theorem 6.6.")
                 < text.find("Proof of Theorem 1.1") < text.find("Corollary 8.1 (")
                 < text.find("Appendix A. The case")
-                < text.find("Appendix B. The formal proof") < text.find("Lean glossary.")
-                < text.find("Declarations for Sections 2"),
+                < text.find("Appendix B. The formal proof") < text.find("Following the argument.")
+                < text.find("Independent checks.") < text.find("Group theory inputs."),
                 "Check the order of the preprint's main results and appendices")
+        appendix = [p for p in pages if "Appendix B. The formal proof" in p]
+        require(len(appendix) == 1 and all(t in appendix[0] for t in (
+            "docs/DECLARATIONS.md", "docs/SECTION6.md", "docs/DIHEDRAL.md",
+            "Group theory inputs.", "Supplement.lean"
+        )), "Appendix B must fit on a single page with its repository links")
+        require("Lean glossary." not in text and "Declarations for Sections 2" not in text,
+                "The Lean tables belong in the repository")
     require(text.count("AI declaration.") == 1 and "AI declaration." in pages[-1]
             and "Checking the Lean proof" in pages[-1] and DISCLOSURE in " ".join(pages[-1].split()),
             f"Check the declaration and instructions on the last page of {pdf.name}")
@@ -190,7 +202,7 @@ def build(name: str, commands: list[str], output: Path | None) -> None:
         cwd = Path(temp)
         tex = name + ".tex"
         shutil.copyfile(DOCS / tex, cwd / tex)
-        env = dict(os.environ, SOURCE_DATE_EPOCH="1797336000", FORCE_SOURCE_DATE="1", TZ="UTC")
+        env = dict(os.environ, SOURCE_DATE_EPOCH="1798113600" if name == "Proof" else "1797336000", FORCE_SOURCE_DATE="1", TZ="UTC")
         for _ in range(3):
             result = subprocess.run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
                                      "-halt-on-error", tex], env=env, cwd=cwd,
@@ -222,7 +234,7 @@ def package_preprint(path: Path) -> None:
     ) as archive:
         entry = tarfile.TarInfo(name)
         entry.size = len(data)
-        entry.mtime = 1797336000
+        entry.mtime = 1798113600
         archive.addfile(entry, BytesIO(data))
     with tarfile.open(path, "r:gz") as archive:
         require(archive.getnames() == [name], "Unexpected file in preprint archive")

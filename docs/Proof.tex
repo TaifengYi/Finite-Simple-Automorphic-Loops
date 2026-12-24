@@ -61,48 +61,64 @@
 \begin{document}
 
 \begin{abstract}
-We prove Kinyon's conjecture that every finite simple automorphic loop is
-a group. In even order with nontrivial inversion, left translations
-by nonidentity involutions have order two. We find a nonidentity right translation
-of odd order commuting with all of them. Primitivity gives a regular
-normal subgroup of the multiplication group, forcing associativity.
-We treat odd order by Glauberman's $Z^*$-theorem and the Feit--Thompson
-theorem, and exponent two by a trilinear operation over $\mathbb F_2$.
-The Lagrange and Cauchy properties follow. The proof is formalized
-in Lean~4 without the classification of finite simple groups.
+A loop has an identity and unique left and right division,
+but multiplication need not be associative. In a group,
+any sequence of left and right multiplications that fixes the identity
+preserves products. Loops with this symmetry are called automorphic.
+Even a six-element automorphic loop can be nonassociative.
+We prove Kinyon's conjecture that every finite simple automorphic
+loop is a group. It follows that the theorems of Lagrange and Cauchy
+hold for all finite automorphic loops. A central step is to show that in a finite simple automorphic loop,
+$cc=e$ forces $c(cx)=x$ for every $x$. The proof
+is formalized in Lean~4 and avoids the classification of finite simple
+groups.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-A loop is a set with a binary operation, a two-sided identity and unique
-left and right division. Its left and right translations generate a
-permutation group, the \emph{multiplication group}. The elements of this
-group fixing the identity are the \emph{inner mappings}. Bruck and
-Paige~\cite{BP} studied loops in which all inner mappings are
-automorphisms. Such loops are called \emph{automorphic}.
+In a finite group, Lagrange's theorem follows by partitioning the
+group into cosets. The same argument runs into trouble as soon as we
+give up associativity. Even for a subloop $S$ of order two, two left
+cosets can meet without coinciding. If $S=\{e,c\}$, then $xS$ and
+$(xc)S$ both contain $xc$, but the second need not contain $x$.
+This happens in the six-element loop of Example~\ref{base:dihedral}.
 
-A subloop is normal if it is invariant under all inner mappings.
-We call a loop simple if it has no proper nontrivial normal subloop.
-Johnson, Kinyon, Nagy and Vojtěchovský asked whether a finite simple
-automorphic loop can be nonassociative~\cite[Problem~1.4]{JKNV}.
-Kinyon conjectured that the answer is negative~\cite[slide~25]{K}.
+Automorphic loops retain a different feature of groups, the symmetry
+under conjugation. To describe it, recall that a \emph{loop} has a
+two-sided identity $e$ and that each of $ax=b$ and $ya=b$ has a unique
+solution. Left and right multiplications are therefore permutations.
+They generate the \emph{multiplication group}, and its elements fixing
+$e$ are the \emph{inner mappings}. In a group these are precisely the
+conjugations. Bruck and Paige~\cite{BP} studied loops in which every
+inner mapping preserves the product. Such loops are called
+\emph{automorphic}.
+
+This condition constrains the failure of associativity itself.
+For fixed $a,b$, the rule
+\[
+                 (ab)\gamma(x)=a(bx)
+\]
+defines an inner mapping $\gamma$. In an automorphic loop every such
+change of parentheses acts by an automorphism. Associativity would
+force all these automorphisms to be trivial.
+
+A subloop is \emph{normal} if every inner mapping preserves it, and a
+loop is \emph{simple} if its only normal subloops are $\{e\}$ and the
+whole loop. Since automorphicity passes to subloops and quotients,
+the structure of finite automorphic loops depends first on which
+simple factors can occur. Johnson, Kinyon, Nagy and Vojtěchovský
+posed this problem in~\cite[Problem~1.4]{JKNV}. Kinyon conjectured
+that the groups exhaust the possibilities~\cite[slide~25]{K}.
 
 \begin{theorem}[Kinyon's conjecture]\label{thm:main}
 Every finite simple automorphic loop is a group.
 \end{theorem}
 
-Consider what associativity would say about a single translation.
-Write $e$ for the identity and $L_c(x)=cx$. If $c\ne e$ and $cc=e$, then $L_c$
-interchanges $e$ and $c$. What forces it to interchange the points in
-every other orbit as well? Even in a finite automorphic loop,
-$c(cx)=x$ can fail, as Example~\ref{base:eight} shows.
-
-In a group the inner mappings are exactly the conjugations. Thus, apart
-from the convention about the one-element loop, the finite simple
-automorphic loops are exactly the finite simple groups. Kinyon
-observed the following consequence of his conjecture~\cite[slide~35]{K}.
+Every simple factor of a finite automorphic loop is therefore a
+group. As Kinyon observed~\cite[slide~35]{K}, this suffices to recover
+Lagrange's theorem even when the coset argument fails.
 
 \begin{corollary}[Lagrange property]\label{intro:lagrange}
 If $A\le B$ are subloops of a finite automorphic loop, then $|A|$
@@ -110,13 +126,12 @@ divides $|B|$.
 \end{corollary}
 
 \begin{proof}
-Automorphic loops are closed under subloops and quotients~\cite{BP}.
-Thus each simple factor in a composition series of $B$ is a group by
-Theorem~\ref{thm:main}. Lagrange's theorem passes up the series by the
-reduction of Chein, Kinyon, Rajah and Vojtěchovský~\cite{CKRV}. Indeed,
-at the last step $\pi\colon B\to B/B_0$, we have $|A|=|A\cap B_0|\,|\pi(A)|$,
-where $|A\cap B_0|$ divides $|B_0|$ by induction and $|\pi(A)|$ divides
-$|B/B_0|$ by the group case.
+We induct on $|B|$. If $B$ is a group the result is classical.
+Otherwise choose a maximal proper normal subloop $B_0$. Both $B_0$ and $B/B_0$
+are automorphic~\cite{BP}, and the latter is a group by
+Theorem~\ref{thm:main}. For the quotient map $\pi$, the reduction
+of~\cite{CKRV} gives $|A|=|A\cap B_0|\,|\pi(A)|$.
+The two factors divide $|B_0|$ and $|B/B_0|$, respectively.
 \end{proof}
 
 \subsection{Background}
@@ -130,75 +145,83 @@ and $2$-power cases~\cite{GKN}. A nontrivial solvable simple loop is cyclic
 of prime order. This leaves the noncommutative case of even order
 divisible by an odd prime.
 
-\newpage
-\subsection{Two steps towards associativity}
-A search by order leaves open how $L_c$ acts in larger loops. An earlier manuscript of the author~\cite{Y} uses local descent
-and the classification of finite simple groups to treat possible
-multiplication groups by family. We give a single argument for the
-translation identity by studying how inversion acts on translations.
+\subsection{From one translation to associativity}
+Write $L_a(z)=az$ and $R_b(z)=zb$. The obstruction in the opening
+paragraph is the possible failure of $R_c^2=1$ when $c^2=e$.
+The equality $c^2=e$ determines the orbit of $e$ under $R_c$, but
+says little by itself about the remaining orbits. We shall use
+simplicity to pass from that one orbit to the whole loop.
 
-Let $Q$ be a nontrivial finite simple automorphic loop. Write $G$ for its
-multiplication group and $R_b(z)=zb$. Associativity says that $L_a$ and
-$R_b$ commute for every $a,b$, since they give $a(zb)$ and $(az)b$ in
-the two orders. We first reduce this family of identities to a question
-about a single normal subgroup.
+An earlier manuscript of the author~\cite{Y} approaches the problem
+by local descent and a case analysis using the classification of
+finite simple groups. Here we work directly with the action of the
+multiplication group $G$ on a nontrivial finite simple automorphic
+loop $Q$. The equality $a(zb)=(az)b$ says that $L_a$ commutes with
+$R_b$. Our first step reduces all these commutation relations to one
+structural condition on $G$.
 
 \begin{theorem}[Regularity criterion, Proposition~\ref{regular:criterion}]\label{intro:regular}
 If the multiplication group of a finite simple automorphic loop contains
 a regular normal subgroup, the loop is associative.
 \end{theorem}
 
-A regular group acts transitively with trivial point stabilizers. It
-identifies the loop with a group as a set, and normality makes both
-translations affine in these coordinates. Section~\ref{sec:regular}
-compares the two affine formulas. The abelian case uses a Lie ring
-and Engel's theorem.
+A subgroup acts \emph{regularly} if exactly one of its elements sends
+any given point to any other. Its action identifies the points of $Q$
+with the elements of a group. Normality then makes the loop product
+affine in each variable. Section~\ref{sec:regular} compares these two
+descriptions of the product. In the abelian case their difference
+gives a Lie bracket, to which we apply Engel's theorem.
 
-To find such a subgroup it suffices to exhibit a nonidentity
-permutation commuting with a nontrivial normal subgroup $N$ of $G$.
-By primitivity, $N$ and its centralizer in the symmetric group are
-then both transitive, so $N$ is regular (Corollary~\ref{regular:centralizer}).
+Simplicity makes $G$ primitive. Hence a nontrivial normal subgroup
+$N$ of $G$ is transitive, as is its centralizer in the symmetric group
+if that centralizer is nontrivial. Two commuting transitive groups
+act regularly because an element of either group fixing a point fixes the
+entire orbit of that point under the other. It therefore suffices to
+find \emph{one} nonidentity permutation commuting with all the
+generators of a suitable $N$ (Corollary~\ref{regular:centralizer}).
 
-In even order there is always some $c\ne e$ with $cc=e$. When
-inversion $J$ is nontrivial, we show that every orbit of $L_c$ has
-size two, just like the orbit $\{e,c\}$.
+\subsection{The main case}
+In even order the inversion map $J$ fixes some $c\ne e$.
+When $J$ is nontrivial, we prove that multiplication by any such $c$
+pairs off all the points of the loop.
 
 \begin{theorem}[Translation squares, Theorem~\ref{squares:translations}]\label{intro:square}
 Let $Q$ be a finite simple automorphic loop of even order with $J\ne1$.
 If $c\in Q$ satisfies $cc=e$, then $L_c^2=R_c^2=1$.
 \end{theorem}
 
-Write $H$ for the stabilizer of $e$ in $G$. The subgroup $N$ generated
-by these $L_c$ is normalized by $H$, since inner mappings are
-automorphisms. As $H$ is maximal in $G$ and $N$ moves $e$, we have
-$NH=G$ and $N$ is normal. We construct a \emph{single} nonidentity right translation $R_x$ of odd order such that
-each $[R_x,L_c]$ centralizes both factors. The commutator order then divides both
-$|R_x|$ and $|L_c|$, so $R_x$ commutes with every $L_c$.
+This supplies the generators of $N$. Take all the $L_c$ with $cc=e$.
+The stabilizer $H=G_e$ permutes them by conjugation, so it normalizes
+$N$. Since $H$ is maximal in $G$ and $N$ moves $e$, we have $NH=G$
+and $N$ is normal. Section~\ref{sec:coprime} constructs a nonidentity
+right translation $R_x$ of odd order for which every commutator
+$[R_x,L_c]$ centralizes both factors. The order of the commutator must then divide both $|R_x|$ and $2$. Thus $R_x$ commutes with all of $N$.
 
-Both translation arguments use the displacements $P_a=(L_aJL_a^{-1})J$.
-Fix $c\ne e$ with $cc=e$. The displacement $t=P_c$ is an involution
-in $H$ and determines $c$ uniquely. Thus an inner mapping fixes $c$
-exactly when it commutes with $t$. To prove Theorem~\ref{intro:square}
-we show that every $h_b=L_b^2$ with $bb=e$ commutes with this
-\emph{one} $t$. The subgroup $Y$ generated by these squares then fixes
-$c$. Since $Y$ is normal in $H$, its common fixed points form a normal
-subloop. This subloop contains $c\ne e$, so it is all of $Q$ and $Y=1$
-(Lemma~\ref{inner:fixed}).
+The two steps use the same action of $H$. Fix $c\ne e$ with $cc=e$.
+We associate to $c$ the product of two conjugates of inversion,
+\[
+                    t=(L_cJL_c^{-1})J.
+\]
+This permutation determines $c$ uniquely. An inner mapping fixes $c$
+precisely when it commutes with $t$. To prove Theorem~\ref{intro:square}
+we need only show that every $L_b^2$ with $bb=e$ fixes this \emph{one}
+point $c$. Indeed, these squares generate a normal subgroup of $H$,
+so their common fixed points form a normal subloop. Once this
+subloop contains $c$, simplicity makes it all of $Q$.
 
-The link between the two steps is an element $u\in H$ of odd prime
-order inverted by $t$. In Section~\ref{sec:square} we use such elements
-to control $[h_b,t]$. In Section~\ref{sec:coprime} we use one of them to
-supply the point $x=c\backslash u(c)$, the unique solution of $cx=u(c)$.
-For the hypotheses and notation of the even case, see
-Tables~\ref{tab:uses} and~\ref{tab:notation}.
+Section~\ref{sec:inner} finds elements $u$ of odd prime order in $H$
+that $t$ inverts. Section~\ref{sec:square} uses them to prove
+$[L_b^2,t]=1$. One of the same elements then supplies the multiplier
+$x$ of the required right translation through the equation $cx=u(c)$.
 
-In odd order $J$ fixes only $e$. We use this to isolate $J$ among
-its conjugates and apply Glauberman's $Z^*$-theorem and the
-Feit--Thompson theorem. When $J=1$ the loop is commutative of
-exponent two. Readers using the known solvability theorem~\cite{GKN}
-may omit Appendix~\ref{sec:two}, which gives an independent argument. Section~\ref{sec:outlook}
-deduces Cauchy's theorem and asks how much of the Sylow theory can
-also be recovered.
+\subsection{The other cases}
+In odd order, $e$ is the only fixed point of $J$. This isolates $J$
+among its conjugates and allows us to apply Glauberman's $Z^*$-theorem
+and the Feit--Thompson theorem. When $J=1$ the loop is commutative
+of exponent two. Appendix~\ref{sec:two} gives an independent argument
+for this case. Readers invoking the known solvability
+theorem~\cite{GKN} may omit it. Section~\ref{sec:outlook} deduces
+Cauchy's theorem and discusses the Sylow existence problem.
 
 \subsection{Formalization}
 We have formalized Theorem~\ref{thm:main} in Lean~4~\cite{Lean} using
@@ -208,15 +231,13 @@ the AxiomMath development~\cite{CFSG}. Appendix~\ref{sec:lean} describes
 the correspondence with the formal proof. Instructions for checking it
 appear after the references.
 
-\newpage
 \subsection{Guide to the proof}
-Figure~\ref{fig:proof} shows where the cases separate. The odd-order
-argument and the main even-order argument both finish by applying
-the regularity criterion. Appendix~\ref{sec:two} branches off after
-Section~\ref{sec:base}. Only the even case with $J\ne1$ uses
-Lemmas~\ref{tools:baer}--\ref{tools:group} at the end of Section~\ref{sec:odd}.
+The upper part of Figure~\ref{fig:proof} separates the three cases.
+The lower part follows the argument in even order with $J\ne1$.
+Tables~\ref{tab:uses} and~\ref{tab:notation} record the hypotheses and
+the notation used in that argument.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,
  every node/.style={font=\small,align=center,inner sep=2pt},
@@ -256,21 +277,21 @@ The trivial radical of $H$ forces $[h_b,t]=1$.}
 \label{fig:proof}
 \end{figure}
 
-One can read the lower diagram backwards. To apply Lemma~\ref{coprime:mixed}
-we need to control the orders of two translations on \emph{all} points.
-For the left translations it suffices to find a common fixed point $c\ne e$ of their squares. For the right translation we must turn an identity
-at one point into an identity of permutations. These are the tasks of
-Sections~\ref{sec:square} and~\ref{sec:coprime}, respectively.
+Reading the lower diagram from the conclusion back to its hypotheses
+explains why the two translation arguments differ. For the left
+translations a common fixed point of their squares suffices. For the
+right translation we need an identity for its powers at every point,
+and the choice of rotation that gives this identity may depend on
+the point.
 
 \section{Translations and inversion}\label{sec:base}
 
 \subsection{Notation and primitivity}
-Write the product of a loop $Q$ as $xy$ and its identity as $e$. The
-translations
+Write $xy$ for the product in $Q$ and $e$ for the identity. The left and right translations are the permutations
 \[
-  L_x(y)=xy,\qquad R_x(y)=yx
+  L_x(y)=xy,\qquad R_x(y)=yx.
 \]
-are permutations. We use $x\backslash y=L_x^{-1}(y)$ and $x/y=R_y^{-1}(x)$
+We use $x\backslash y=L_x^{-1}(y)$ and $x/y=R_y^{-1}(x)$
 for the two divisions. A subloop contains $e$ and is closed under
 multiplication and both divisions. Put
 \[
@@ -453,38 +474,64 @@ odd prime order.
 \end{example}
 
 
-\begin{example}[Why simplicity matters]\label{base:eight}
-On $\mathbb F_2^2\times\mathbb F_2$ put
+\begin{example}[A nontrivial commutator on six points]\label{base:dihedral}
+Write $A_r=(0,r)$ and $B_r=(1,r)$ in $\mathbb Z_2\times\mathbb Z_n$.
+For $m^2=1$ in $\mathbb Z_n$ consider the dihedral construction
+of~\cite{KKPV},
 \[
- (a,i)(b,j)=(a+b,i+j+f(a,b)),\qquad
- f(a,b)=a_1b_1(a_2+b_2)+a_2b_2.
+ (i,r)(j,s)=\bigl(i+j,\,m^{ij}((-1)^j r+s)\bigr).
 \]
-This is a commutative loop with identity $(0,0)$, since division is
-unique on solving first for the vector coordinate and then for the
-scalar. The fibers of the first projection form a nontrivial invariant
-partition, so the loop is not simple.
-
-For $x=(a,i)$ and $y=(b,j)$ put $A(x,y)=L_{xy}^{-1}L_xL_y$. Expanding
-$f$ gives
+Here $i,j$ are represented by $0,1$. Equivalently,
 \[
- A(x,y)(z,k)=(z,k+b_1(a_2z_1+a_1z_2)).
+ A_rA_s=A_{r+s},\quad A_rB_s=B_{s-r},\quad
+ B_rA_s=B_{r+s},\quad B_rB_s=A_{m(s-r)}.
 \]
-This is an automorphism since the added term is linear in $z$.
-By commutativity and finiteness every $g\in G$ is a product of left
-translations. Starting at the right and using $L_xL_y=L_{xy}A(x,y)$
-writes $g=L_u\gamma$ with $\gamma$ a product of these automorphisms.
-If $g$ fixes $e$, then $u=e$. Thus the loop is automorphic.
+The identity is $A_0$, and each translation is bijective since $m$
+is a unit. The first projection has kernel $\{A_r\}$, so the loop
+is nonsimple for $n>1$. Inversion negates the index in the $A$ row
+and fixes the $B$ row pointwise.
 
-Since $f(a,a)=a_2$, inversion is $J(a,i)=(a,i+a_2)$. Take $c=((1,0),0)$.
-Then $cc=e$, yet the formula for $A(c,c)$ gives $L_c^2=R_c^2=J\ne1$.
-For instance $c(cx)\ne(cc)x$ at $x=((0,1),0)$. Also
-$P_c=L_cR_c^{-1}=1=P_e$, so even with $J\ne1$ injectivity fails.
+To see automorphicity directly, consider the two slopes of a translation
+on the row indices. A translation preserving the rows has the same
+slope on both. One exchanging them has slopes $d,md$ on the $A,B$
+rows, respectively. These two forms are closed under composition,
+since composing two row exchanges gives the same slope on both rows.
+They are also closed under inversion. Hence an element of $G$ fixing
+$A_0$ has the form
+\[
+              F_{d,q}(A_r)=A_{dr},\qquad
+              F_{d,q}(B_r)=B_{dr+q}.
+\]
+This map preserves the four product rules. In particular, the two
+copies of $q$ cancel in $B_{dr+q}B_{ds+q}=A_{md(s-r)}$.
+
+Set $b=B_1$, $c=B_0$ and abbreviate $h_b=L_b^2$, $t=P_c$.
+Both $b$ and $c$ square to $e$. Multiplying twice on the left by $b$
+and using $P_{B_s}R_{B_s}=L_{B_s}$ gives
+\[
+ h_b=F_{m,1-m},\qquad P_{B_s}=F_{-1,2s},\qquad t=F_{-1,0}.
+\]
+Thus $h_bth_b^{-1}$ acts on the $B$ row by $r\mapsto 2(1-m)-r$.
+Composing with $t^{-1}=t$ gives
+\[
+                         [h_b,t]=F_{1,2(1-m)}.
+\]
+Now take $n=3$ and $m=2$. We have $h_b(c)=B_2\ne c$, and
+\[
+                   [h_b,t]=(B_0\ B_1\ B_2)
+\]
+fixes every $A_r$. In particular this commutator detects a failure
+of associativity at $c$. The same example explains the overlapping
+cosets in the introduction. For $S=\{A_0,B_0\}$,
+\[
+             A_1 S=\{A_1,B_2\},\qquad B_2 S=\{B_2,A_2\}.
+\]
 \end{example}
 
 \section{Regular normal subgroups}\label{sec:regular}
 
-From here through Section~\ref{sec:coprime} we assume that $Q$ is a
-nontrivial finite simple automorphic loop unless stated otherwise.
+Unless stated otherwise, $Q$ is a nontrivial finite simple automorphic
+loop from now through Section~\ref{sec:coprime}.
 We show that the presence of a regular normal subgroup $N$ of $G$ forces
 $Q$ to be associative. Regularity gives the points of $Q$ a second
 multiplication, the group law of $N$. Normality makes both left and right
@@ -758,7 +805,6 @@ last nontrivial term of its derived series would be abelian,
 characteristic in $N$ and hence normal in $G$, a contradiction.
 \end{proof}
 
-\clearpage
 \section{Inversion in odd and even order}\label{sec:odd}
 
 The fixed points of inversion separate the two cases. In odd order
@@ -839,7 +885,6 @@ $c=c^{-1}$. If $J\ne1$, injectivity gives $1\ne P_c=L_cR_c^{-1}$,
 so the loop is noncommutative. Sections~\ref{sec:inner}--\ref{sec:coprime}
 treat this case. Appendix~\ref{sec:two} handles $J=1$ separately.
 
-\clearpage
 \subsection{Group-theoretic tools for the even case}
 \label{sec:tools}
 We isolate three group arguments. The first produces rotations, the
@@ -935,10 +980,11 @@ gives $\psi_j=\psi_m^2=1$.
 \end{proof}
 
 The next lemma turns a condition on individual commutators into a
-conclusion about a whole normal subgroup. The set $I_t$ need not be a
-subgroup. Its subset $Z_t$ will be one. We cannot assume that $Z_t$
-is normal in $H$. Instead we show that $Y$ normalizes $Z_t$ and
-use the solvable radical of $Y$ to control $Y\cap Z_t$.
+conclusion about a whole normal subgroup. Although $I_t$ need not be a
+subgroup, its elements commuting with all of $I_t$ form an abelian
+subgroup $Z_t$. We will show that $Y$ normalizes $Z_t$. This allows
+us to use the solvable radical of $Y$ to control $Y\cap Z_t$ without
+assuming normality of $Z_t$ in $H$.
 
 \begin{lemma}[Centralizing a normal subgroup]\label{tools:group}
 Let $H$ be a finite group with no nontrivial abelian normal subgroup.
@@ -978,19 +1024,17 @@ Consequently $Y$ centralizes $t$.
 
 Throughout Sections~\ref{sec:inner}--\ref{sec:coprime}, $|Q|$ is even
 and $J\ne1$. Call $c$ a \emph{loop involution} if $cc=e$, allowing $c=e$.
-We want to show that $h_b=L_b^2$ is the identity for every loop
-involution $b$. Each $h_b$ fixes its own index $b$. Can we find
-one point $c\ne e$ fixed by \emph{all} the $h_b$? Since the $h_b$ generate a normal subgroup of
-$H$, such a point forces the whole subgroup to be trivial
-(Lemma~\ref{inner:fixed}).
+For each loop involution $b$, the square $h_b=L_b^2$ fixes $b$. Our task is to
+find a single $c\ne e$ fixed by \emph{all} the squares. Since they
+generate a normal subgroup of $H$, this will force every square to
+be trivial (Lemma~\ref{inner:fixed}).
 
-Take a loop involution $c\ne e$ by Lemma~\ref{regular:parity}.
-An element of $H$ fixes $c$ precisely when it commutes with $t=P_c$.
-We shall prove that $H$ has trivial solvable radical and that $t$
-inverts elements of odd prime order. These elements play two roles.
-In Section~\ref{sec:square} they will force the commutators $[h_b,t]$
-to vanish. In Section~\ref{sec:coprime} one of them will supply the
-desired right translation.
+Fix a loop involution $c\ne e$ by Lemma~\ref{regular:parity} and put
+$t=P_c$. An element of $H$ fixes $c$ precisely when it commutes with
+$t$. We shall use two properties of $H$ to prove this commutation for
+the squares. Its solvable radical is trivial, and $t$ inverts elements
+of odd prime order. The second property will also furnish the right
+translation used in Section~\ref{sec:coprime}.
 
 As in Lemma~\ref{tools:group}, put
 \[
@@ -1027,8 +1071,8 @@ divisibility argument in Lemma~\ref{coprime:mixed}.\\
 
 \begin{table}[H]
 \pdfbookmark[2]{Notation for Sections 5 to 7}{notation}
-\caption{Notation for Sections~\ref{sec:inner}--\ref{sec:coprime}. Fix $c$ with $cc=e$.
-The last block is first used in Section~\ref{sec:square}.}
+\caption{Notation shared by Sections~\ref{sec:inner}--\ref{sec:coprime}.
+Here $cc=bb=e$ and $a=z/c$.}
 \label{tab:notation}
 \centering\small
 \renewcommand{\arraystretch}{1.16}
@@ -1045,14 +1089,11 @@ $h_b,\ Y$ & $L_b^2,\ \langle h_b\mid b^2=e\rangle$ & Translation squares and the
 $I_t$ & $\{u\in H\mid {}^t u=u^{-1},\ |u|\text{ odd}\}$ & Odd rotations at $c$\\
 $Z_t$ & $I_t\cap C_H(I_t)$ & Rotations commuting with all of $I_t$\\
 $u,\ X$ & $P_b t,\ L_c uL_c^{-1}=P_{cb}$ & A product and its conjugate, $b^2=e$\\
-$s$ & $uX$ & Carries $zc$ to $z\,u(c)$ for every $z$\\
+$s$ & $R_{u(c)}R_c^{-1}=uX$ & Carries $zc$ to $z\,u(c)$ for every $z$\\
 $x_u$ & $c\backslash u(c)$ & Right factor taking $c$ to $u(c)$\\
 \midrule
-$\alpha_z$ & $L_z^{-1}L_{z/c}L_c$ & Compares $(ac)x$ and $a(cx)$ for $a=z/c$\\
-$k_z$ & $[t,\alpha_z^{-1}]$ & Tests whether $\alpha_z$ fixes $c$ when $c\ne e$\\
-$\xi$ & $L_z^{-1}sL_z$ & Expresses $s$ in coordinates based at $z$\\
-$w$ & $\xi(e)=z\backslash s(z)$ & Image of $x_u$ under $\alpha_z$\\
-$\rho$ & $sR_c\xi R_c^{-1}$ & Inner mapping of Lemma~\ref{squares:transport}\\
+$\alpha_z$ & $L_z^{-1}L_aL_c$ & Changes parentheses in $(ac)x$\\
+$k_z$ & $t\alpha_z^{-1}t\alpha_z$ & Compares $t$ with its conjugate by $\alpha_z^{-1}$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1065,7 +1106,8 @@ identifies $A_5$ with $H$. Thus the odd rotations at $c$ are precisely
 the $\iota_a$ for which $|a|$ is odd and $cac=a^{-1}$. In particular
 $crc=r^{-1}$, so $u=P_b t=\iota_r$ is a rotation of order three.
 
-Why pair $u$ with $X$? Direct calculation gives
+The purpose of pairing $u$ with its conjugate $X$ becomes visible
+on multiplying the two permutations. Indeed,
 \[
   u(y)=ryr^{-1},\qquad X(y)=c\,u(cy)=r^{-1}yr^{-1},\qquad
   s(y)=uX(y)=yr^{-2}=yr.
@@ -1076,11 +1118,12 @@ In a loop we shall compare $z\backslash s(z)$ with $x_u$ by keeping
 track of a single change of parentheses at $z$.
 
 \subsection{Common fixed points}
-Return to Example~\ref{base:eight}. Its inner mappings are the four
-shears $(a,i)\mapsto(a,i+\ell(a))$ with $\ell$ linear, as the formula
-for $A(x,y)$ shows. Here $H$ fixes both points above $0$, and $H$ is
-itself a nontrivial normal $2$-subgroup of $H$. Simplicity rules out
-both phenomena.
+In Example~\ref{base:dihedral} with $n=3$, the three powers of
+$[h_b,t]$ fix the entire $A$ row. They form a normal subgroup of $H$
+because conjugation by $F_{d,q}$ sends the shift $r\mapsto r+1$ on
+the $B$ row to the shift $r\mapsto r+d$. Their common fixed points
+therefore give a proper normal subloop. The next lemma explains why
+this cannot happen under our standing hypotheses.
 
 \begin{lemma}\label{inner:fixed}
 If $1\ne B\trianglelefteq H$, then $\operatorname{Fix}_Q(B)=\{e\}$
@@ -1295,10 +1338,9 @@ of the right translation in that example. In general, applying
   x_u=c\backslash u(c),\qquad
   \tau_{x_u}=P_{u(c)}t=utu^{-1}t=u^2 .
 \end{equation}
-Thus the point $x_u$ determines $u^2$. When $u$ has odd order it
-determines $u$ as well, since $\langle u^2\rangle=\langle u\rangle$
-and squaring is bijective on this cyclic group. This is why a
-calculation with squares will suffice to control the odd rotations. Figure~\ref{fig:dihedral} illustrates the action.
+Thus $x_u$ determines $u^2$, and if $u$ has odd order it determines $u$ itself. Indeed, any odd-order square root of $u^2$ generates
+$\langle u^2\rangle$, where squaring is bijective.
+Figure~\ref{fig:dihedral} illustrates the action.
 
 {\setlength\intextsep{7pt}
 \begin{figure}[H]
@@ -1317,154 +1359,152 @@ calculation with squares will suffice to control the odd rotations. Figure~\ref{
 \label{fig:dihedral}
 \end{figure}}
 
-\clearpage
 \section{Translation squares}\label{sec:square}
 
-Let $b$ be a loop involution. In a group $b(bx)=(bb)x=x$. In a loop the change of
-parentheses is precisely what we have to understand. Fix $c\ne e$
-with $cc=e$ and put $t=P_c$. To decide whether $h_b=L_b^2$ moves
-this one point, we can test whether $[h_b,t]=1$, since the
-displacement determines its point. Our aim is to show that each
-such commutator is an odd rotation commuting with every odd rotation
-at $c$.
-
-To measure the change of parentheses, write $z=ac$ and put
+Fix a loop involution $c\ne e$ and put $t=P_c$. For each loop
+involution $b$, the square $h_b=L_b^2$ belongs to $H$. By equivariance,
 \[
- \alpha_z=L_z^{-1}L_a L_c,\qquad k_z=[t,\alpha_z^{-1}].
+                   [h_b,t]=P_{h_b(c)}P_c .
 \]
-Then $(ac)\alpha_z(x)=a(cx)$, and $\alpha_z\in H$ since it fixes $e$.
-In a group both $\alpha_z$ and $h_b$ are trivial. In the loop we can
-still relate their commutators with $t$.
+Thus the commutator compares the displacements at $c$ and at $b(bc)$.
+By injectivity it is trivial exactly when $b(bc)=c$.
 
-\begin{center}
-\vspace{4pt}
-\setlength{\fboxsep}{8pt}
-\fbox{\begin{minipage}{.94\linewidth}
-\textbf{Proof of Theorem~\ref{squares:translations} in outline.}
-The key identity is
-\[
-  [h_b,t]=[P_b,h_c]=h_c\,k_{bc}\,h_c^{-1}
-      \qquad\text{(Proposition~\ref{squares:exchange}).}
-\]
-Since $t^2=1$, it inverts $k_z=t\alpha_z^{-1}t\alpha_z$.
-Lemmas~\ref{squares:shift} and~\ref{squares:odd} show that $k_z$
-centralizes $I_t$ and has odd order. Hence $k_z\in Z_t=I_t\cap C_H(I_t)$.
-As $h_c$ commutes with $t$, it normalizes $Z_t$, so $[h_b,t]\in Z_t$.
+Figure~\ref{fig:orbits} shows the obstruction in the six-element loop
+of Example~\ref{base:dihedral}. The two displacements act as reflections
+on the $B$ row, and their product moves every point of that row.
 
-\smallskip
-Why must the commutators vanish? The group $Z_t$ is abelian,
-but we do not know that $H$ normalizes it. The squares $h_b$ generate
-a normal subgroup $Y$ of $H$, so $[h_b,t]\in Y\cap Z_t$.
-The key step in Lemma~\ref{tools:group} is that $Y$ normalizes $Z_t$.
-Thus $Y\cap Z_t$ is abelian and normal in $Y$. It lies in the
-solvable radical of $Y$, which is characteristic in $Y$ and hence
-normal in $H$. Proposition~\ref{inner:radical} forces this radical
-to be trivial. Consequently $Y$ fixes $c$ (Lemma~\ref{squares:group}),
-and Lemma~\ref{inner:fixed} gives $Y=1$.
-\end{minipage}}
-\end{center}
-\vspace{4pt}
-
-In Example~\ref{base:A5}, $k_z=1$ for every $z$, $Y=1$ and
-$w=x_u=r=(345)$. In Example~\ref{base:eight}, however,
-$P_c=1$, so $[h_b,P_c]=1$ for every $b$ regardless of the action of
-$h_b$. Figure~\ref{fig:orbits} shows exactly what this test misses.
-Write $[a_1a_2i]$ for $((a_1,a_2),i)$. With $c=[100]$ we have
-\[
- L_c[a_1a_2i]=[(a_1+1)\,a_2\,(i+a_1a_2)] .
-\]
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=1mm,y=1mm,
- arr/.style={-{Stealth[length=1.7mm,width=1.6mm]}},
- pair/.style={{Stealth[length=1.7mm,width=1.6mm]}-{Stealth[length=1.7mm,width=1.6mm]}}]
-\node (a) at (0,14) {$[000]$};
-\node (b) at (30,14) {$[100]$};
-\node (d) at (0,0) {$[001]$};
-\node (f) at (30,0) {$[101]$};
-\draw[pair] (a)--(b);
-\draw[pair] (d)--(f);
-\node (p) at (65,14) {$[010]$};
-\node (q) at (95,14) {$[110]$};
-\node (r) at (95,0) {$[011]$};
-\node (s) at (65,0) {$[111]$};
-\draw[arr] (p)--(q);
-\draw[arr] (q)--(r);
-\draw[arr] (r)--(s);
-\draw[arr] (s)--(p);
+\begin{tikzpicture}[x=1mm,y=0.88mm, every node/.style={inner sep=1.7pt},
+ ar/.style={-{Stealth[length=1.6mm,width=1.4mm]}},
+ sw/.style={{Stealth[length=1.6mm,width=1.4mm]}-{Stealth[length=1.6mm,width=1.4mm]}}]
+\foreach \i/\offset in {t/0,p/47,g/94}{
+ \node (\i-0) at (\offset,13) {$B_0$};
+ \node (\i-1) at (\offset+13,0) {$B_1$};
+ \node (\i-2) at (\offset-13,0) {$B_2$};
+}
+\draw[sw] (t-1)--(t-2);
+\draw[sw] (p-0)--(p-1);
+\draw[ar] (g-0)--(g-1);
+\draw[ar] (g-1)--(g-2);
+\draw[ar] (g-2)--(g-0);
+\node at (0,-7) {$t=P_{B_0}$};
+\node at (47,-7) {$h_bth_b^{-1}=P_{B_2}$};
+\node at (94,-7) {$[h_b,t]$};
 \end{tikzpicture}
-\caption{The cycles of $L_c$ in Example~\ref{base:eight}. Its square
-fixes the four points on the left and makes a half-turn on the
-right. This is precisely inversion $J$.}
+\caption{Apply $t$ first and $h_bth_b^{-1}$ second. Their product
+cycles the $B$ row and fixes the $A$ row pointwise.}
 \label{fig:orbits}
 \end{figure}
 
-\clearpage
-\subsection{Centralizing the odd rotations}
-
-For Lemmas~\ref{squares:transport}--\ref{squares:odd} we can even allow $c=e$.
-We compose maps from right to left and use $\,{}^g p=gpg^{-1}$ and
-$[g,p]=gpg^{-1}p^{-1}$.
-
-Let $z$ vary independently of the loop involution $b$. How can we
-make $k_z=t(\alpha_z^{-1}t\alpha_z)$ commute with $u^2$ for $u=P_b t$?
-The first factor already inverts $u^2$. For the second it suffices to
-show that $t$ inverts $\,{}^{\alpha_z}(u^2)$. By
-\eqref{inner:orbit-square} this conjugate is $\tau_w$ for
-$w=\alpha_z(x_u)$. We therefore want $t(w)=w^{-1}$.
-
-\smallskip\noindent\textit{Idea.}
-Read $w$ from the action of $s=uX$ at $z$, then follow $c$ under
-the same action. The link between the two points is the label $d_c$.
-
-\begin{lemma}\label{squares:transport}
-Let $b$ be a loop involution and $z\in Q$. Put
+\subsection{Changing parentheses}
+For each $z\in Q$, write $z=ac$ and define
 \[
-  u=P_b t,\qquad X={}^{L_c}u,\qquad s=uX,\qquad
-  \xi=L_z^{-1}sL_z,\qquad x_u=c\backslash u(c).
+            \alpha_z=L_z^{-1}L_aL_c,\qquad
+            k_z=[t,\alpha_z^{-1}]=t\alpha_z^{-1}t\alpha_z.
 \]
-Then $R_{u^i(c)}=s^iR_c$ for every integer $i$. Moreover,
+Thus $\alpha_z$ is the inner mapping characterized by
+$(ac)\alpha_z(x)=a(cx)$. Just as $[h_b,t]$ compares two displacements,
+$k_z$ compares $t$ with the displacement at $\alpha_z^{-1}(c)$.
+
+The advantage of keeping $z$ free is that we can test $k_z$ against
+every product $u=P_b t$ independently of $z$. We will prove that
+$k_z$ commutes with every $u^2$ and has odd order. Only then will we
+specialize to $z=bc$, where the exchange of $bc$ and $cb$ gives
 \[
-  \xi(c)=u(c),\qquad w=\xi(e)=\alpha_z(x_u),\qquad
-  \rho=sR_c\xi R_c^{-1}\in H,\qquad [\xi,u^2]=1.
+                    [h_b,t]=h_c k_{bc}h_c^{-1}.
+\]
+This puts all the commutators in the same abelian subgroup $Z_t=I_t\cap C_H(I_t)$.
+Lemma~\ref{tools:group} will then force them to vanish.
+
+\subsection{Transport along an orbit}
+For the next calculations we allow $c=e$. Fix a loop involution $b$ and put $u=P_b t$,
+with no assumption on its order. The permutation
+\[
+                      s=R_{u(c)}R_c^{-1}
+\]
+replaces the right factor $c$ by $u(c)$ while keeping the left
+factor unchanged. The essential point is that iterating this
+\emph{same} permutation follows the entire orbit of $c$ under $u$.
+
+\begingroup
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}a}
+\begin{lemma}[The orbit of a right translation]\label{squares:orbit}
+For every integer $i$,
+\[
+             R_{u^i(c)}=s^iR_c,\qquad s^i(zc)=z\,u^i(c)
+             \quad(z\in Q).
 \]
 \end{lemma}
 
 \begin{proof}
-By \eqref{form:I1}, $t$ inverts $u$ and $X$, and $[u,X]=1$. Thus
-$R_c=tL_c$ gives $\,{}^{R_c}u=X^{-1}$. For $q_i=u^i(c)$ we obtain
+In the notation of \eqref{form:I1}, $X=L_cuL_c^{-1}=P_{cb}$
+commutes with $u$ and is inverted by $t$. Since $R_c=tL_c$, this gives
+$R_cuR_c^{-1}=X^{-1}$. As $u$ is an automorphism,
 \[
-  R_{q_i}=u^iR_c u^{-i}=u^iX^iR_c=s^iR_c .
+ R_{u^i(c)}=u^iR_cu^{-i}=u^iX^iR_c=(uX)^iR_c.
 \]
-Evaluating at $z$ gives $s^i(zc)=zq_i$, that is, $\xi^i(c)=q_i$.
-Evaluating at $a=z/c$ for $i=1$ gives $s(z)=a\,u(c)$. Hence
-$\xi(e)=L_z^{-1}(a\,u(c))=\alpha_z(x_u)$.
-
-To extract a commutation relation, use the fact that $q_i$ is itself
-a loop involution. The permutation
-\[
-  \rho_i=s^iR_c\xi^iR_c^{-1}=R_{q_i}\xi^iR_c^{-1}
-\]
-sends $e$ successively to $c$, $q_i$ and $e$, so $\rho_i\in H$.
-In particular $\rho=\rho_1$ and $s\rho s^{-1}=\rho_2\rho_1^{-1}$ both
-centralize $J$. Thus $\rho$ centralizes $J$ and $s^{-1}Js$, and hence
-also their product in the order
-\[
-  s^{-1}JsJ=(uX)^{-1}uX^{-1}=X^{-2}.
-\]
-Here we used \eqref{form:I1}. Since $s$ commutes with $X$, it follows
-that $R_c\xi R_c^{-1}=s^{-1}\rho$ commutes with
-$X^{-2}=R_c u^2R_c^{-1}$. Conjugating back proves $[\xi,u^2]=1$.
+The case $i=1$ identifies $uX$ with $s$. Evaluating at $z$ gives the
+second equality.
 \end{proof}
+\endgroup
 
-Thus $\xi$ agrees with $u$ at $c$, yet takes $e$ to the point $w$
-we want to study. Since $u^2$ commutes with $\xi$ and fixes $e$,
-it fixes $w$ as well. This is the information we need from the
-calculation with $\rho$.
+To see how $s$ acts at an arbitrary point $z$, write each input as
+$zy$ and express the output with the same left factor $z$. Denote
+the resulting permutation of right factors by $\xi$. In symbols,
+\[
+                  s(zy)=z\,\xi(y),\qquad \xi=L_z^{-1}sL_z.
+\]
+The orbit formula gives $\xi^i(c)=u^i(c)$. At $e$, on the other hand,
+$\xi(e)=z\backslash s(z)$ measures the right factor taking $z$ to
+$s(z)$. We need a relation between these two values of $\xi$.
 
-\smallskip\noindent\textit{Idea.}
-Conjugate $d_c$ by $\xi$. Agreement at $c$ identifies the conjugate,
-and evaluation at $e$ tells us what $d_c$ does to $w$.
+\begingroup
+\addtocounter{theorem}{-1}
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}b}
+\renewcommand{\theHtheorem}{\thesection.\arabic{theorem}b}
+\begin{lemma}[The action in coordinates at $z$]\label{squares:transport}
+For $x_u=c\backslash u(c)$ and $\xi$ as above,
+\[
+              \xi(c)=u(c),\qquad \xi(e)=\alpha_z(x_u),\qquad
+              [\xi,u^2]=1.
+\]
+\end{lemma}
+
+\begin{proof}
+The first equality follows from Lemma~\ref{squares:orbit}. For the
+second, write $z=ac$ and compute
+\[
+        z\,\xi(e)=s(z)=a\,u(c)=a(cx_u)=z\,\alpha_z(x_u).
+\]
+
+For the commutation relation we use the first two steps of the orbit.
+Each $u^i(c)$ is a loop involution. Thus
+\[
+            \rho_i=s^iR_c\xi^i R_c^{-1}=R_{u^i(c)}\xi^iR_c^{-1}
+\]
+lies in $H$, since it sends $e$ successively to $c$, $u^i(c)$ and $e$.
+In particular, both $\rho_1$ and $s\rho_1s^{-1}=\rho_2\rho_1^{-1}$
+centralize $J$. It follows that $\rho_1$ centralizes $J$ and $s^{-1}Js$,
+and therefore their product $s^{-1}JsJ$.
+
+To identify this product, recall from the preceding proof that $s=uX$.
+Inversion centralizes $u$ and inverts $X$ by \eqref{form:I1}, so
+\[
+             s^{-1}JsJ=(uX)^{-1}uX^{-1}=X^{-2}=R_cu^2R_c^{-1}.
+\]
+Since $s$ commutes with $X$, the permutation
+$s^{-1}\rho_1=R_c\xi R_c^{-1}$ centralizes the same product.
+Conjugation by $R_c^{-1}$ gives the claim.
+\end{proof}
+\endgroup
+
+\subsection{Centralizing the odd rotations}
+Write $w=\xi(e)=\alpha_z(x_u)$. The only consequence of the last
+commutation relation needed here is that $u^2$ fixes $w$, since
+$u^2$ fixes $e$. We now compare the actions of $\xi$ and $u$ on
+the label $d_c$. Their agreement at $c$ will tell us what $t$ does
+to $w$.
 
 \begin{lemma}\label{squares:shift}
 In the notation of Lemma~\ref{squares:transport},
@@ -1487,35 +1527,38 @@ Label equivariance gives
 \[
   {}^\xi d_c=d_{\xi(c)}=d_{u(c)}={}^u d_c=u^2d_c .
 \]
-Apply $\xi d_c=u^2d_c\xi$ to $e$. As $d_c(e)=e$, we obtain
-$w=u^2(d_c(w))$. Since $u^2(w)=w$ as observed above, $d_c(w)=w$, or equivalently $t(w)=w^{-1}$.
+Applying $\xi d_c=u^2d_c\xi$ to $e$ gives $w=u^2(d_c(w))$.
+Since $u^2(w)=w$, cancellation gives $d_c(w)=w$, or equivalently
+$t(w)=w^{-1}$.
 
-Since $w=\alpha_z(x_u)$ and $\alpha_z\in H$, \eqref{inner:orbit-square}
-gives $\tau_w={}^{\alpha_z}\tau_{x_u}={}^{\alpha_z}(u^2)$.
-Also $\,{}^t\tau_w=\tau_{t(w)}=\tau_{w^{-1}}=\tau_w^{-1}$.
-Thus both $\alpha_z^{-1}t\alpha_z$ and $t$ invert $u^2$, so their product
-in either order centralizes $u^2$.
+To pass from this point identity to a commutation relation, use
+$w=\alpha_z(x_u)$ and \eqref{inner:orbit-square} to obtain
+\[
+ \tau_w={}^{\alpha_z}\tau_{x_u}={}^{\alpha_z}(u^2),\qquad
+ {}^t\tau_w=\tau_{t(w)}=\tau_{w^{-1}}=\tau_w^{-1}.
+\]
+Consequently $\alpha_z^{-1}t\alpha_z$ inverts $u^2$. Since $t$ also
+inverts $u^2$, their product $k_z$ centralizes $u^2$.
 
-Every $u\in I_t$ can be written $u=P_b t$ by Proposition~\ref{inner:rotation}.
-Since $u=(u^2)^{(|u|+1)/2}$, \eqref{form:I4} shows that $k_z$ commutes with $u$.
+Every $u\in I_t$ has the form $P_b t$ by the second assertion of
+Proposition~\ref{inner:rotation}. For such $u$, the identity
+$u=(u^2)^{(|u|+1)/2}$ gives the last assertion.
 \end{proof}
 
-\clearpage
-The extra generality of \eqref{form:I4} will pay off in the next
-proof. We shall have to commute $k_z$ past the square of a product
-$P_d t$ whose order we do not know. Centralizing $I_t$ alone would
-not justify that step. The formulas for $w$ will return in
-Section~\ref{sec:coprime}.
+The square in \eqref{form:I4} is important. In the next argument
+we need to commute $k_z$ past $(P_d t)^2$ before knowing the order
+of $P_d t$. Centralizing $I_t$ alone would leave this step unjustified.
 
 \subsection{Odd order of the commutator}
-\textit{Idea.}
-If $k_z$ has even order, its half-turn $v$ lets us replace
-$t$ by $tv$ without losing any odd rotations. We will find one
-extra rotation, contradicting the conjugacy of $t$ and $tv$.
+If $k_z$ had even order, its cyclic subgroup would contain a unique
+involution $v$. Replacing $t$ by $tv$ would preserve all the odd
+rotations at $t$. We will produce one more, contradicting the fact
+that conjugate elements invert equally many odd-order elements.
 
 \begin{lemma}\label{squares:odd}
-For every loop involution $c$ and every $z\in Q$, the commutator
-$k_z=[P_c,\alpha_z^{-1}]$ has odd order.
+Let $Q$ be a finite simple automorphic loop of even order with
+$J\ne1$. For every loop involution $c$ and every $z\in Q$,
+the commutator $k_z=[P_c,\alpha_z^{-1}]$ has odd order.
 \end{lemma}
 
 \begin{proof}
@@ -1529,16 +1572,19 @@ It commutes with $t$, since $t$ inverts $k$ and $v=v^{-1}$. The preceding
 conjugacy shows that $tv=P_b$ for some loop involution $b$. Indeed, each
 $H$-conjugate of $P_c$ has the form $P_{g(c)}$ with $g\in H$.
 
-To apply Proposition~\ref{inner:rotation} to $v$, we need to express $v$
-itself as a displacement at a loop involution. Here we need simplicity. Since $P_b=tv$ commutes
-with $t$, equivariance and injectivity give $t(b)=b$ by
-Lemma~\ref{base:labels}. As $t=R_c^{-1}L_c$, this means $cb=bc$.
-Consequently $(bc)^{-1}=cb=bc$. Also $t$ commutes with $L_b$, so the
-product formula gives
+We must realize $v$ itself as a displacement before applying
+Proposition~\ref{inner:rotation} to it. This is where injectivity
+enters. Since $P_b=tv$ commutes with $t$, we have
 \[
-  P_{bc}={}^{L_b}t\,P_b=tP_b=v .
+                      P_{t(b)}=tP_bt^{-1}=P_b.
 \]
-Thus $v=P_a$ for $a=bc\ne e$, since $P_e=1$.
+Simplicity and $J\ne1$ now give $t(b)=b$ by Lemma~\ref{base:labels}.
+As $R_ct=L_c$, this says $cb=bc$. Consequently $(bc)^{-1}=cb=bc$.
+Also $t$ commutes with $L_b$, so the product formula gives
+\[
+                   P_{bc}={}^{L_b}t\,P_b=tP_b=v.
+\]
+Thus $v=P_a$ for a loop involution $a=bc\ne e$.
 
 Since $v$ is a power of $k$, Lemma~\ref{squares:shift} gives
 $v\in C_H(I_t)$. Thus $tv$ inverts each member of $I_t$. Conjugation by
@@ -1558,17 +1604,48 @@ This puts $u_0$ in $I_{tv}=I_t$. The element $t$ would both centralize and
 invert $u_0$, contradicting $u_0\ne1$ and the odd order of $u_0$.
 \end{proof}
 
-We now know that $k_z\in Z_t$ for \emph{every} $z$. We are free to
-choose $z$ to recover a commutator involving $h_b$.
+\subsection{Where simplicity is needed}
+Return to the two rows of Example~\ref{base:dihedral}, with $b=B_1$
+and $c=B_0$. For $z=bc=A_{-m}$ the four product rules give
+\[
+       \alpha_z=L_{A_{-m}}^{-1}L_{B_1}L_{B_0}=F_{m,1-m}=h_b.
+\]
+Indeed, $L_{B_1}L_{B_0}$ sends $A_r$ to $A_{m(r-1)}$ and $B_r$ to
+$B_{1+mr}$. The map $L_{A_{-m}}^{-1}$ adds $m$ to the $A$ index and subtracts $m$ from the $B$ index. Since $m^2=1$, this $\alpha_z$ is
+its own inverse. Composing its two occurrences with $t$ gives
+\[
+              k_{bc}=t\alpha_z^{-1}t\alpha_z=F_{1,2(m-1)}.
+\]
+For $n=3$, $m=2$, this is the inverse of the three-cycle in
+Figure~\ref{fig:orbits}. It has odd order but is nontrivial.
 
-\clearpage
+Now take $n=8$ and $m=3$. The resulting automorphic loop has order
+$16$ and nontrivial inversion. With $z=bc=(0,5)$ we obtain
+\[
+                 k_z(A_r)=A_r,\qquad k_z(B_r)=B_{r+4}.
+\]
+Hence $|k_z|=2$, contradicting the conclusion of
+Lemma~\ref{squares:odd} if simplicity is dropped. The equality of displacements in the proof still holds, but
+the inference from it fails.
+Here $v=k_z$ and
+\[
+              tv=P_{B_2}=P_{B_6},\qquad t(B_2)=B_6\ne B_2 .
+\]
+Thus $P_{B_2}$ commutes with $t$, yet $t$ moves $B_2$.
+In fact
+$B_2c=A_2$ and $cB_2=A_6$, so $(B_2c)^2=A_4\ne e$.
+Nor can another loop involution $a$ give
+$P_a=v$. Every $P_{B_r}$ interchanges $A_1$ and $A_7$, whereas $v$
+fixes them. The remaining possibilities $A_0$ and $A_4$ both have
+trivial displacement.
+
 \subsection{Exchanging the involutions}
-\textit{Idea.}
-Taking $z=bc$ brings in $(bc)c=h_c(b)$. This gives the square at $c$,
-whereas our target is the square at $b$. Comparing $bc$ with $cb$
-exchanges the two squares while keeping the same base point $c$ for
-the rotations. Indeed, $bc$ and $cb$ are inverses, so their $\tau$-maps
-are inverses as well.
+Return to our simple loop. Since $t$ inverts $k_z$,
+Lemmas~\ref{squares:shift} and~\ref{squares:odd} put $k_z$ in $Z_t$
+for every $z$. Taking $z=bc$ brings in $(bc)c=h_c(b)$.
+This gives the square at $c$, whereas we need the square at $b$.
+The equality $(bc)^{-1}=cb$ will let us exchange the squares while
+keeping $t=P_c$ fixed.
 
 \begin{figure}[H]
 \centering
@@ -1671,7 +1748,6 @@ Thus $Y=1$ by Lemma~\ref{inner:fixed}, and
 $R_c^2=L_c^2=h_c=1$ by Lemma~\ref{inner:pair}.
 \end{proof}
 
-\clearpage
 \section{Coprime translations}\label{sec:coprime}
 
 By Theorem~\ref{squares:translations}, $L_b^2=R_b^2=1$ for every
@@ -1728,8 +1804,8 @@ order, it is a power of $u^2$, so $[\xi,u]=1$. By \eqref{form:C2},
 $R_c\xi R_c^{-1}$ commutes with $X$. So does $s=uX$, by
 \eqref{form:I1}. Thus $\rho=sR_c\xi R_c^{-1}$ centralizes $X$.
 
-Here it matters that $\rho\in H$ by Lemma~\ref{squares:transport}.
-Lemma~\ref{inner:product} gives
+The permutation $\rho$ is the element $\rho_1\in H$ constructed in
+the proof of Lemma~\ref{squares:transport}. Lemma~\ref{inner:product} gives
 $C_H(X)\le C_H({}^{L_c^2}u)=C_H(u)$. Hence $\rho$ centralizes $u$,
 as does $s^{-1}\rho=R_c\xi R_c^{-1}$. Conjugating back by
 \eqref{form:C2} gives $[\xi,X]=1$. Finally $u(w)=\xi(u(e))=\xi(e)=w$.
@@ -1833,15 +1909,13 @@ involution $b$.
 
 \subsection{Recovering powers of translations}
 
-Since $s(z)=zw$, commutation with $R_w$ would give agreement along
-the orbit of $z$. The factor $u$ of $s=uX$ already commutes with
-$R_w$ since it fixes $w$ (Lemma~\ref{coprime:commutation}).
-How can we handle $X=P_{cb}$?
-
-\smallskip\noindent\textit{Idea.}
-Compare $ba$ and $ba^{-1}$ to show that $P_a$ and its conjugate by
-$L_b$ have equal squares. Two elements of odd order with equal
-squares coincide.
+We know that $s(z)=zw$. To make $s$ and $R_w$ agree along the
+entire orbit of $z$, it suffices to show that they commute. The
+first factor of $s=uX$ commutes with $R_w$ because $u$ fixes $w$
+(Lemma~\ref{coprime:commutation}). For the second factor $X=P_{cb}$
+we use a general fact about displacements. Comparing $ba$ and
+$ba^{-1}$ gives equal squares for $P_a$ and its conjugate by $L_b$.
+When $P_a$ has odd order, those squares determine the permutations.
 
 \begin{lemma}\label{coprime:product}
 In any automorphic loop, suppose $a,b\in Q$, the displacement $P_a$ has odd order and $P_b$
@@ -1936,9 +2010,10 @@ and $L_{x^{-1}}=L_x^{-1}$. By Proposition~\ref{coprime:powers} with
 $n=-1$ every point of $S_c$ has this property. So does every loop
 involution by Theorem~\ref{squares:translations}.
 
-\smallskip\noindent\textit{Idea.}
-If the commutator fixes $e,x,y$, it is an automorphism commuting
-with both translations. We can then take powers in either entry.
+The inverse property lets us follow the commutator at three
+points. Fixing the identity makes it an automorphism, and fixing
+the other two points makes it commute with both translations.
+We can then take powers in either entry.
 
 \begin{lemma}\label{coprime:mixed}
 In any finite automorphic loop, if $x,y$ both have the inverse property, the order of $[R_x,L_y]$
@@ -2022,10 +2097,10 @@ cases the original multiplication makes $Q$ a group.
 
 \section{Consequences and outlook}\label{sec:outlook}
 
-What can we recover about a finite automorphic loop from its simple
-factors? Corollary~\ref{intro:lagrange} gives divisibility of subloop
-orders. The same reduction answers the element-order question
-of Kinyon, Kunen, Phillips and Vojtěchovský~\cite[Problem~10.3]{KKPV}.
+The same passage to simple factors that gave
+Corollary~\ref{intro:lagrange} also settles the element-order part of
+Kinyon, Kunen, Phillips and Vojtěchovský's
+Problem~10.3~\cite{KKPV}.
 
 \begin{corollary}[Cauchy's theorem]\label{outlook:cauchy}
 If a prime $p$ divides the order of a finite automorphic loop $Q$,
@@ -2043,37 +2118,34 @@ and $x^{|x|/p}$ has order $p$.
 \end{proof}
 
 \subsection{From an element to a subloop}
-If $p^a$ is the largest power of $p$ dividing $|Q|$, must $Q$ contain
-a subloop of order $p^a$? This is the Sylow existence question
-in~\cite[Problem~10.3]{KKPV}. The commutative case follows from
-the decomposition into odd and $2$-power parts and the Sylow theorem
+Let $p^a$ be the largest power of $p$ dividing $|Q|$. The Sylow
+existence problem~\cite[Problem~10.3]{KKPV} asks for a subloop of
+order $p^a$. In the commutative case this follows from the
+decomposition into odd and $2$-power parts and the Sylow theorem
 for $\Gamma$-loops of odd order~\cite[Theorems~2.14 and~3.10]{V}.
-The lifting argument above handles $a=1$. For larger $a$, lifting
-individual elements gives no control over the order of the subloop
-they generate.
+The lifting argument above gives the required subloop when $a=1$.
+For larger $a$, lifting individual elements gives no control over
+the order of the subloop they generate.
 
 \subsection{Where associativity can fail}
-Every composition factor is associative, yet an extension of groups
-can fail to be associative as a loop. In Example~\ref{base:eight} the
-projection onto $\mathbb F_2^2$ has kernel of order two. The products
-$(cc)x$ and $c(cx)$ have the same image and differ in the kernel
-coordinate. More generally, in any series with group factors, a first
-nonassociative term is an extension of a group by a group. What
-conditions on such an extension force it to be associative?
+In a composition series of a nonassociative automorphic loop the first
+nonassociative term is an extension of a group by a group. The loop
+of order six in Example~\ref{base:dihedral} is already such an extension.
+The $A$ row is cyclic of order three, and the first projection has
+quotient of order two. The two products $(bb)c$ and $b(bc)$ have
+the same image in the quotient but are distinct points of the $B$ row.
+A natural next problem is to characterize the extensions for which
+every change of parentheses acts trivially.
 
 \subsection{Other loop identities}
-Liebeck's classification of finite simple nonassociative Moufang
-loops as Paige loops~\cite{Liebeck} uses the classification of finite
-simple groups. Could primitivity and the action on conjugates of
-inversion give a route to this result without that classification?
-Inversion still reverses products in a Moufang loop, but one
-equivariance identity must fail. Indeed,
-$\gamma L_x\gamma^{-1}=L_{\gamma(x)}$ for all $\gamma\in H$ and $x\in Q$
-is equivalent to automorphicity. By Theorem~\ref{thm:main}, no finite
-simple nonassociative Moufang loop can satisfy it. What can replace
-this identity in the study of the action of $H$?
-
-\clearpage
+Liebeck's identification of the finite simple nonassociative Moufang
+loops with the Paige loops~\cite{Liebeck} uses the classification of
+finite simple groups. An approach through the conjugates of inversion
+would start with the fact that inversion still reverses products in
+a Moufang loop. It would need a substitute for the equivariance
+$\gamma L_x\gamma^{-1}=L_{\gamma(x)}$ for $\gamma\in H$ and $x\in Q$.
+That identity is equivalent to automorphicity, so
+Theorem~\ref{thm:main} excludes it in the simple nonassociative case.
 
 \appendix
 
@@ -2093,8 +2165,8 @@ $xy=yx$ and $xx=0$ for all $x,y$. Here every displacement is trivial,
 so the argument of Sections~\ref{sec:inner}--\ref{sec:coprime} gives
 no information.
 
-There is still a useful question about translation squares. For which
-$x$ does $L_x^2$ fix every point? The auxiliary addition of Jedlička,
+Translation squares still distinguish a useful set of points. The
+auxiliary addition of Jedlička,
 Kinyon and Vojtěchovský makes $Q$ a vector space $V$ over $\mathbb F_2$.
 We show that
 \[
@@ -2702,7 +2774,6 @@ Lemma~\ref{two:derivation}. These are the Lie triple system identities.
 What we need beyond them is a strong symmetry of the commutators
 of these derivations.
 
-\clearpage
 \subsection{Centrality of the commutators}
 
 Applying the derivation law of Lemma~\ref{two:derivation} to the
@@ -2788,7 +2859,6 @@ their common value. The three-term relation gives $3W=0$, and
 $3W=W$ in characteristic two. Hence $W=0$, proving \eqref{form:E14}.
 \end{proof}
 
-\clearpage
 \subsection{The common kernel}
 
 \begin{proposition}[Common kernel criterion]\label{two:kernel}
@@ -2866,234 +2936,70 @@ of this elementary abelian group, contrary to simplicity.
 \clearpage
 \section{The formal proof}\label{sec:lean}
 
-The statement of Theorem~\ref{thm:main} in \lean{Solution.lean} is
+\subsection{Statement and scope}
+In \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/Solution.lean}{\lean{Solution.lean}} the statement of Theorem~\ref{thm:main} is
 \begin{center}
 \lean{Palomar.finite_simple_automorphic_loop_is_group}
 \end{center}
-It takes a finite type $Q$, an identity $e$ and a binary operation.
-It assumes the identity laws, bijectivity of all translations and
-preservation of the product by $H$. Simplicity means that an $H$-invariant
-subset containing $e$ and closed under multiplication and both divisions
-is $\{e\}$ or $Q$. The conclusion supplies a group structure with the
-given product and identity. The proof applies \lean{Palomar.kinyon} in
-\lean{Palomar/Main.lean}. Theorems~\ref{intro:regular} and~\ref{intro:square}
-restate Proposition~\ref{regular:criterion} and Theorem~\ref{squares:translations}.
-Both corollaries have separate Lean proofs.
+It starts with a finite type, an identity and a binary operation.
+The hypotheses are the two identity laws, bijectivity of all
+translations, preservation of multiplication by the identity stabilizer
+and simplicity. Simplicity is expressed using invariant subsets
+containing the identity and closed under multiplication and both
+divisions. The resulting group structure has the given product and
+identity. The proof applies \lean{Palomar.kinyon} in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/Palomar/Main.lean}{\lean{Palomar/Main.lean}}.
 
-\subsection{Lean glossary}
-Let \lean{L : Palomar.Loop Q} and \lean{ha : L.Automorphic}.
-The group $Y$ is generated by the set \lean{L.involutionSquares}.
-\begin{center}
-\small
-\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llll@{}}
-\toprule
-Paper & Lean & Paper & Lean\\
-\midrule
-$L_x$ & \lean{L.left x} & $P_x$ & \lean{L.coreStep ha x}\\
-$R_x$ & \lean{L.right x} & $\tau_x$ & \lean{L.twist x}\\
-$G$ & \lean{L.mlt} & $\alpha_z$ & \lean{L.shiftInner c z}\\
-$H$ & \lean{L.inn} & $\{h_b\mid b^2=e\}$ & \lean{L.involutionSquares}\\
-$J$ & \lean{L.inversion ha} & $A(x,y)$ & \lean{L.leftInner x y}\\
-$d_x$ & \lean{L.label ha x} & $x+y$ & \lean{L.diamond x y}\\
-\bottomrule
-\end{tabular*}
-\end{center}
+\subsection{Following the argument}
+The \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/DECLARATIONS.md}{\emph{glossary and declaration index}}
+in \lean{docs/DECLARATIONS.md} links the numbered results to the Lean
+sources and records differences in the order of the arguments.
+For instance, Lemma~\ref{squares:orbit} follows the orbit of a right
+translation, whereas Lemma~\ref{squares:transport} expresses that action
+in coordinates at $z$. The corresponding results are
+\lean{Loop.right_orbit} and \lean{Loop.displacement_shift_sq}.
+The file \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/SECTION6.md}{\lean{docs/SECTION6.md}} gives Lean statements and proofs
+for every numbered result in Section~\ref{sec:square}. In particular it
+identifies $s=R_{u(c)}R_c^{-1}$ with $uP_{cb}$ and extends the
+orbit formula from natural to integer powers.
 
-\subsection{Reading the index}
-Prefix each declaration by \lean{Palomar.} and look in the indicated
-file under \lean{Palomar/}. For Lemma~\ref{squares:odd}, for instance, use
+For example, the library result used in Lemma~\ref{squares:odd}
+can be inspected after \lean{import Solution} with
 \begin{center}
 \texttt{\#check }\lean{Palomar.Loop.shift_difference_odd}
 \end{center}
-after \lean{import Solution}. This states that $t\alpha_z^{-1}t\alpha_z$
-has odd order. Its noncommutativity hypothesis follows from
-Lemma~\ref{base:labels} since $J\ne1$ and $Q$ has a nonidentity involution.
-See \lean{docs/DECLARATIONS.md} for links to the sources.
+The conclusion is that $t\alpha_z^{-1}t\alpha_z$ has odd order.
+This library result assumes noncommutativity. Under the hypotheses
+of the lemma a nonidentity involution $c$ exists and $P_c\ne1$ by
+Lemma~\ref{base:labels}, so $L_c\ne R_c$.
+The proof of \lean{Loop.shift_odd_of_nontrivial_inversion} in
+\href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/SECTION6.md}{\lean{docs/SECTION6.md}} makes this deduction explicitly.
 
-\subsection{The two corollaries}
-The Lean file in \lean{docs/CONSEQUENCES.md} imports the main theorem
-and applies induction on the size of the loop. It treats the simple case
-using the group theorems, and the extension step using a quotient and
-its kernel. The proofs are
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-Corollary~\ref{intro:lagrange} & \lean{Palomar.Loop.lagrange}\\
-Corollary~\ref{outlook:cauchy} & \lean{Palomar.Loop.exists_elementOrder_eq_prime}
-\end{tabular}
-\end{center}
-For a finite subset containing the identity, closure under multiplication
-already gives closure under the two divisions, by injectivity of the
-restricted translations. The order in \lean{elementOrder} is the first
-positive return of $e$ under $L_x$, equivalently the order of $x$ by
-Lemma~\ref{base:powers}. To check both corollaries and the examples after
-building \lean{Solution.lean}, run
+\subsection{Independent checks}
+The calculations in Example~\ref{base:A5} and the fixed subloop
+argument of Lemma~\ref{inner:fixed} are in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/EXAMPLES.md}{\lean{docs/EXAMPLES.md}}.
+The file \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/DIHEDRAL.md}{\lean{docs/DIHEDRAL.md}} verifies Example~\ref{base:dihedral}
+and the order-$16$ counterexample following Lemma~\ref{squares:odd}
+using the same definitions of the displacements and $\alpha_z$ as
+the main proof. The proofs of Corollaries~\ref{intro:lagrange}
+and~\ref{outlook:cauchy} in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/CONSEQUENCES.md}{\lean{docs/CONSEQUENCES.md}} apply
+Theorem~\ref{thm:main} by induction on the order of the loop.
+After building \lean{Solution}, run
 \begin{center}
 \verb|python3 scripts/check_index.py --lean|
 \end{center}
+This checks the declaration index and the separate Lean proofs.
+Theorem~\ref{thm:main} is independent of these checks.
 
-\subsection{Supplementary checks}
-The file \lean{docs/EXAMPLES.md} contains separate Lean checks for
-Examples~\ref{base:A5} and~\ref{base:eight}. In particular,
-\lean{Palomar.OrderEight.order_eight} verifies the loop laws, automorphicity,
-the normal subloop and the failure of the translation identity.
-The same file verifies the fixed subloop argument of
-Lemma~\ref{inner:fixed} in \lean{EditorialChecks.fixed_and_normalizer}.
-These checks are independent of the proof of Theorem~\ref{thm:main}.
-
-\clearpage
-\subsection{Declarations for Sections 2--6}
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.04}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}
-\toprule
-Result & File (add \lean{.lean}) & Declaration (prefix with \lean{Palomar.})\\
-\midrule
-\ref{base:primitive} & \lean{Simplicity} & \lean{Loop.simple_iff_normal}\\
- & \lean{InnerAction} & \lean{Loop.inn_maximal}\\
-\ref{base:transport} & \lean{Inversion} & \lean{Loop.transport_mul}\\
- & \lean{Powers} & \lean{Loop.transport_power}\\
-\ref{base:powers} & \lean{Powers} & \lean{Loop.power_add}, \lean{Loop.commute_left_right_power}\\
-\ref{base:inverse} & \lean{Inversion} & \lean{Loop.aaip}, \lean{Loop.inversion_normalizes}\\
-\ref{base:labels} & \lean{Labels} & \lean{Loop.label_equivariant}, \lean{Loop.label_injective}\\
- & \lean{InnerUnique} & \lean{Loop.coreStep_injective}\\
- & \lean{DiagonalPower} & \lean{Loop.coreStep_power}\\
-\midrule
-\ref{regular:nonabelian} & \lean{DiagonalDefects} & \lean{Diagonal.biaffine_simple}\\
-\ref{regular:bracket} & \lean{Affine} & \lean{Loop.irreducible_defect}\\
- & \lean{AffineLie} & \lean{Affine.Laws.w2}, \lean{Affine.Laws.vanishes}\\
-\ref{regular:criterion} & \lean{Affine} & \lean{Loop.associative_of_regular_normal}\\
-\ref{regular:centralizer} & \lean{Socle} & \lean{Loop.centralizer_eq_bot_of_normalized}\\
- & \lean{Radical} & \lean{normal_nonsolvable_of_nonabelian}\\
-\ref{regular:parity} & \lean{Parity} & \lean{Loop.even_iff_involution}\\
-\ref{regular:odd} & \lean{Isolated} & \lean{Loop.even_of_group_theorems}\\
-\midrule
-\ref{tools:baer} & \lean{OddRotation} & \lean{odd_prime_inverted}\\
-\ref{tools:paired} & \lean{InnerCommutator} & \lean{Paired.trivial_of_centralizer}\\
-\ref{tools:group} & \lean{InnerSquare} & \lean{InvolutionDisplacement.centralizes}\\
-\midrule
-\ref{inner:fixed} & \lean{InnerAction} & \lean{Loop.inn_normalizer}, \lean{Loop.inn_normal_fixed}\\
- & \lean{InnerAction} & \lean{Loop.inn_normal_twoGroup}\\
-\ref{inner:pair} & \lean{InnerAction} & \lean{Loop.labels_fix_product}, \lean{Loop.involution_step}\\
- & \lean{InnerUnique} & \lean{Loop.commute_innerStep_iff}\\
- & \lean{InnerEven} & \lean{Loop.shift_pair_inverted}\\
-\ref{inner:paired} & \lean{InnerRadical} & \lean{Loop.inn_abelian_sqrt}, \lean{difference_factorization}\\
-\ref{inner:radical} & \lean{InnerRadical} & \lean{Loop.inn_abelian_eq_bot}, \lean{Loop.inn_normal_nonsolvable}\\
-\ref{inner:rotation} & \lean{OddRotation} & \lean{Loop.exists_odd_rotation}\\
- & \lean{InnerRotation} & \lean{Loop.odd_inner_pair}\\
-\ref{inner:product} & \lean{InnerRotation} & \lean{Loop.twist_factor}, \lean{Loop.twist_conj}\\
- & \lean{InnerRotation} & \lean{Loop.commute_twist_of_core}\\
-\midrule
-\ref{squares:transport} & \lean{DiagonalDelta} & \lean{Loop.right_orbit}\\
- & \lean{InnerEven} & \lean{Loop.displacement_shift_sq}\\
-\ref{squares:shift} & \lean{InnerEven} & \lean{Loop.shift_difference_commutes}\\
- & \lean{ShiftOdd} & \lean{Loop.shift_commute_odd}\\
-\ref{squares:odd} & \lean{ShiftOdd} & \lean{Loop.shift_difference_odd}\\
-\ref{squares:exchange} & \lean{InnerShift} & \lean{Loop.square_step_commutator}\\
- & \lean{InnerShift} & \lean{Loop.square_step_exchange}\\
- & \lean{InnerShiftOdd} & \lean{Loop.square_step_odd}\\
-\ref{squares:group} & \lean{InnerSquare} & \lean{Loop.involutionSquares_normal}\\
- & \lean{InnerSquare} & \lean{Loop.central_involutionSquares}\\
-\ref{squares:translations} & \lean{InnerSquare} & \lean{Loop.left_square_of_involution}\\
- & \lean{InnerShift} & \lean{Loop.involution_right_sq}\\
-\bottomrule
-\end{tabular*}
-\end{center}
-
-The two possible products in Lemma~\ref{regular:nonabelian} occur in the
-proof of \lean{biaffine_simple}. In Lemma~\ref{inner:fixed} Lean proves
-$N_G(B)=H$ first, by maximality of $H$. If $B$ fixes $x$, then
-$L_x\in C_G(B)\le H$, so $x=e$.
-
-For Lemma~\ref{squares:transport},
-$\rho_i$ is the inverse of the permutation
-used in \lean{InnerEven.lean}. To recover
-Proposition~\ref{squares:exchange}, note that
-\lean{square_step_commutator} gives $[h_c,P_b]$. Taking inverses
-and applying \lean{square_step_exchange} gives $[h_b,t]$.
-
-\clearpage
-\subsection{Declarations for Section 7 and Appendix A}
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.04}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}
-\toprule
-Result & File (add \lean{.lean}) & Declaration (prefix with \lean{Palomar.})\\
-\midrule
-\ref{coprime:commutation} & \lean{DiagonalDelta} & \lean{Loop.right_displacement_centralizes}\\
-\ref{coprime:transport} & \lean{DiagonalQuotient} & \lean{Loop.step_quotient}, \lean{Loop.exists_step_rotation}\\
- & \lean{DiagonalTransport} & \lean{Loop.shift_preserves_odd}\\
-\ref{coprime:product} & \lean{InnerDirections} & \lean{Loop.coreStep_commuting_product}\\
-\ref{coprime:orbit} & \lean{DiagonalTransport} & \lean{Loop.commute_right_shift}, \lean{Loop.right_shift_power}\\
-\ref{coprime:powers} & \lean{DiagonalTransport} & \lean{Loop.right_power_of_step_inverted}\\
- & \lean{DiagonalTransport} & \lean{Loop.left_power_of_step_inverted}\\
-\ref{coprime:mixed} & \lean{DiagonalPair} & \lean{Loop.inverse_pair_commutes}\\
- & \lean{DiagonalCoprime} & \lean{Loop.inverse_pair_coprime}\\
-\ref{coprime:even} & \lean{DiagonalCoprime} & \lean{Loop.exists_right_centralizing_involutions}\\
- & \lean{InvolutionClosure} & \lean{Loop.associative_of_centralizing_involutions}\\
-\midrule
-\ref{two:linear} & \lean{Diamond} & \lean{Loop.diamond_irreducible}\\
- & \lean{DiamondAction} & \lean{Loop.mul_diamond_squares}\\
-\ref{two:triangle} & \lean{Minority} & \lean{Loop.edge_commutator_sq}, \lean{Loop.left_commutator_sq}\\
-\ref{two:line} & \lean{Line} & \lean{Loop.line_diamond}, \lean{Loop.line_move}\\
- & \lean{LineAction} & \lean{Loop.line_conj}, \lean{Loop.line_fixed_left_iff}\\
-\ref{two:span} & \lean{TranslationSylow} & \lean{Loop.exists_involutive_translation}\\
- & \lean{TernaryLoop} & \lean{Loop.involutivePoints_span}\\
-\ref{two:commute} & \lean{Sandwich} & \lean{Loop.left_commute_square_image}\\
- & \lean{Sandwich} & \lean{Loop.leftInner_fixes_square_image}\\
-\ref{two:extension} & \lean{TernaryExtension} & \lean{Ternary.exists_trilinear}\\
- & \lean{TernaryLoop} & \lean{Loop.exists_ternary_laws}\\
-\ref{two:identities} & \lean{TernaryExtension} & \lean{Ternary.Trilinear.laws}\\
- & \lean{TernaryLoop} & \lean{Loop.square_diamond_eq}\\
-\ref{two:products} & \lean{Ternary} & \lean{Ternary.Laws.zero_comp}\\
- & \lean{TernaryProducts} & \lean{Ternary.Laws.left_left}\\
- & \lean{TernaryProducts} & \lean{Ternary.Laws.right_left}\\
- & \lean{TernaryProducts} & \lean{Ternary.Laws.right_right}\\
-\ref{two:derivation} & \lean{TernaryProducts} & \lean{Ternary.Laws.derivation}\\
-\ref{two:central} & \lean{TernaryLie} & \lean{Ternary.Laws.four_central}\\
-\ref{two:kernel} & \lean{TernaryFixed} & \lean{Ternary.Laws.exists_fixed}\\
-\ref{two:exponent} & \lean{ExponentTwo} & \lean{Loop.associative_of_inversion_eq_one}\\
-\bottomrule
-\end{tabular*}
-\end{center}
-
-For Lemma~\ref{coprime:commutation}, \lean{DiagonalDelta.lean} proves the
-commutation before imposing $L_c^2=1$. For Lemma~\ref{coprime:transport}
-the formal proof uses the existence of a rotation and the formulas for its
-powers. The bijection and equality of orders in the text follow from
-these formulas and injectivity of $P$. Both divisibilities in
-Lemma~\ref{coprime:mixed} are proved inside \lean{inverse_pair_coprime}.
-
-The auxiliary addition in Appendix~\ref{sec:two} is \lean{diamond}.
-Its group laws are proved in \lean{Diamond.lean}.
-The field \lean{Ternary.Laws.add_mem} supplies the closure step in
-the return to the loop. In
-Proposition~\ref{two:exponent} Lean proves associativity, including for
-the one-element loop. The final deduction of order two in the
-nontrivial case is made in the text.
-
-\clearpage
 \subsection{Group theory inputs}
-The module \lean{Even} proves the even-order case. The module
-\lean{Assembly} isolates the two group results needed in odd order,
-and \lean{Main} supplies their proofs. The proofs of all three finite
-group results and their dependencies were adapted from~\cite{CFSG}.
-The corresponding files under \lean{vendor/CFSG/} are
-\begin{center}
-\small
-\begin{tabular}{@{}ll@{}}
-Baer--Suzuki & \lean{GroupTheory/BaerSuzuki.lean}\\
-Glauberman's $Z^*$-theorem & \lean{LocalAnalysis/ZStar.lean}\\
-Feit--Thompson & \lean{FeitThompson/OddOrderTheorem.lean}
-\end{tabular}
-\end{center}
-This uses only the part of that development needed for these three
-results. The classification theorem is never invoked. The separate
-module \lean{Supplement.lean} treats selected aspects of the local descent
-argument in~\cite{Y}. The proof of Theorem~\ref{thm:main} does not import
-this module.
+The module \lean{Even} proves the even-order case using Baer--Suzuki.
+The module \lean{Assembly} isolates the two odd-order inputs,
+Glauberman's $Z^*$-theorem and the Feit--Thompson theorem.
+The proofs of these three results were adapted from~\cite{CFSG}.
+The index gives their locations under \lean{vendor/CFSG/}.
+The proof uses neither the classification theorem nor the separate
+module \lean{Supplement.lean} concerning~\cite{Y}.
 
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{Albert}
@@ -3200,7 +3106,7 @@ unpublished manuscript.
 
 \section*{Checking the Lean proof}\label{sec:check}
 
-The main branch of \lean{Finite-Simple-Automorphic-Loops} uses Lean~4.37.0.
+The main branch of \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops}{\lean{Finite-Simple-Automorphic-Loops}} uses Lean~4.37.0.
 The files \lean{lean-toolchain} and \lean{lake-manifest.json} specify the
 compiler and dependencies. The same sources were checked with
 Lean~4.37.0-rc2, the version specified by Mathlib at revision
@@ -3242,7 +3148,7 @@ The first two commands require Python~3.11 or later. The last requires
 Linux with Bubblewrap and working unprivileged user namespaces.
 Comparator checks equality of the two theorem statements, verifies the
 axiom restriction and replays the proof. The recorded checks and export
-digests are described in \lean{docs/VERIFICATION.md}. The SHA-256 digest
+digests are described in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/VERIFICATION.md}{\lean{docs/VERIFICATION.md}}. The SHA-256 digest
 of the Lean sources computed by \lean{scripts/verify.py} is
 \begin{center}
 \small\lean{8dc5d4280a6dd4d7086255f6d01d8de0684abb41c18a7313165dd4aa62f3a325}
