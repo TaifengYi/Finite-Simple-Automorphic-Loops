@@ -10,6 +10,7 @@ The [Section 6 proofs](SECTION6.md) give the statements in the notation of the
 revised paper, including both parts of Lemma 6.1. For Example 2.6 see
 [the alternating group calculation](EXAMPLES.md). For Example 2.7 and the
 counterexample to dropping simplicity in Lemma 6.3 see [the dihedral loops](DIHEDRAL.md).
+The same file proves the lower bound of six and verifies all 36 products in the relabelling.
 
 Run `python3 scripts/check_index.py` to compare the labels in [the paper](Proof.tex)
 with [the index data](declarations.json). Use `--write` to regenerate the links.
@@ -65,8 +66,7 @@ maximality of the stabilizer to establish the normalizer equality first. The
 | Proposition 5.4 | [`Palomar.Loop.inn_abelian_eq_bot`](../Palomar/InnerRadical.lean#L110)<br>[`Palomar.Loop.inn_normal_nonsolvable`](../Palomar/InnerRadical.lean#L196) |
 | Proposition 5.5 | [`Palomar.Loop.exists_odd_rotation`](../Palomar/OddRotation.lean#L83)<br>[`Palomar.Loop.odd_inner_pair`](../Palomar/InnerRotation.lean#L141) |
 | Lemma 5.6 | [`Palomar.Loop.twist_factor`](../Palomar/InnerRotation.lean#L100)<br>[`Palomar.Loop.twist_conj`](../Palomar/InnerRotation.lean#L123)<br>[`Palomar.Loop.commute_twist_of_core`](../Palomar/InnerRotation.lean#L173) |
-| Lemma 6.1a | [`Palomar.Loop.right_orbit`](../Palomar/DiagonalDelta.lean#L84)<br>[`Palomar.Loop.step_product_conj`](../Palomar/InnerRectangle.lean#L108) |
-| Lemma 6.1b | [`Palomar.Loop.displacement_shift_sq`](../Palomar/InnerEven.lean#L58) |
+| Lemma 6.1 | [`Palomar.Loop.right_orbit`](../Palomar/DiagonalDelta.lean#L84)<br>[`Palomar.Loop.step_product_conj`](../Palomar/InnerRectangle.lean#L108)<br>[`Palomar.Loop.displacement_shift_sq`](../Palomar/InnerEven.lean#L58) |
 | Lemma 6.2 | [`Palomar.Loop.shift_difference_commutes`](../Palomar/InnerEven.lean#L194)<br>[`Palomar.Loop.shift_commute_odd`](../Palomar/ShiftOdd.lean#L159) |
 | Lemma 6.3 | [`Palomar.Loop.step_mul_step`](../Palomar/ShiftOdd.lean#L136)<br>[`Palomar.Loop.shift_difference_odd`](../Palomar/ShiftOdd.lean#L178)<br>[`Palomar.Loop.not_commutative_of_involution`](../Palomar/Parity.lean#L82) |
 | Proposition 6.4 | [`Palomar.Loop.square_step_commutator`](../Palomar/InnerShift.lean#L49)<br>[`Palomar.Loop.square_step_exchange`](../Palomar/InnerShift.lean#L76)<br>[`Palomar.Loop.square_step_centralizes`](../Palomar/InnerShift.lean#L130)<br>[`Palomar.Loop.square_step_odd`](../Palomar/InnerShiftOdd.lean#L19) |
@@ -100,7 +100,7 @@ maximality of the stabilizer to establish the normalizer equality first. The
   The [independent check](EXAMPLES.md) uses the paper's fixed subloop argument.
 * The two parts of Lemma 6.1 are in [SECTION6.md](SECTION6.md). The proof of
   `orbit_at_pair` also handles negative powers. The auxiliary permutation
-  $\rho_i$ in 6.1b is the inverse of the corresponding permutation in
+  $\rho_i$ in Lemma 6.1(b) is the inverse of the corresponding permutation in
   `InnerEven.lean`. The point identities of Lemma 6.2 appear together in
   `shift_at_pair`. The proof of `shift_centralizes_rotations` uses the square
   identity directly, without a simplicity assumption.

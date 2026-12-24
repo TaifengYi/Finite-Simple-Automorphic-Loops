@@ -28,14 +28,11 @@ def numbers(tex):
     for section, part in enumerate(tex.split(r"\section{")[1:], 1):
         for kind, key in RESULT.findall(part):
             counter = "A" if section == 9 else str(section)
-            # Both parts occupy the original number 6.1 in the preprint.
-            if key != "squares:transport":
-                counts[counter] += 1
-            suffix = {"squares:orbit": "a", "squares:transport": "b"}.get(key, "")
+            counts[counter] += 1
             if section in (1, 8) or kind == "example":
                 continue
             name = kind.capitalize()
-            titles[key] = f"{name} {counter}.{counts[counter]}{suffix}"
+            titles[key] = f"{name} {counter}.{counts[counter]}"
     return titles
 
 
@@ -86,9 +83,9 @@ def index():
             for name in entries:
                 names.append("Palomar." + name)
                 current.append(link(f"Palomar/{module}.lean", name))
-    require(list(rows) == list(titles) and len(rows) == 46, "Incomplete or reordered result list")
+    require(list(rows) == list(titles) and len(rows) == 45, "Incomplete or reordered result list")
     require(len(names) == len(set(names)) == 93, "Check the number of distinct declarations")
-    require(titles["squares:orbit"] == "Lemma 6.1a" and titles["squares:transport"] == "Lemma 6.1b"
+    require(titles["squares:transport"] == "Lemma 6.1" and titles["squares:shift"] == "Lemma 6.2"
             and titles["squares:odd"] == "Lemma 6.3" and titles["squares:translations"] == "Theorem 6.6",
             "Section 6 numbering changed")
     for key, name in [("intro:lagrange", "lagrange"), ("outlook:cauchy", "exists_elementOrder_eq_prime")]:
@@ -111,6 +108,7 @@ The [Section 6 proofs](SECTION6.md) give the statements in the notation of the
 revised paper, including both parts of Lemma 6.1. For Example 2.6 see
 [the alternating group calculation](EXAMPLES.md). For Example 2.7 and the
 counterexample to dropping simplicity in Lemma 6.3 see [the dihedral loops](DIHEDRAL.md).
+The same file proves the lower bound of six and verifies all 36 products in the relabelling.
 
 Run `python3 scripts/check_index.py` to compare the labels in [the paper](Proof.tex)
 with [the index data](declarations.json). Use `--write` to regenerate the links.
@@ -145,7 +143,7 @@ maximality of the stabilizer to establish the normalizer equality first. The
   The [independent check](EXAMPLES.md) uses the paper's fixed subloop argument.
 * The two parts of Lemma 6.1 are in [SECTION6.md](SECTION6.md). The proof of
   `orbit_at_pair` also handles negative powers. The auxiliary permutation
-  $\rho_i$ in 6.1b is the inverse of the corresponding permutation in
+  $\rho_i$ in Lemma 6.1(b) is the inverse of the corresponding permutation in
   `InnerEven.lean`. The point identities of Lemma 6.2 appear together in
   `shift_at_pair`. The proof of `shift_centralizes_rotations` uses the square
   identity directly, without a simplicity assumption.
@@ -195,11 +193,11 @@ def main():
     if args.write:
         OUTPUT.write_text(doc, encoding="utf-8")
     require(OUTPUT.read_text(encoding="utf-8") == doc, "Stale declaration links. Use --write.")
-    print("Source links checked for Theorem 1.1, all 46 results and the 12 glossary entries.")
+    print("Source links checked for Theorem 1.1, all 45 results and the 12 glossary entries.")
     if args.section6 or args.lean:
         for filename, namespace, expected in [
             ("DIHEDRAL.md", "DihedralExamples", [
-                "inverse_rows", "reflections", "fixed_row", "extension_at_six",
+                "smallest", "survey_table", "inverse_rows", "reflections", "fixed_row", "extension_at_six",
                 "overlapping_cosets", "product_failure", "automorphic", "kernel_normal",
                 "involution", "displacement", "square_apply", "shift_eq_square",
                 "gap_apply", "k_apply", "order_six", "order_sixteen"]),

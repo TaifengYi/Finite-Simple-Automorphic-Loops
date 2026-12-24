@@ -152,15 +152,13 @@
         "Loop.commute_twist_of_core"
       ]
     },
-    "squares:orbit": {
+    "squares:transport": {
       "DiagonalDelta": [
         "Loop.right_orbit"
       ],
       "InnerRectangle": [
         "Loop.step_product_conj"
-      ]
-    },
-    "squares:transport": {
+      ],
       "InnerEven": [
         "Loop.displacement_shift_sq"
       ]

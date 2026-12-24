@@ -9,7 +9,7 @@ the repository's Apache-2.0 license.
 To check these two files independently, run the following from the project root.
 
 ```sh
-lake build Palomar.InnerSquare Palomar.Parity Palomar.Simplicity Mathlib.Data.ZMod.Basic Mathlib.Data.Fintype.Prod Mathlib.Tactic.Ring
+lake build Palomar.InnerSquare Palomar.Parity Palomar.Powers Palomar.Simplicity Mathlib.Data.ZMod.Basic Mathlib.Data.Fintype.Prod Mathlib.Tactic.Ring
 python3 scripts/check_index.py --section6
 ```
 
@@ -20,8 +20,8 @@ and `Quot.sound`.
 
 | Result | Declaration in `Palomar.Loop` | Correspondence |
 | --- | --- | --- |
-| Lemma 6.1a | `orbit_factor`, `orbit_at_pair` | Identify $s=R_{u(c)}R_c^{-1}$ with $uP_{cb}$ and prove both formulas for integer powers. |
-| Lemma 6.1b | `coordinates_at_pair` | Evaluate $\xi$ at $c$ and $e$, and prove that it commutes with $u^2$. |
+| Lemma 6.1(a) | `orbit_factor`, `orbit_at_pair` | Identify $s=R_{u(c)}R_c^{-1}$ with $uP_{cb}$ and prove both formulas for integer powers. |
+| Lemma 6.1(b) | `coordinates_at_pair` | Evaluate $\xi$ at $c$ and $e$, and prove that it commutes with $u^2$. |
 | Lemma 6.2 | `shift_at_pair`, `shift_centralizes_rotations` | Prove both point identities, commutation with every square and centralization of the odd rotations. |
 | Lemma 6.3 | `shift_odd_of_nontrivial_inversion` | Derive the library's noncommutativity hypothesis from the printed assumptions. |
 | Proposition 6.4 | `exchange_at_pair`, `exchange_central` | Prove the two equalities with the indicated commutator orientation and the membership in $Z_t$. |
@@ -66,7 +66,7 @@ private theorem orbit_data :
   exact ⟨hm,mul_inv_eq_iff_eq_mul.mp
     ((L.coreStep_equivariant ha hm _).symm.trans (congrArg _ hu))⟩
 
-/-- Lemma 6.1a. Transport along the orbit, including negative powers. -/
+/-- Lemma 6.1(a). Transport along the orbit, including negative powers. -/
 private theorem orbit_product (i : ℤ) :
     let u := L.coreStep ha b * L.coreStep ha c
     let s := u * L.coreStep ha (L.mul c b)
@@ -94,7 +94,7 @@ theorem orbit_factor :
   apply mul_inv_eq_iff_eq_mul.mpr
   simpa only [zpow_one] using L.orbit_product ha hc hb 1
 
-/-- Lemma 6.1a, with s defined directly by right translations. -/
+/-- Lemma 6.1(a), with s defined directly by right translations. -/
 theorem orbit_at_pair (i : ℤ) :
     let u := L.coreStep ha b * L.coreStep ha c
     let s := L.right (u c) * (L.right c)⁻¹
@@ -105,7 +105,7 @@ theorem orbit_at_pair (i : ℤ) :
   have h := L.orbit_product ha hc hb i
   exact ⟨h,fun z => (Equiv.congr_fun h z).symm⟩
 
-/-- Lemma 6.1b. Express the same permutation in coordinates based at z. -/
+/-- Lemma 6.1(b). Express the same permutation in coordinates based at z. -/
 theorem coordinates_at_pair (z : Q) :
     let u := L.coreStep ha b * L.coreStep ha c
     let s := L.right (u c) * (L.right c)⁻¹

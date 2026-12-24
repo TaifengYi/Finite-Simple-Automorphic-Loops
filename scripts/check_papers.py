@@ -105,7 +105,7 @@ def check_sources(name: str, tex: str) -> list[str]:
             r"\label{sec:inner}",
             r"\label{tab:uses}", r"\label{tab:notation}",
             r"\label{inner:orbit-square}", r"\label{fig:dihedral}", r"\label{sec:square}",
-            r"\label{fig:orbits}", r"\label{squares:orbit}", r"\label{squares:transport}",
+            r"\label{fig:orbits}", r"\label{squares:transport}",
             r"\label{squares:shift}", r"\label{squares:odd}", r"\subsection{Where simplicity is needed}",
             r"\label{fig:exchange}", r"\label{squares:exchange}", r"\label{squares:group}",
             r"\label{squares:translations}", r"\label{sec:coprime}", r"\label{fig:A5}",
@@ -135,7 +135,7 @@ def check_sources(name: str, tex: str) -> list[str]:
         ), "Inconsistent preprint metadata")
         results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
         # Theorems 1.3 and 1.4 repeat Proposition 3.3 and Theorem 6.6.
-        require(len(results) == 51 and tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 49,
+        require(len(results) == 50 and tex.count(r"\begin{proof}") == tex.count(r"\end{proof}") == 48,
                 "Check the number of statements and proofs in the preprint")
         labels = re.findall(r"\\label\{([^}]+)\}", tex)
         targets = set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", tex))
@@ -173,8 +173,8 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
                 < text.find("Example 2.7 (A nontrivial commutator on six points)")
                 < text.find("Lemma 4.3 (") < text.find("Lemma 4.4 (") < text.find("Lemma 4.5 (")
                 < text.find("Table 1. Where the hypotheses") < text.find("Table 2. Notation")
-                < text.find("Figure 3. Apply") < text.find("Lemma 6.1a (")
-                < text.find("Lemma 6.1b (") < text.find("Lemma 6.2.")
+                < text.find("Figure 3. Apply") < text.find("Lemma 6.1 (Transport along an orbit). (a)")
+                < text.find("(b) For xu", text.find("Lemma 6.1 (Transport along an orbit)")) < text.find("Lemma 6.2.")
                 < text.find("Lemma 6.3. Let") < text.find("Where simplicity is needed.")
                 < text.find("Proposition 6.4.") < text.find("Theorem 6.6.")
                 < text.find("Proof of Theorem 1.1") < text.find("Corollary 8.1 (")
@@ -182,6 +182,13 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
                 < text.find("Appendix B. The formal proof") < text.find("Following the argument.")
                 < text.find("Independent checks.") < text.find("Group theory inputs."),
                 "Check the order of the preprint's main results and appendices")
+        compact = " ".join(text.split())
+        require("the inversion map J(x) = x" in " ".join(pages[1].split())
+                and "smallest possible order of a nonassociative automorphic loop" in compact
+                and "Lemma 6.3 fails without simplicity" in compact
+                and "we keep x fixed but vary the rotation" in compact
+                and "Lemma 6.1a" not in text and "Lemma 6.1b" not in text,
+                "Check the introduction, minimum order, Lemma 6.1 and Sections 6 and 7")
         appendix = [p for p in pages if "Appendix B. The formal proof" in p]
         require(len(appendix) == 1 and all(t in appendix[0] for t in (
             "docs/DECLARATIONS.md", "docs/SECTION6.md", "docs/DIHEDRAL.md",

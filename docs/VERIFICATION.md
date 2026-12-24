@@ -146,7 +146,7 @@ To compare the finite group sources with an existing AxiomMath/CFSG checkout con
 After building `Solution`, run `python3 scripts/check_index.py --lean` from the project root.
 The script compares the labels in [Proof.tex](Proof.tex) with [declarations.json](declarations.json),
 locates the source lines and checks the [generated glossary and index](DECLARATIONS.md).
-It checks 12 glossary expressions, 93 distinct declarations across 46 numbered results and
+It checks 12 glossary expressions, 93 distinct declarations across 45 numbered results and
 the two main entry points. It then checks the separate proofs for
 [the dihedral examples](DIHEDRAL.md), [Section 6](SECTION6.md),
 [the other examples and fixed subloop argument](EXAMPLES.md) and
@@ -171,11 +171,13 @@ specified by the Mathlib revision above. The independent statement passed
 `Solution` exports matched the recorded 4.37.0-rc2 digests above. The earlier
 Comparator runs remain the evidence for kernel replay.
 
-The full `scripts/check_index.py --lean` run checked 131 axiom reports.
-These covered the 93 indexed declarations, the two main entry points, 16
+The full `scripts/check_index.py --lean` run checked 133 axiom reports.
+These covered the 93 indexed declarations, the two main entry points, 18
 checks for the dihedral construction, 10 for the statements in Section 6,
 seven for the other examples and fixed subloop argument, and three for
-the two corollaries. All were within the permitted axiom set.
+the two corollaries. All were within the permitted axiom set. The dihedral
+checks include the minimum possible order and the identification of the
+six-element example with the multiplication table in Vojtěchovský’s survey.
 
 The source digest in the paper covers the original Lean files. The following
 digests identify the revised paper and the two separately checked files.
@@ -184,10 +186,10 @@ environment.
 
 | File | SHA-256 |
 | --- | --- |
-| [Proof.tex](Proof.tex) | `9937baac86be5ed6bef0cd3f902655d64bff19440a10a2bbe77a66eee44efe2b` |
-| [Proof.pdf](Proof.pdf) | `58ba4bf80ffefbf0be853403d655bcda94b303009e3add92372b5bc28ddee432` |
-| [DIHEDRAL.md](DIHEDRAL.md) | `b5f63be1dc8d51292712201c3577ff5aa0faefa5c5015e18e5f315ad1b62a08b` |
-| [SECTION6.md](SECTION6.md) | `73325191c679ca98758b9a0beeaa672d494994d8a6083497ef04f61bf586166a` |
+| [Proof.tex](Proof.tex) | `21a6b1266162b0e9cdfd343124e6b83c4f2d4206702736f740a57c08c3316cb0` |
+| [Proof.pdf](Proof.pdf) | `35736f1a600c27a5ff391930b5e574851f1883f97a060c13eb3903ca903eb709` |
+| [DIHEDRAL.md](DIHEDRAL.md) | `ed7f77401ccd3c995741c87c073cbad44c7b4c4e70d80e8c4b88757e125a249f` |
+| [SECTION6.md](SECTION6.md) | `6520cab6087bcf410589167f2bb4ca570932076029c8747ff138e06cd6f59f6a` |
 
 ## Papers and numerical checks
 

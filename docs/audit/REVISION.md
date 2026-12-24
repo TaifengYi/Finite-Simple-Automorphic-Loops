@@ -12,8 +12,10 @@ The simultaneous right translation of odd order is constructed in even order wit
 
 ### Current preprint, 34 pages
 
+- The first mention of inversion gives its formula. Example 2.7 cites the minimum order in Vojtěchovský’s survey and identifies the six points with the entries of its table. The [Lean proof](../DIHEDRAL.md) establishes minimality and checks this identification.
+- Section 7 outlines the three steps from an odd rotation to a right translation commuting with every left translation at a loop involution.
 - The introduction begins with overlapping left cosets. Example 2.7 gives the multiplication on six points and computes $[h_b,t]=(B_0\ B_1\ B_2)$. Figure 3 on page 15 illustrates the two reflections whose product is this cycle. The example returns in Sections 5 and 8.
-- Lemma 6.1a describes the orbit of a right translation. The equation $s(zy)=z\,\xi(y)$ introduces the coordinates used in Lemma 6.1b. The numbering of the later results is unchanged.
+- Lemma 6.1(a) describes the orbit of a right translation. The equation $s(zy)=z\,\xi(y)$ introduces the coordinates used in part (b). The numbering of the later results is unchanged.
 - The [order-16 example](../Proof.pdf#page=18) following Lemma 6.3 gives $|k_{bc}|=2$. Here $t$ exchanges $B_2$ and $B_6$ although their displacements are equal. This identifies the inference in the proof that needs injectivity.
 - Appendix B occupies page 32. The [glossary and index](../DECLARATIONS.md) link the statements to Lean. Separate proofs cover [the new examples](../DIHEDRAL.md) and [every numbered result in Section 6](../SECTION6.md). They use the original definitions and preserve the registered proof's import tree.
 

@@ -181,7 +181,7 @@ find \emph{one} nonidentity permutation commuting with all the
 generators of a suitable $N$ (Corollary~\ref{regular:centralizer}).
 
 \subsection{The main case}
-In even order the inversion map $J$ fixes some $c\ne e$.
+In even order the inversion map $J(x)=x^{-1}$ fixes some $c\ne e$.
 When $J$ is nontrivial, we prove that multiplication by any such $c$
 pairs off all the points of the loop.
 
@@ -521,8 +521,13 @@ Now take $n=3$ and $m=2$. We have $h_b(c)=B_2\ne c$, and
                    [h_b,t]=(B_0\ B_1\ B_2)
 \]
 fixes every $A_r$. In particular this commutator detects a failure
-of associativity at $c$. The same example explains the overlapping
-cosets in the introduction. For $S=\{A_0,B_0\}$,
+of associativity at $c$. Six is the smallest possible order of a
+nonassociative automorphic loop~\cite[Introduction, table of $Q_6$]{V}.
+The entries $1,\ldots,6$ in Vojtěchovský's table correspond here to
+$A_0,B_0,B_1,A_2,A_1,B_2$, respectively.
+
+The overlapping cosets in the introduction now follow from the four
+product rules. For $S=\{A_0,B_0\}$,
 \[
              A_1 S=\{A_1,B_2\},\qquad B_2 S=\{B_2,A_2\}.
 \]
@@ -1427,44 +1432,21 @@ replaces the right factor $c$ by $u(c)$ while keeping the left
 factor unchanged. The essential point is that iterating this
 \emph{same} permutation follows the entire orbit of $c$ under $u$.
 
-\begingroup
-\renewcommand{\thetheorem}{\thesection.\arabic{theorem}a}
-\begin{lemma}[The orbit of a right translation]\label{squares:orbit}
-For every integer $i$,
+To describe the action of $s$ at a point $z$, write each input as
+$zy$ and express the output with the same left factor $z$. The
+permutation $\xi$ of the right factors is thus defined by
+\[
+                 s(zy)=z\,\xi(y),\qquad \xi=L_z^{-1}sL_z.
+\]
+The values at $c$ and $e$ record how $s$ moves $zc$ and $z$, respectively.
+
+\begin{lemma}[Transport along an orbit]\label{squares:transport}
+\textup{(a)} For every integer $i$,
 \[
              R_{u^i(c)}=s^iR_c,\qquad s^i(zc)=z\,u^i(c)
              \quad(z\in Q).
 \]
-\end{lemma}
-
-\begin{proof}
-In the notation of \eqref{form:I1}, $X=L_cuL_c^{-1}=P_{cb}$
-commutes with $u$ and is inverted by $t$. Since $R_c=tL_c$, this gives
-$R_cuR_c^{-1}=X^{-1}$. As $u$ is an automorphism,
-\[
- R_{u^i(c)}=u^iR_cu^{-i}=u^iX^iR_c=(uX)^iR_c.
-\]
-The case $i=1$ identifies $uX$ with $s$. Evaluating at $z$ gives the
-second equality.
-\end{proof}
-\endgroup
-
-To see how $s$ acts at an arbitrary point $z$, write each input as
-$zy$ and express the output with the same left factor $z$. Denote
-the resulting permutation of right factors by $\xi$. In symbols,
-\[
-                  s(zy)=z\,\xi(y),\qquad \xi=L_z^{-1}sL_z.
-\]
-The orbit formula gives $\xi^i(c)=u^i(c)$. At $e$, on the other hand,
-$\xi(e)=z\backslash s(z)$ measures the right factor taking $z$ to
-$s(z)$. We need a relation between these two values of $\xi$.
-
-\begingroup
-\addtocounter{theorem}{-1}
-\renewcommand{\thetheorem}{\thesection.\arabic{theorem}b}
-\renewcommand{\theHtheorem}{\thesection.\arabic{theorem}b}
-\begin{lemma}[The action in coordinates at $z$]\label{squares:transport}
-For $x_u=c\backslash u(c)$ and $\xi$ as above,
+\textup{(b)} For $x_u=c\backslash u(c)$ and $\xi=L_z^{-1}sL_z$,
 \[
               \xi(c)=u(c),\qquad \xi(e)=\alpha_z(x_u),\qquad
               [\xi,u^2]=1.
@@ -1472,8 +1454,18 @@ For $x_u=c\backslash u(c)$ and $\xi$ as above,
 \end{lemma}
 
 \begin{proof}
-The first equality follows from Lemma~\ref{squares:orbit}. For the
-second, write $z=ac$ and compute
+\textit{(a)} In the notation of \eqref{form:I1}, $X=L_cuL_c^{-1}=P_{cb}$
+commutes with $u$ and is inverted by $t$. Since $R_c=tL_c$, this gives
+$R_cuR_c^{-1}=X^{-1}$. As $u$ is an automorphism,
+\[
+ R_{u^i(c)}=u^iR_cu^{-i}=u^iX^iR_c=(uX)^iR_c.
+\]
+The case $i=1$ identifies $uX$ with $s$. Evaluating at $z$ gives the
+second equality.
+
+\textit{(b)} By part~(a), $z\,\xi^i(c)=s^i(zc)=z\,u^i(c)$, so
+$\xi^i(c)=u^i(c)$ for every $i$. In particular $\xi(c)=u(c)$.
+To compute $\xi(e)=z\backslash s(z)$, write $z=ac$. Then
 \[
         z\,\xi(e)=s(z)=a\,u(c)=a(cx_u)=z\,\alpha_z(x_u).
 \]
@@ -1488,7 +1480,7 @@ In particular, both $\rho_1$ and $s\rho_1s^{-1}=\rho_2\rho_1^{-1}$
 centralize $J$. It follows that $\rho_1$ centralizes $J$ and $s^{-1}Js$,
 and therefore their product $s^{-1}JsJ$.
 
-To identify this product, recall from the preceding proof that $s=uX$.
+To identify this product, recall from part~(a) that $s=uX$.
 Inversion centralizes $u$ and inverts $X$ by \eqref{form:I1}, so
 \[
              s^{-1}JsJ=(uX)^{-1}uX^{-1}=X^{-2}=R_cu^2R_c^{-1}.
@@ -1497,7 +1489,6 @@ Since $s$ commutes with $X$, the permutation
 $s^{-1}\rho_1=R_c\xi R_c^{-1}$ centralizes the same product.
 Conjugation by $R_c^{-1}$ gives the claim.
 \end{proof}
-\endgroup
 
 \subsection{Centralizing the odd rotations}
 Write $w=\xi(e)=\alpha_z(x_u)$. The only consequence of the last
@@ -1507,7 +1498,7 @@ the label $d_c$. Their agreement at $c$ will tell us what $t$ does
 to $w$.
 
 \begin{lemma}\label{squares:shift}
-In the notation of Lemma~\ref{squares:transport},
+In the notation of Lemma~\ref{squares:transport}\textup{(b)},
 \[
   t(w)=w^{-1},\qquad \tau_w={}^{\alpha_z}(u^2).
 \]
@@ -1624,10 +1615,9 @@ $16$ and nontrivial inversion. With $z=bc=(0,5)$ we obtain
 \[
                  k_z(A_r)=A_r,\qquad k_z(B_r)=B_{r+4}.
 \]
-Hence $|k_z|=2$, contradicting the conclusion of
-Lemma~\ref{squares:odd} if simplicity is dropped. The equality of displacements in the proof still holds, but
-the inference from it fails.
-Here $v=k_z$ and
+Thus $|k_z|=2$, so Lemma~\ref{squares:odd} fails without simplicity.
+The proof breaks down when we try to recover a point from its
+displacement. Indeed, with $v=k_z$ we have
 \[
               tv=P_{B_2}=P_{B_6},\qquad t(B_2)=B_6\ne B_2 .
 \]
@@ -1750,20 +1740,17 @@ $R_c^2=L_c^2=h_c=1$ by Lemma~\ref{inner:pair}.
 
 \section{Coprime translations}\label{sec:coprime}
 
-By Theorem~\ref{squares:translations}, $L_b^2=R_b^2=1$ for every
-loop involution $b$. We now seek a \emph{single} nonidentity $R_x$ of
-odd order commuting with every $L_b$. Fix one loop involution $c\ne e$
-and take a nonidentity odd rotation $u$ at $c$. The point
-$x_u=c\backslash u(c)$ has odd order, as we shall see. This gives
-the length of one orbit of $R_{x_u}$, the orbit of $e$. We need to
-control every orbit.
+We seek one nonidentity $R_x$ commuting with $L_b$ for \emph{every}
+loop involution $b$. Choosing $x$ of odd order controls only the orbit
+of $e$ under $R_x$. We need to control all its orbits.
 
-We shall prove $R_x^n(z)=zx^n$ at every $z$, for every point $x=x_u$.
-Section~\ref{sec:square} gives a right factor $w=z\backslash s(z)$
-at each $z$. We first prove the power
-identity at $z$ for this $w$. Then, keeping $x$ fixed, we choose the
-rotation separately at each $z$ so that $w=x$. Taking $n=|x|$ will give $R_x^{|x|}=1$. Taking $n=-1$ will give
-the inverse identities needed to deduce commutation from coprimality.
+First, the odd rotations at one loop involution $c\ne e$ give a set
+$S_c$ of candidates for $x$ (Lemma~\ref{coprime:transport}). Next we
+keep $x$ fixed but vary the rotation with $z$ to prove $R_x^n(z)=zx^n$
+at every point (Proposition~\ref{coprime:powers}). Finally, $n=|x|$
+gives odd order for $R_x$ and $n=-1$ gives the inverse property.
+Since $L_b^2=1$ by Theorem~\ref{squares:translations}, coprimality
+gives the required commutation (Lemma~\ref{coprime:mixed}).
 
 \subsection{From rotations to points}
 
@@ -1780,9 +1767,12 @@ $R_c t(x)=cx$ and $(cx)^{-1}=R_c(x^{-1})$. In that case
 The first equality is \eqref{form:I3} with $b=cx$, and the second
 follows from \eqref{base:product} and $t^2=1$.
 
-For $u\in I_t$ we may write $u=P_b t$ by Proposition~\ref{inner:rotation}.
-With $X=L_c uL_c^{-1}$ and $s=uX$, put
-$\xi=L_z^{-1}sL_z$ and $w=\xi(e)$. Theorem~\ref{squares:translations}
+For $u\in I_t$ write $u=P_b t$ by Proposition~\ref{inner:rotation}.
+Put $X=L_c uL_c^{-1}$ and $s=uX$. At a point $z$, the right factor
+taking $z$ to $s(z)$ is $w=\xi(e)$, where $\xi=L_z^{-1}sL_z$.
+We first show that $u$ fixes $w$.
+
+Theorem~\ref{squares:translations}
 gives $L_c^2=1$, so conjugation by $L_c$ now interchanges $u$
 and $X$. Since $R_c=tL_c$ and $t$ inverts both, we have
 \begin{equation}
@@ -1799,20 +1789,20 @@ In particular $u(w)=w$.
 \end{lemma}
 
 \begin{proof}
-Lemma~\ref{squares:transport} gives $[\xi,u^2]=1$. Since $u$ has odd
+Lemma~\ref{squares:transport}(b) gives $[\xi,u^2]=1$. Since $u$ has odd
 order, it is a power of $u^2$, so $[\xi,u]=1$. By \eqref{form:C2},
 $R_c\xi R_c^{-1}$ commutes with $X$. So does $s=uX$, by
 \eqref{form:I1}. Thus $\rho=sR_c\xi R_c^{-1}$ centralizes $X$.
 
 The permutation $\rho$ is the element $\rho_1\in H$ constructed in
-the proof of Lemma~\ref{squares:transport}. Lemma~\ref{inner:product} gives
+the proof of Lemma~\ref{squares:transport}(b). Lemma~\ref{inner:product} gives
 $C_H(X)\le C_H({}^{L_c^2}u)=C_H(u)$. Hence $\rho$ centralizes $u$,
 as does $s^{-1}\rho=R_c\xi R_c^{-1}$. Conjugating back by
 \eqref{form:C2} gives $[\xi,X]=1$. Finally $u(w)=\xi(u(e))=\xi(e)=w$.
 \end{proof}
 
 For a fixed $z$ the same inner mapping $\alpha_z=L_z^{-1}L_{z/c}L_c$
-works for every rotation. Lemmas~\ref{squares:transport}
+works for every rotation. Lemmas~\ref{squares:transport}(b)
 and~\ref{squares:shift} give
 \begin{equation}
   w=\alpha_z(x_u),\qquad t(w)=w^{-1},\qquad
@@ -1981,8 +1971,9 @@ $R_w^n(z)=s^n(z)$, and the definition of $\xi$ gives
 $s^n(z)=L_z(\xi^n(e))=zw^n$.
 \end{proof}
 
-In Figure~\ref{fig:A5}, $u=\iota_r$ works at every $z$. In the loop,
-we can keep $w=\alpha_z(x_u)$ fixed by varying $u$ with $z$.
+So far $z$ and $u$ determine the multiplier $w=\alpha_z(x_u)$.
+We now reverse the choice. Fix the multiplier and choose a rotation
+at each $z$. In Figure~\ref{fig:A5} the same $\iota_r$ works everywhere.
 
 \begin{proposition}\label{coprime:powers}
 Let $c\ne e$ be a loop involution. For all $y\in S_c$ and $n\in\mathbb Z$,
@@ -2010,10 +2001,9 @@ and $L_{x^{-1}}=L_x^{-1}$. By Proposition~\ref{coprime:powers} with
 $n=-1$ every point of $S_c$ has this property. So does every loop
 involution by Theorem~\ref{squares:translations}.
 
-The inverse property lets us follow the commutator at three
-points. Fixing the identity makes it an automorphism, and fixing
-the other two points makes it commute with both translations.
-We can then take powers in either entry.
+It suffices to follow the commutator at three points. Fixing $e$
+makes it an automorphism. Fixing $x$ and $y$ then makes it commute
+with both translations, so we can take powers in either entry.
 
 \begin{lemma}\label{coprime:mixed}
 In any finite automorphic loop, if $x,y$ both have the inverse property, the order of $[R_x,L_y]$
@@ -2953,9 +2943,8 @@ identity. The proof applies \lean{Palomar.kinyon} in \href{https://github.com/Ta
 The \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/DECLARATIONS.md}{\emph{glossary and declaration index}}
 in \lean{docs/DECLARATIONS.md} links the numbered results to the Lean
 sources and records differences in the order of the arguments.
-For instance, Lemma~\ref{squares:orbit} follows the orbit of a right
-translation, whereas Lemma~\ref{squares:transport} expresses that action
-in coordinates at $z$. The corresponding results are
+In Lemma~\ref{squares:transport}, part~(a) follows the orbit of a right
+translation and part~(b) expresses that action in coordinates at $z$. The corresponding results are
 \lean{Loop.right_orbit} and \lean{Loop.displacement_shift_sq}.
 The file \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/SECTION6.md}{\lean{docs/SECTION6.md}} gives Lean statements and proofs
 for every numbered result in Section~\ref{sec:square}. In particular it
