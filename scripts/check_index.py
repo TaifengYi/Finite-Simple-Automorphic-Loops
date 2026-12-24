@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Link Appendix B to the proof sources and optionally check its names, examples and corollaries."""
+"""Match the preprint to the Lean sources and check the independent proofs."""
 import argparse
+import json
 from collections import Counter
 from pathlib import Path
 import re
@@ -11,7 +12,7 @@ DOCS = ROOT / "docs"
 OUTPUT = DOCS / "DECLARATIONS.md"
 RESULT = re.compile(r"\\begin\{(theorem|lemma|proposition|corollary|example)\}"
                     r"(?:\[[^\n]*\])?\\label\{([^}]+)\}")
-ROW = re.compile(r"^(?:\\ref\{([^}]+)\})? & \\lean\{(\w+)\} & (.*)\\\\$", re.M)
+INDEX = DOCS / "declarations.json"
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -46,7 +47,7 @@ def link(path, name):
     return f"[`Palomar.{name}`](../{path}#L{hits[0]})"
 
 
-def glossary(tex):
+def glossary(data):
     """Locate the definitions used by the glossary and check their applications."""
     sources = {
         "left": "Basic", "right": "Basic", "mlt": "Basic", "inn": "InnerAction",
@@ -54,8 +55,8 @@ def glossary(tex):
         "twist": "InnerRotation", "shiftInner": "OddTransport",
         "involutionSquares": "InnerSquare", "leftInner": "Diamond", "diamond": "Diamond",
     }
-    notation = tex.split(r"\subsection{Lean glossary}")[1].split(r"\subsection{Reading the index}")[0]
-    items = re.findall(r"(\$[^$\n]+\$) & \\lean\{(L\.(\w+)[ \w]*)\}", notation)
+    items = [(symbol, expr, expr.split()[0].removeprefix("L."))
+             for symbol, expr in data["glossary"].items()]
     require(len(items) == len(sources) and {n for _, _, n in items} == sources.keys(),
             "Check the twelve expressions in the notation table")
     lines = ["| Paper | Expression | Source |", "| --- | --- | --- |"]
@@ -73,23 +74,27 @@ def index():
     titles = numbers(tex)
     rows = {}
     names = []
-    current = None
-    for key, module, cells in ROW.findall(tex):
-        if key:
-            require(key in titles and key not in rows, f"Unexpected row {key}")
-            current = rows[key] = []
-        require(current is not None, "Missing initial result label")
-        entries = re.findall(r"\\lean\{([\w.]+)\}", cells)
-        require(entries, f"Missing declarations for {module}")
-        for name in entries:
-            names.append("Palomar." + name)
-            current.append(link(f"Palomar/{module}.lean", name))
+    data = json.loads(INDEX.read_text(encoding="utf-8"))
+    for key, modules in data["results"].items():
+        require(key in titles and key not in rows, f"Unexpected row {key}")
+        current = rows[key] = []
+        for module, entries in modules.items():
+            require(entries, f"Missing declarations for {module}")
+            for name in entries:
+                names.append("Palomar." + name)
+                current.append(link(f"Palomar/{module}.lean", name))
     require(list(rows) == list(titles) and len(rows) == 45, "Incomplete or reordered result list")
-    require(len(names) == 89, "Check the number of declarations in Appendix B")
+    require(len(names) == len(set(names)) == 93, "Check the number of distinct declarations")
+    require(titles["squares:transport"] == "Lemma 6.1" and titles["squares:shift"] == "Lemma 6.2"
+            and titles["squares:odd"] == "Lemma 6.3" and titles["squares:translations"] == "Theorem 6.6",
+            "Section 6 numbering changed")
     for key, name in [("intro:lagrange", "lagrange"), ("outlook:cauchy", "exists_elementOrder_eq_prime")]:
-        row = r"Corollary~\ref{" + key + r"} & \lean{Palomar.Loop." + name + "}"
-        require(tex.count(row) == 1, f"Missing or duplicated corollary entry for {key}")
-    table, checks = glossary(tex)
+        require(tex.count(r"\label{" + key + "}") == 1 and
+                ("#print axioms " + name) in (DOCS / "CONSEQUENCES.md").read_text(encoding="utf-8"),
+                f"Check the corollary entry for {key}")
+    for file in ("DIHEDRAL.md", "SECTION6.md", "EXAMPLES.md", "CONSEQUENCES.md"):
+        require(f"docs/{file}" in tex, f"Missing pointer to {file}")
+    table, checks = glossary(data)
     target = "finite_simple_automorphic_loop_is_group"
     doc = f"""# From the preprint to Lean
 
@@ -98,14 +103,18 @@ It uses {link("Palomar/Main.lean", "kinyon")}. Theorems 1.3 and 1.4 restate
 Proposition 3.3 and Theorem 6.6. The [separate Lean proofs](CONSEQUENCES.md) of Corollaries 1.2 and 8.1
 are `Palomar.Loop.lagrange` and `Palomar.Loop.exists_elementOrder_eq_prime`.
 
-Each link opens a declaration or a field used in the proof. Some rows give
-the ingredients of a written argument. See [Appendix B](Proof.pdf#page=32)
-for differences in hypotheses, intermediate identities and conclusions.
-For the two examples see [the separate Lean checks](EXAMPLES.md).
+The table links numbered results to declarations or fields used in their proofs.
+The [Section 6 proofs](SECTION6.md) give the statements in the notation of the
+revised paper, including both parts of Lemma 6.1. For Example 2.6 see
+[the alternating group calculation](EXAMPLES.md). For Example 2.7 and the
+counterexample to dropping simplicity in Lemma 6.3 see [the dihedral loops](DIHEDRAL.md).
+The same file proves the lower bound of six and verifies all 36 products in the relabelling.
 
-After `lake build Solution`, run `python3 scripts/check_index.py --lean`
-from the project root to check the source links, resolve the names and
-check the examples, the fixed subloop argument and both corollaries. To regenerate this file use `--write`.
+Run `python3 scripts/check_index.py` to compare the labels in [the paper](Proof.tex)
+with [the index data](declarations.json). Use `--write` to regenerate the links.
+Use `--section6` after building the [listed dependencies](SECTION6.md)
+to check the new proofs in isolation. After `lake build Solution`, use `--lean`
+for the index, supplementary proofs and both corollaries.
 
 ## Lean glossary
 
@@ -125,6 +134,41 @@ maximality of the stabilizer to establish the normalizer equality first. The
 """
     for key, links in rows.items():
         doc += f"| {titles[key]} | {'<br>'.join(links)} |\n"
+    doc += r"""
+## Reading the proofs
+
+* In Lemma 3.1 both products appear in the proof of `biaffine_simple`. In Lemma 5.1
+  the library first proves the normalizer equality by maximality. A fixed point
+  $x$ then has $L_x$ in the centralizer and hence in $H$, forcing $x=e$.
+  The [independent check](EXAMPLES.md) uses the paper's fixed subloop argument.
+* The two parts of Lemma 6.1 are in [SECTION6.md](SECTION6.md). The proof of
+  `orbit_at_pair` also handles negative powers. The auxiliary permutation
+  $\rho_i$ in Lemma 6.1(b) is the inverse of the corresponding permutation in
+  `InnerEven.lean`. The point identities of Lemma 6.2 appear together in
+  `shift_at_pair`. The proof of `shift_centralizes_rotations` uses the square
+  identity directly, without a simplicity assumption.
+* For Lemma 6.3 the library derives noncommutativity from nontrivial inversion,
+  simplicity and an involution distinct from the identity. See
+  `shift_odd_of_nontrivial_inversion` for the combined statement. The identity
+  in Proposition 6.4 follows by taking the inverse of `square_step_commutator`
+  and using `square_step_exchange`. See `exchange_at_pair` and `exchange_central`.
+* In Lemma 7.1 the library proves commutation before imposing $L_c^2=1$.
+  For Lemma 7.2 the existence of the rotation, the power formulas and injectivity
+  of $P$ give the bijection and order equality. Both divisibilities of Lemma 7.6
+  occur in `inverse_pair_coprime`.
+* In Appendix A, `Diamond.lean` proves the group laws for the auxiliary addition.
+  The field `Ternary.Laws.add_mem` supplies closure. Proposition A.12 includes the
+  one-element loop in its associativity statement. The paper then deduces order
+  two in the nontrivial case.
+
+## Finite group results
+
+| Result | Source |
+| --- | --- |
+| Baer–Suzuki | [BaerSuzuki.lean](../vendor/CFSG/GroupTheory/BaerSuzuki.lean) |
+| Glauberman's Z-star theorem | [ZStar.lean](../vendor/CFSG/LocalAnalysis/ZStar.lean) |
+| Feit–Thompson | [OddOrderTheorem.lean](../vendor/CFSG/FeitThompson/OddOrderTheorem.lean) |
+"""
     return doc, ["Palomar." + target, "Palomar.kinyon", *names], checks
 
 
@@ -142,6 +186,7 @@ def check_lean(source, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate docs/DECLARATIONS.md")
+    parser.add_argument("--section6", action="store_true", help="check the revised examples and Section 6")
     parser.add_argument("--lean", action="store_true", help="requires lake build Solution")
     args = parser.parse_args()
     doc, names, checks = index()
@@ -149,6 +194,25 @@ def main():
         OUTPUT.write_text(doc, encoding="utf-8")
     require(OUTPUT.read_text(encoding="utf-8") == doc, "Stale declaration links. Use --write.")
     print("Source links checked for Theorem 1.1, all 45 results and the 12 glossary entries.")
+    if args.section6 or args.lean:
+        for filename, namespace, expected in [
+            ("DIHEDRAL.md", "DihedralExamples", [
+                "smallest", "survey_table", "inverse_rows", "reflections", "fixed_row", "extension_at_six",
+                "overlapping_cosets", "product_failure", "automorphic", "kernel_normal",
+                "involution", "displacement", "square_apply", "shift_eq_square",
+                "gap_apply", "k_apply", "order_six", "order_sixteen"]),
+            ("SECTION6.md", "Loop", [
+                "shift_centralizes_rotations", "exchange_central", "squares_fix", "orbit_factor",
+                "shift_at_pair", "exchange_at_pair", "translation_squares",
+                "shift_odd_of_nontrivial_inversion", "orbit_at_pair", "coordinates_at_pair"]),
+        ]:
+            source = (DOCS / filename).read_text(encoding="utf-8")
+            blocks = re.findall(r"^```lean\n(.*?)^```$", source, re.S | re.M)
+            require(len(blocks) == 1, f"Expected one Lean block in {filename}")
+            require(not re.search(r"\b(sorry|admit|axiom|native_decide|ofReduceBool)\b", blocks[0]),
+                    f"Review proofs in {filename}")
+            check_lean(blocks[0], [f"Palomar.{namespace}.{n}" for n in expected])
+        print("Checked the dihedral loops and every numbered result in Section 6.")
     if args.lean:
         queries = "".join(f"#print axioms {n}\n" for n in names)
         check_lean("import Solution\n" + checks + "\n" + queries, names)
@@ -165,7 +229,7 @@ def main():
         require(len(proofs) == 1, "Expected one Lean file proving the two corollaries")
         check_lean(proofs[0], [f"Palomar.Loop.{n}" for n in
                                ("lagrange", "exists_elementOrder_eq_prime", "cauchy")])
-        print("Checked the glossary, index, both examples, fixed subloop proof and both corollaries.")
+        print("Checked the glossary, index, the additional examples, fixed subloop proof and both corollaries.")
 
 
 if __name__ == "__main__":

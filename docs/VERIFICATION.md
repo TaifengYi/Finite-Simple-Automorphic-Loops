@@ -141,21 +141,55 @@ The two compilers agree down to the exported proof data. Substituting the 4.37.0
 
 To compare the finite group sources with an existing AxiomMath/CFSG checkout containing [the pinned commit](https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0), run `python3 scripts/vendor_inventory.py /path/to/CFSG`. The inventory found 1,408 files unchanged, 282 adapted and two added. It also matched both licenses and the upstream third-party inventory.
 
-## Checking Appendix B, the examples and the corollaries
+## Checking the paper against Lean
 
-After building `Solution`, run `python3 scripts/check_index.py --lean` at the project root.
-The checker reads Appendix B, locates each name in its source file and compares the
-links with [the glossary and index](DECLARATIONS.md). Lean checks all twelve expressions
-in the glossary with the types of the loop, variables and automorphicity proof in scope.
-It prints the axioms of the 89 indexed declarations and both main entry points. It then checks
-[both examples and the fixed subloop proof of Lemma 5.1](EXAMPLES.md), followed by the
-[Lagrange and Cauchy corollaries](CONSEQUENCES.md). The corollaries import the
-main proof. These separate files are checked directly by Lean, outside the
-comparator run for Theorem 1.1. The permitted
-axioms are `propext`, `Classical.choice` and `Quot.sound`. Without `--lean` only
-the source links and the table coverage are checked. These checks cannot establish
-the mathematical correspondence between a prose statement and a Lean declaration.
-Appendix B discusses the cases where the formal proof uses different intermediate steps.
+After building `Solution`, run `python3 scripts/check_index.py --lean` from the project root.
+The script compares the labels in [Proof.tex](Proof.tex) with [declarations.json](declarations.json),
+locates the source lines and checks the [generated glossary and index](DECLARATIONS.md).
+It checks 12 glossary expressions, 93 distinct declarations across 45 numbered results and
+the two main entry points. It then checks the separate proofs for
+[the dihedral examples](DIHEDRAL.md), [Section 6](SECTION6.md),
+[the other examples and fixed subloop argument](EXAMPLES.md) and
+[the two corollaries](CONSEQUENCES.md).
+The permitted axioms are `propext`,
+`Classical.choice` and `Quot.sound`. The independent blocks live outside the library
+imported by `Solution`, and are checked separately from Comparator.
+
+Without options the script only checks sources, links and table coverage. Use `--write` to
+regenerate the index. To verify the new proofs without rebuilding the odd-order
+theorems, see [the shorter build and `--section6` command](SECTION6.md).
+The [index notes](DECLARATIONS.md#reading-the-proofs) describe differences in how the
+proofs are organized. Resolving names alone cannot establish equivalence of a prose
+argument and a formal statement.
+
+### Checks on the 34-page revision
+
+On 24 December 2026, a fresh build of `Solution` used Lean 4.37.0-rc2
+and local copies of the pinned dependency sources. This is the compiler
+specified by the Mathlib revision above. The independent statement passed
+`scripts/check_statement.py`. The SHA-256 digests of the new `Challenge` and
+`Solution` exports matched the recorded 4.37.0-rc2 digests above. The earlier
+Comparator runs remain the evidence for kernel replay.
+
+The full `scripts/check_index.py --lean` run checked 133 axiom reports.
+These covered the 93 indexed declarations, the two main entry points, 18
+checks for the dihedral construction, 10 for the statements in Section 6,
+seven for the other examples and fixed subloop argument, and three for
+the two corollaries. All were within the permitted axiom set. The dihedral
+checks include the minimum possible order and the identification of the
+six-element example with the multiplication table in Vojtěchovský’s survey.
+
+The source digest in the paper covers the original Lean files. The following
+digests identify the revised paper and the two separately checked files.
+A clean three-pass build reproduced the PDF byte for byte in the same TeX
+environment.
+
+| File | SHA-256 |
+| --- | --- |
+| [Proof.tex](Proof.tex) | `21a6b1266162b0e9cdfd343124e6b83c4f2d4206702736f740a57c08c3316cb0` |
+| [Proof.pdf](Proof.pdf) | `35736f1a600c27a5ff391930b5e574851f1883f97a060c13eb3903ca903eb709` |
+| [DIHEDRAL.md](DIHEDRAL.md) | `ed7f77401ccd3c995741c87c073cbad44c7b4c4e70d80e8c4b88757e125a249f` |
+| [SECTION6.md](SECTION6.md) | `6520cab6087bcf410589167f2bb4ca570932076029c8747ff138e06cd6f59f6a` |
 
 ## Papers and numerical checks
 

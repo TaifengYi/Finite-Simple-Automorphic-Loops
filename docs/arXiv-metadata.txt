@@ -5,7 +5,7 @@ Authors
 Yi Taifeng
 
 Abstract
-We prove Kinyon's conjecture that every finite simple automorphic loop is a group. In even order with nontrivial inversion, left translations by nonidentity involutions have order two. We find a nonidentity right translation of odd order commuting with all of them. Primitivity gives a regular normal subgroup of the multiplication group, forcing associativity. We treat odd order by Glauberman's $Z^*$-theorem and the Feit--Thompson theorem, and exponent two by a trilinear operation over $\mathbb{F}_2$. The Lagrange and Cauchy properties follow. The proof is formalized in Lean 4 without the classification of finite simple groups.
+A loop has an identity and unique left and right division, but multiplication need not be associative. In a group, any sequence of left and right multiplications that fixes the identity preserves products. Loops with this symmetry are called automorphic. Even a six-element automorphic loop can be nonassociative. We prove Kinyon's conjecture that every finite simple automorphic loop is a group. It follows that the theorems of Lagrange and Cauchy hold for all finite automorphic loops. A central step is to show that in a finite simple automorphic loop, $cc=e$ forces $c(cx)=x$ for every $x$. The proof is formalized in Lean 4 and avoids the classification of finite simple groups.
 
 Suggested primary category
 math.GR (Group Theory)
@@ -14,7 +14,7 @@ MSC 2020
 20N05 (Primary), 20B15, 20D20 (Secondary)
 
 Suggested comments
-36 pages. Includes a guide to the Lean 4 formalization and instructions for checking the proof.
+34 pages. Includes a guide to the Lean 4 formalization and instructions for checking the proof.
 
 TeX file
 Proof.tex

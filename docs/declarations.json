@@ -1,0 +1,339 @@
+{
+  "glossary": {
+    "$L_x$": "L.left x",
+    "$P_x$": "L.coreStep ha x",
+    "$R_x$": "L.right x",
+    "$\\tau_x$": "L.twist x",
+    "$G$": "L.mlt",
+    "$\\alpha_z$": "L.shiftInner c z",
+    "$H$": "L.inn",
+    "$\\{h_b\\mid b^2=e\\}$": "L.involutionSquares",
+    "$J$": "L.inversion ha",
+    "$A(x,y)$": "L.leftInner x y",
+    "$d_x$": "L.label ha x",
+    "$x+y$": "L.diamond x y"
+  },
+  "results": {
+    "base:primitive": {
+      "Simplicity": [
+        "Loop.simple_iff_normal"
+      ],
+      "InnerAction": [
+        "Loop.inn_maximal"
+      ]
+    },
+    "base:transport": {
+      "Inversion": [
+        "Loop.transport_mul"
+      ],
+      "Powers": [
+        "Loop.transport_power"
+      ]
+    },
+    "base:powers": {
+      "Powers": [
+        "Loop.power_add",
+        "Loop.commute_left_right_power"
+      ]
+    },
+    "base:inverse": {
+      "Inversion": [
+        "Loop.aaip",
+        "Loop.inversion_normalizes"
+      ]
+    },
+    "base:labels": {
+      "Labels": [
+        "Loop.label_equivariant",
+        "Loop.label_injective"
+      ],
+      "InnerUnique": [
+        "Loop.coreStep_injective"
+      ],
+      "DiagonalPower": [
+        "Loop.coreStep_power"
+      ]
+    },
+    "regular:nonabelian": {
+      "DiagonalDefects": [
+        "Diagonal.biaffine_simple"
+      ]
+    },
+    "regular:bracket": {
+      "Affine": [
+        "Loop.irreducible_defect"
+      ],
+      "AffineLie": [
+        "Affine.Laws.w2",
+        "Affine.Laws.vanishes"
+      ]
+    },
+    "regular:criterion": {
+      "Affine": [
+        "Loop.associative_of_regular_normal"
+      ]
+    },
+    "regular:centralizer": {
+      "Socle": [
+        "Loop.centralizer_eq_bot_of_normalized"
+      ],
+      "Radical": [
+        "normal_nonsolvable_of_nonabelian"
+      ]
+    },
+    "regular:parity": {
+      "Parity": [
+        "Loop.even_iff_involution"
+      ]
+    },
+    "regular:odd": {
+      "Isolated": [
+        "Loop.even_of_group_theorems"
+      ]
+    },
+    "tools:baer": {
+      "OddRotation": [
+        "odd_prime_inverted"
+      ]
+    },
+    "tools:paired": {
+      "InnerCommutator": [
+        "Paired.trivial_of_centralizer"
+      ]
+    },
+    "tools:group": {
+      "InnerSquare": [
+        "InvolutionDisplacement.centralizes"
+      ]
+    },
+    "inner:fixed": {
+      "InnerAction": [
+        "Loop.inn_normalizer",
+        "Loop.inn_normal_fixed",
+        "Loop.inn_normal_twoGroup"
+      ]
+    },
+    "inner:pair": {
+      "InnerAction": [
+        "Loop.labels_fix_product",
+        "Loop.involution_step"
+      ],
+      "InnerUnique": [
+        "Loop.commute_innerStep_iff"
+      ],
+      "InnerEven": [
+        "Loop.shift_pair_inverted"
+      ]
+    },
+    "inner:paired": {
+      "InnerRadical": [
+        "Loop.inn_abelian_sqrt",
+        "difference_factorization"
+      ]
+    },
+    "inner:radical": {
+      "InnerRadical": [
+        "Loop.inn_abelian_eq_bot",
+        "Loop.inn_normal_nonsolvable"
+      ]
+    },
+    "inner:rotation": {
+      "OddRotation": [
+        "Loop.exists_odd_rotation"
+      ],
+      "InnerRotation": [
+        "Loop.odd_inner_pair"
+      ]
+    },
+    "inner:product": {
+      "InnerRotation": [
+        "Loop.twist_factor",
+        "Loop.twist_conj",
+        "Loop.commute_twist_of_core"
+      ]
+    },
+    "squares:transport": {
+      "DiagonalDelta": [
+        "Loop.right_orbit"
+      ],
+      "InnerRectangle": [
+        "Loop.step_product_conj"
+      ],
+      "InnerEven": [
+        "Loop.displacement_shift_sq"
+      ]
+    },
+    "squares:shift": {
+      "InnerEven": [
+        "Loop.shift_difference_commutes"
+      ],
+      "ShiftOdd": [
+        "Loop.shift_commute_odd"
+      ]
+    },
+    "squares:odd": {
+      "ShiftOdd": [
+        "Loop.step_mul_step",
+        "Loop.shift_difference_odd"
+      ],
+      "Parity": [
+        "Loop.not_commutative_of_involution"
+      ]
+    },
+    "squares:exchange": {
+      "InnerShift": [
+        "Loop.square_step_commutator",
+        "Loop.square_step_exchange",
+        "Loop.square_step_centralizes"
+      ],
+      "InnerShiftOdd": [
+        "Loop.square_step_odd"
+      ]
+    },
+    "squares:group": {
+      "InnerSquare": [
+        "Loop.involutionSquares_normal",
+        "Loop.central_involutionSquares"
+      ]
+    },
+    "squares:translations": {
+      "InnerSquare": [
+        "Loop.left_square_of_involution"
+      ],
+      "InnerShift": [
+        "Loop.involution_right_sq"
+      ]
+    },
+    "coprime:commutation": {
+      "DiagonalDelta": [
+        "Loop.right_displacement_centralizes"
+      ]
+    },
+    "coprime:transport": {
+      "DiagonalQuotient": [
+        "Loop.step_quotient",
+        "Loop.exists_step_rotation"
+      ],
+      "DiagonalTransport": [
+        "Loop.shift_preserves_odd"
+      ]
+    },
+    "coprime:product": {
+      "InnerDirections": [
+        "Loop.coreStep_commuting_product"
+      ]
+    },
+    "coprime:orbit": {
+      "DiagonalTransport": [
+        "Loop.commute_right_shift",
+        "Loop.right_shift_power"
+      ]
+    },
+    "coprime:powers": {
+      "DiagonalTransport": [
+        "Loop.right_power_of_step_inverted",
+        "Loop.left_power_of_step_inverted"
+      ]
+    },
+    "coprime:mixed": {
+      "DiagonalPair": [
+        "Loop.inverse_pair_commutes"
+      ],
+      "DiagonalCoprime": [
+        "Loop.inverse_pair_coprime"
+      ]
+    },
+    "coprime:even": {
+      "DiagonalCoprime": [
+        "Loop.exists_right_centralizing_involutions"
+      ],
+      "InvolutionClosure": [
+        "Loop.associative_of_centralizing_involutions"
+      ]
+    },
+    "two:linear": {
+      "Diamond": [
+        "Loop.diamond_irreducible"
+      ],
+      "DiamondAction": [
+        "Loop.mul_diamond_squares"
+      ]
+    },
+    "two:triangle": {
+      "Minority": [
+        "Loop.edge_commutator_sq",
+        "Loop.left_commutator_sq"
+      ]
+    },
+    "two:line": {
+      "Line": [
+        "Loop.line_diamond",
+        "Loop.line_move"
+      ],
+      "LineAction": [
+        "Loop.line_conj",
+        "Loop.line_fixed_left_iff"
+      ]
+    },
+    "two:span": {
+      "TranslationSylow": [
+        "Loop.exists_involutive_translation"
+      ],
+      "TernaryLoop": [
+        "Loop.involutivePoints_span"
+      ]
+    },
+    "two:commute": {
+      "Sandwich": [
+        "Loop.left_commute_square_image",
+        "Loop.leftInner_fixes_square_image"
+      ]
+    },
+    "two:extension": {
+      "TernaryExtension": [
+        "Ternary.exists_trilinear"
+      ],
+      "TernaryLoop": [
+        "Loop.exists_ternary_laws"
+      ]
+    },
+    "two:identities": {
+      "TernaryExtension": [
+        "Ternary.Trilinear.laws"
+      ],
+      "TernaryLoop": [
+        "Loop.square_diamond_eq"
+      ]
+    },
+    "two:products": {
+      "Ternary": [
+        "Ternary.Laws.zero_comp"
+      ],
+      "TernaryProducts": [
+        "Ternary.Laws.left_left",
+        "Ternary.Laws.right_left",
+        "Ternary.Laws.right_right"
+      ]
+    },
+    "two:derivation": {
+      "TernaryProducts": [
+        "Ternary.Laws.derivation"
+      ]
+    },
+    "two:central": {
+      "TernaryLie": [
+        "Ternary.Laws.four_central"
+      ]
+    },
+    "two:kernel": {
+      "TernaryFixed": [
+        "Ternary.Laws.exists_fixed"
+      ]
+    },
+    "two:exponent": {
+      "ExponentTwo": [
+        "Loop.associative_of_inversion_eq_one"
+      ]
+    }
+  }
+}

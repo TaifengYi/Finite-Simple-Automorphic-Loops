@@ -6,11 +6,20 @@ This record includes repairs, proofs of previously compressed steps, improvement
 
 ## Main preprint
 
-[Every finite simple automorphic loop is a group](../Proof.pdf) presents the proof verified in Lean as Theorem 1.1. The result is the original Theorem 1. The preprint now uses numbered results and proofs, section-based equation numbers, a worked example in Section 2 and a guide to the Lean modules in Appendix B. The introductory Lagrange property is a consequence by the cited reduction of Chein, Kinyon, Rajah and Vojtěchovský. The principal formal statement concerns Kinyon's conjecture. Both the Lagrange and Cauchy properties have [separate Lean proofs](../CONSEQUENCES.md).
+[Every finite simple automorphic loop is a group](../Proof.pdf) presents the proof verified in Lean as Theorem 1.1. The result is the original Theorem 1. The preprint now uses numbered results and proofs, section-based equation numbers, two worked examples in Section 2 and a guide to the Lean modules in Appendix B. The introductory Lagrange property is a consequence by the cited reduction of Chein, Kinyon, Rajah and Vojtěchovský. The principal formal statement concerns Kinyon's conjecture. Both the Lagrange and Cauchy properties have [separate Lean proofs](../CONSEQUENCES.md).
 
 The simultaneous right translation of odd order is constructed in even order with nontrivial inversion. In Example 2.6 the special feature is the odd prime order of the product of the two displacements. The common kernel in the exponent-two argument belongs to the sums $D(a,b)+D(b,a)$.
 
-### Current preprint, 36 pages
+### Current preprint, 34 pages
+
+- The first mention of inversion gives its formula. Example 2.7 cites the minimum order in Vojtěchovský’s survey and identifies the six points with the entries of its table. The [Lean proof](../DIHEDRAL.md) establishes minimality and checks this identification.
+- Section 7 outlines the three steps from an odd rotation to a right translation commuting with every left translation at a loop involution.
+- The introduction begins with overlapping left cosets. Example 2.7 gives the multiplication on six points and computes $[h_b,t]=(B_0\ B_1\ B_2)$. Figure 3 on page 15 illustrates the two reflections whose product is this cycle. The example returns in Sections 5 and 8.
+- Lemma 6.1(a) describes the orbit of a right translation. The equation $s(zy)=z\,\xi(y)$ introduces the coordinates used in part (b). The numbering of the later results is unchanged.
+- The [order-16 example](../Proof.pdf#page=18) following Lemma 6.3 gives $|k_{bc}|=2$. Here $t$ exchanges $B_2$ and $B_6$ although their displacements are equal. This identifies the inference in the proof that needs injectivity.
+- Appendix B occupies page 32. The [glossary and index](../DECLARATIONS.md) link the statements to Lean. Separate proofs cover [the new examples](../DIHEDRAL.md) and [every numbered result in Section 6](../SECTION6.md). They use the original definitions and preserve the registered proof's import tree.
+
+### Previous preprint, 36 pages
 
 - Reference [8] cites the full Feit–Thompson paper, pp. 775–1029. The title now links to the [journal issue](https://msp.org/pjm/1963/13-3/index.xhtml). The earlier DOI covered only Chapter I, pp. 775–787.
 - Lemma 4.5 uses $\Sigma$ for its generating set. Lemma 6.5 explicitly takes $\Sigma=\{h_b\mid b^2=e\}$. The subgroup $K$ in Lemma 5.3 realizes the $K$ of Lemma 4.4. Other uses of $K$ in the exposition have been separated. The subspace in Lemma A.1 and the conjugates in Lemma 7.3 no longer share the notation $W$ with Lemma A.10.
