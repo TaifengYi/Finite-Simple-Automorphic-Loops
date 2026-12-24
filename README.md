@@ -2,7 +2,7 @@
 
 **Yi Taifeng** · Lean 4 · Apache-2.0
 
-**Palomar accepted and registered the Lean proof on 19 December 2026.** See [PALOMAR-2026-12-19-000073, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) for commit [`04cc39b12feb`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca).
+**Palomar registration.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
 
 **Main preprint** · [Every finite simple automorphic loop is a group](docs/Proof.pdf) · [Standalone LaTeX](docs/Proof.tex) · [Suggested arXiv fields](docs/arXiv-metadata.txt)
 
