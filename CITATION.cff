@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo preprint. To identify the registered Lean proof, also cite PALOMAR-2026-12-19-000073 v2."
+type: software
+title: "Every finite simple automorphic loop is a group"
+authors:
+  - family-names: Yi
+    given-names: Taifeng
+license: Apache-2.0
+repository-code: "https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops"
+url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=2"
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Every finite simple automorphic loop is a group"
+  authors:
+    - family-names: Yi
+      given-names: Taifeng
+  version: "2.0"
+  year: 2026
+  date-published: "2026-12-24"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25611646"
+  url: "https://doi.org/10.5281/zenodo.25611646"

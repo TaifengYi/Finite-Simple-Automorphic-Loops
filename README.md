@@ -1,12 +1,12 @@
 # Every finite simple automorphic loop is a group
 
-**Yi Taifeng** · Lean 4 · Apache-2.0
-
-**Palomar version 2.** The author submitted [commit `a3d887468a20`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/a3d887468a20c3aa04099a6d29ad50b4f922056a) as version 2 of PALOMAR-2026-12-19-000073 and reports that the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. **Public registration is pending.**
-
-**Palomar version 1.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
+**Yi Taifeng** · Lean 4 · Apache-2.0 · [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000073.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073)
 
 **Preprint** · [Standard PDF, 34 pages](docs/Proof.pdf) · [Compact PDF, 44 pages](docs/Proof-Compact.pdf) · [Standalone LaTeX](docs/Proof.tex) · [Suggested arXiv fields](docs/arXiv-metadata.txt)
+
+**Cite the preprint.** Yi Taifeng (2026). *Every finite simple automorphic loop is a group*. Version 2.0, Zenodo. [https://doi.org/10.5281/zenodo.25611646](https://doi.org/10.5281/zenodo.25611646)
+
+**Registered Lean proof.** Palomar registered [PALOMAR-2026-12-19-000073 v2](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=2) on 24 December 2026 at [commit `a3d887468a20`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/tree/a3d887468a20c3aa04099a6d29ad50b4f922056a). The proof passed mechanical verification and the automated editorial review identified no blocking problem. [Verification details](docs/VERIFICATION.md#palomar-verification-and-review)
 
 Theorem 1.1 settles Kinyon's conjecture. The paper gives the argument verified in Lean. Appendix B connects its sections to the formal proof. Both layouts put the AI Declaration after the abstract on page 1 and the checking commands on the last page. Page references below use the standard layout.
 
@@ -20,7 +20,7 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches use the same Lean proof sources as the version 2 submission. The [standard](docs/Proof.pdf) and [compact](docs/Proof-Compact.pdf) PDFs include later revisions to the exposition and layout.
+**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches and the [Zenodo archive](https://doi.org/10.5281/zenodo.25611646) use the same Lean sources as the registered version 2 proof. The archived paper includes later revisions to the exposition and layout.
 
 ## What Lean proves
 
@@ -39,6 +39,8 @@ The principal declaration is ``Palomar.finite_simple_automorphic_loop_is_group``
 **Trust boundary.** The proof has no admissions, added axioms or native decision procedure. The permitted axioms are ``propext``, ``Classical.choice`` and ``Quot.sound``. The separate [Challenge](Challenge.lean) contains exactly one deliberate ``sorry`` as a statement for Comparator. It imports only Mathlib. No proof module imports it. The type of the compared theorem is identical in the two files. The [configuration](comparator.json) permits only the three axioms above.
 
 ## Reproducing the checks
+
+To reproduce the registered proof, start from the [version 2 source](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/tree/a3d887468a20c3aa04099a6d29ad50b4f922056a) and use its pinned Lean 4.37.0-rc2 toolchain.
 
 Install [Elan](https://lean-lang.org/install/) and Git. The first build needs access to the pinned Git dependencies. From the project root, the minimal build is
 
@@ -70,6 +72,13 @@ lake comparator --paranoid
 Use ``python3 scripts/verify.py --registry --supplement`` to additionally require the compiler specified by the canonical Mathlib revision. This option checks version alignment locally. It does not contact a registry. The [verification record](docs/VERIFICATION.md) identifies the compiler selected in this copy and distinguishes the two local builds.
 
 The library contains the necessary group proofs as source. A first build may take considerable time and disk space. With the exact Mathlib toolchain, the optional command ``lake exe cache get`` fetches the Mathlib cache. A compiler with a different version must rebuild Mathlib. The default build excludes the separate comparison statement. A warning about its deliberate hole is expected only when building Challenge. Some imported third-party proofs use deprecated Mathlib names.
+
+<details>
+<summary>Earlier Palomar registration</summary>
+
+**Palomar version 1.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
+
+</details>
 
 ## How the proof works
 
