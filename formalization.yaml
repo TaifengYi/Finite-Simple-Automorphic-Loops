@@ -126,13 +126,13 @@ review:
     04cc39b12feba760a6bea477c0d56be02c996aca, the Lean proof passed
     mechanical verification. The automated editorial review identified no
     blocking problem. Palomar registered the entry on 19 December 2026.
-    No human peer review is claimed.
     https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1
-    The author submitted commit
-    a3d887468a20c3aa04099a6d29ad50b4f922056a as version 2 of
-    PALOMAR-2026-12-19-000073 and reports that the Lean proof passed
+    For version 2 of PALOMAR-2026-12-19-000073 at commit
+    a3d887468a20c3aa04099a6d29ad50b4f922056a, the Lean proof passed
     mechanical verification. The automated editorial review identified no
-    blocking problem. Public registration is pending.
+    blocking problem. Palomar registered version 2 on 24 December 2026.
+    https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=2
+    No human peer review is claimed.
 alignment:
   namespace: "Palomar"
   statements:
