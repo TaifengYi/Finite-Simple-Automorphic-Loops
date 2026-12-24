@@ -1,6 +1,8 @@
 # Verification of Kinyon's conjecture
 
-**Palomar registration.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
+**Palomar version 2.** The author submitted [commit `a3d887468a20`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/a3d887468a20c3aa04099a6d29ad50b4f922056a) as version 2 of PALOMAR-2026-12-19-000073 and reports that the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. **Public registration is pending.**
+
+**Palomar version 1.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
 
 The declaration is `Palomar.finite_simple_automorphic_loop_is_group`. It takes a finite loop, assumes automorphicity and simplicity, and gives a group on the same type with the same multiplication and identity. It covers all finite orders, including one.
 
@@ -13,7 +15,7 @@ On 15 December 2026, both builds of [Solution](../Solution.lean) passed local st
 | `main` | [4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) | [Accepted](verification/lean-4.37.0.json) | [Selected output](verification/axioms-4.37.0.txt) |
 | `palomar` | [4.37.0-rc2](https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc2) | [Accepted](verification/lean-4.37.0-rc2.json) | [Selected output](verification/axioms-4.37.0-rc2.txt) |
 
-Both branches use the same Lean proof sources and [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446). The `palomar` branch uses the [compiler pinned by Mathlib](https://github.com/leanprover-community/mathlib4/blob/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446/lean-toolchain). The two builds used separate build directories. The revised preprint and supplementary checks on `main` came after registration. Use the pinned commit above to reproduce the registered version.
+Both branches use the same Lean proof sources and [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446). The `palomar` branch uses the [compiler pinned by Mathlib](https://github.com/leanprover-community/mathlib4/blob/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446/lean-toolchain). The two builds used separate build directories. To reproduce either Palomar submission, check out the corresponding commit linked above and use its pinned toolchain. The [preprint revisions after the version 2 submission](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/compare/a3d887468a20c3aa04099a6d29ad50b4f922056a...195e887e9df9b2b1ccaf5a0af38b09d25cc01e8c) changed the exposition, layout and document checks. The Lean proof sources stayed the same.
 
 ## What to check first
 

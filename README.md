@@ -2,7 +2,9 @@
 
 **Yi Taifeng** · Lean 4 · Apache-2.0
 
-**Palomar registration.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
+**Palomar version 2.** The author submitted [commit `a3d887468a20`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/a3d887468a20c3aa04099a6d29ad50b4f922056a) as version 2 of PALOMAR-2026-12-19-000073 and reports that the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. **Public registration is pending.**
+
+**Palomar version 1.** For [version 1 of PALOMAR-2026-12-19-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) at commit [`04cc39b12feba760a6bea477c0d56be02c996aca`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca), the Lean proof passed mechanical verification. The automated editorial review identified no blocking problem. Palomar registered the entry on 19 December 2026.
 
 **Preprint** · [Standard PDF, 34 pages](docs/Proof.pdf) · [Compact PDF, 44 pages](docs/Proof-Compact.pdf) · [Standalone LaTeX](docs/Proof.tex) · [Suggested arXiv fields](docs/arXiv-metadata.txt)
 
@@ -18,7 +20,7 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). The branches share the same Lean proof sources. The [revised preprint](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/Proof.pdf) and additional checks on `main` postdate the registration.
+**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches use the same Lean proof sources as the version 2 submission. The [standard](docs/Proof.pdf) and [compact](docs/Proof-Compact.pdf) PDFs include later revisions to the exposition and layout.
 
 ## What Lean proves
 
