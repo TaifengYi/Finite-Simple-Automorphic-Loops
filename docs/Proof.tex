@@ -1,10 +1,20 @@
 % Copyright 2026 Yi Taifeng. Distributed under the Apache License, Version 2.0.
 % Standalone source. Run pdfLaTeX three times to resolve cross-references.
-\documentclass[11pt,a4paper,reqno]{amsart}
+% Define \CompactProof before input to use 10 pt and a 124 mm by 186 mm text area.
+\ifdefined\CompactProof
+  \PassOptionsToClass{10pt}{amsart}
+\else
+  \PassOptionsToClass{11pt}{amsart}
+\fi
+\documentclass[a4paper,reqno]{amsart}
+\ifdefined\CompactProof
+  \usepackage[centering,textwidth=124mm,textheight=186mm,headheight=14pt,headsep=6mm]{geometry}
+\else
+  \usepackage[hcentering,textwidth=156mm,top=27mm,bottom=28mm,headheight=14pt,headsep=7mm]{geometry}
+\fi
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[hcentering,textwidth=156mm,top=27mm,bottom=28mm,headheight=14pt,headsep=7mm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{microtype,booktabs,array,upquote}
 \usepackage{float}
@@ -50,12 +60,15 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
-\raggedbottom
+\flushbottom
+\ifdefined\CompactProof
+  \setlength{\parskip}{0pt plus 1.35pt}
+\fi
 \frenchspacing
 \title[Finite simple automorphic loops]{Every finite simple automorphic loop is a group}
 \author{Yi Taifeng}
 \subjclass[2020]{Primary 20N05. Secondary 20B15, 20D20}
-\keywords{Automorphic loop, primitive permutation group, involution, formal proof}
+\keywords{Automorphic loop, primitive permutation group, involution, Lean~4}
 \date{}
 
 \begin{document}
@@ -70,11 +83,20 @@ We prove Kinyon's conjecture that every finite simple automorphic
 loop is a group. It follows that the theorems of Lagrange and Cauchy
 hold for all finite automorphic loops. A central step is to show that in a finite simple automorphic loop,
 $cc=e$ forces $c(cx)=x$ for every $x$. The proof
-is formalized in Lean~4 and avoids the classification of finite simple
-groups.
+is formalized in Lean~4 and avoids the classification of finite~simple~groups.
 \end{abstract}
 
 \maketitle
+
+\vspace{-1.3\baselineskip}
+\begin{quotation}
+\small\noindent\textbf{AI Declaration.}
+The author made substantial use of GPT 6.3 Astra in Codex to develop the proof,
+formalize it in Lean~4, and draft and revise the manuscript. AI agents also
+checked individual arguments and calculations. The model had access to
+Visual Studio Code, Wolfram Alpha and Exa. The author takes full responsibility
+for the mathematics, code and text.
+\end{quotation}
 
 \section{Introduction}\label{sec:intro}
 
@@ -95,8 +117,8 @@ conjugations. Bruck and Paige~\cite{BP} studied loops in which every
 inner mapping preserves the product. Such loops are called
 \emph{automorphic}.
 
-This condition constrains the failure of associativity itself.
-For fixed $a,b$, the rule
+The condition constrains how associativity can fail.
+For fixed $a,b$,
 \[
                  (ab)\gamma(x)=a(bx)
 \]
@@ -113,7 +135,7 @@ posed this problem in~\cite[Problem~1.4]{JKNV}. Kinyon conjectured
 that the groups exhaust the possibilities~\cite[slide~25]{K}.
 
 \begin{theorem}[Kinyon's conjecture]\label{thm:main}
-Every finite simple automorphic loop is a group.
+Every finite simple automorphic loop is~a~group.
 \end{theorem}
 
 Every simple factor of a finite automorphic loop is therefore a
@@ -126,12 +148,17 @@ divides $|B|$.
 \end{corollary}
 
 \begin{proof}
-We induct on $|B|$. If $B$ is a group the result is classical.
-Otherwise choose a maximal proper normal subloop $B_0$. Both $B_0$ and $B/B_0$
-are automorphic~\cite{BP}, and the latter is a group by
-Theorem~\ref{thm:main}. For the quotient map $\pi$, the reduction
-of~\cite{CKRV} gives $|A|=|A\cap B_0|\,|\pi(A)|$.
-The two factors divide $|B_0|$ and $|B/B_0|$, respectively.
+We induct on $|B|$. If $B$ is simple, it is a group by Theorem~\ref{thm:main}
+and Lagrange's theorem applies. Otherwise take a nontrivial proper
+normal subloop $N$ of $B$ and write $\pi:B\to B/N$ for the quotient map.
+For $a\in A$, left multiplication by $a$ permutes $A$, and
+$\pi(ax)=\pi(a)$ if and only if $x\in N$. Thus the fibre of $\pi|_A$ over
+$\pi(a)$ is $a(A\cap N)$. Counting fibres as in~\cite{CKRV} gives
+\[
+ |A|=|A\cap N|\,|\pi(A)|,\qquad |B|=|N|\,|B/N|.
+\]
+Both $N$ and $B/N$ are smaller automorphic loops~\cite{BP}. By induction
+$|A\cap N|$ divides $|N|$ and $|\pi(A)|$ divides $|B/N|$, so $|A|$ divides $|B|$.
 \end{proof}
 
 \subsection{Background}
@@ -190,22 +217,20 @@ Let $Q$ be a finite simple automorphic loop of even order with $J\ne1$.
 If $c\in Q$ satisfies $cc=e$, then $L_c^2=R_c^2=1$.
 \end{theorem}
 
-This supplies the generators of $N$. Take all the $L_c$ with $cc=e$.
-The stabilizer $H=G_e$ permutes them by conjugation, so it normalizes
-$N$. Since $H$ is maximal in $G$ and $N$ moves $e$, we have $NH=G$
-and $N$ is normal. Section~\ref{sec:coprime} constructs a nonidentity
-right translation $R_x$ of odd order for which every commutator
-$[R_x,L_c]$ centralizes both factors. The order of the commutator must then divide both $|R_x|$ and $2$. Thus $R_x$ commutes with all of $N$.
+Let $N$ be generated by the $L_c$ with $cc=e$. The stabilizer $H=G_e$
+permutes these generators by conjugation, so it normalizes $N$. Since
+$H$ is maximal and $N$ moves $e$, we have $NH=G$ and $N$ is normal in $G$.
+Section~\ref{sec:coprime} constructs a nonidentity right translation $R_x$
+of odd order such that each $[R_x,L_c]$ centralizes both factors. The order of each commutator therefore divides both $|R_x|$ and $2$, so $R_x$ centralizes $N$.
 
-The two steps use the same action of $H$. Fix $c\ne e$ with $cc=e$.
-We associate to $c$ the product of two conjugates of inversion,
+Both steps use the action of $H$. For $c\ne e$ with $cc=e$, put
 \[
                     t=(L_cJL_c^{-1})J.
 \]
-This permutation determines $c$ uniquely. An inner mapping fixes $c$
+This product of two conjugates of inversion determines $c$ uniquely. An inner mapping fixes $c$
 precisely when it commutes with $t$. To prove Theorem~\ref{intro:square}
-we need only show that every $L_b^2$ with $bb=e$ fixes this \emph{one}
-point $c$. Indeed, these squares generate a normal subgroup of $H$,
+it suffices to show that every $L_b^2$ with $bb=e$ fixes~$c$.
+These squares generate a normal subgroup of $H$,
 so their common fixed points form a normal subloop. Once this
 subloop contains $c$, simplicity makes it all of $Q$.
 
@@ -239,6 +264,9 @@ the notation used in that argument.
 
 \begin{figure}[H]
 \centering
+\ifdefined\CompactProof
+  \tikzset{every picture/.style={scale=.84,transform shape}}
+\fi
 \begin{tikzpicture}[x=1mm,y=1mm,
  every node/.style={font=\small,align=center,inner sep=2pt},
  boxstep/.style={draw,thin,minimum height=11mm,minimum width=42mm},
@@ -337,8 +365,8 @@ multiplication, it preserves both divisions and satisfies
 \begin{lemma}[Two-point principle]\label{base:transport}
 Let $p,q\in G$ satisfy $p(e)=q(e)$. If $p(x)=q(x')$ and $p(y)=q(y')$,
 then $p(xy)=q(x'y')$, and likewise for both divisions. Moreover,
-$p(x^n)=q((x')^n)$ for every $n\in\mathbb Z$. In particular, two
-elements of $G$ agreeing at $e$ and $x$ agree on every power of $x$.
+$p(x^n)=q((x')^n)$ for every $n\in\mathbb Z$. In particular, elements of $G$
+that agree at $e$ and $x$ agree on all powers of~$x$.
 \end{lemma}
 
 \begin{proof}
@@ -839,7 +867,7 @@ Hence $|Q|$ is even.
 \end{proof}
 
 \begin{proposition}[Odd order]\label{regular:odd}
-A finite simple automorphic loop of odd order is a group.
+A finite simple automorphic loop of odd order is~a~group.
 \end{proposition}
 
 \begin{proof}
@@ -1053,8 +1081,9 @@ and any nonidentity $u\in I_t$.
 \centering\small
 \caption{Where the hypotheses enter the even case.}
 \label{tab:uses}
+\par\medskip
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}lp{105mm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.75\linewidth}@{}}
 \toprule
 Hypothesis & What it gives\\
 \midrule
@@ -1077,9 +1106,11 @@ divisibility argument in Lemma~\ref{coprime:mixed}.\\
 \begin{table}[H]
 \pdfbookmark[2]{Notation for Sections 5 to 7}{notation}
 \caption{Notation shared by Sections~\ref{sec:inner}--\ref{sec:coprime}.
-Here $cc=bb=e$ and $a=z/c$.}
+Here $cc=bb=e$ and~$a=z/c$.}
 \label{tab:notation}
+\par\medskip
 \centering\small
+\ifdefined\CompactProof\footnotesize\setlength{\tabcolsep}{3pt}\fi
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -1161,7 +1192,7 @@ and $J\ne1$. The identities hold in every automorphic loop.
 \begin{lemma}\label{inner:pair}
 Let $c$ be a loop involution. Then $t,h_c\in H$, $t^2=1$, and $t$ commutes
 with $L_c$ and $R_c$. Moreover, $R_c=tL_c$, $R_c^2=h_c$,
-and $C_H(t)$ is the stabilizer of $c$ in $H$.
+and $C_H(t)$ is the stabilizer of~$c$ in~$H$.
 
 For any loop involution $b$, put $u=P_b t\in H$ and $X={}^{L_c}u$.
 Then
@@ -1380,7 +1411,7 @@ on the $B$ row, and their product moves every point of that row.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=1mm,y=0.88mm, every node/.style={inner sep=1.7pt},
+\begin{tikzpicture}[x=.96mm,y=0.88mm, every node/.style={inner sep=1.7pt},
  ar/.style={-{Stealth[length=1.6mm,width=1.4mm]}},
  sw/.style={{Stealth[length=1.6mm,width=1.4mm]}-{Stealth[length=1.6mm,width=1.4mm]}}]
 \foreach \i/\offset in {t/0,p/47,g/94}{
@@ -1543,8 +1574,8 @@ of $P_d t$. Centralizing $I_t$ alone would leave this step unjustified.
 \subsection{Odd order of the commutator}
 If $k_z$ had even order, its cyclic subgroup would contain a unique
 involution $v$. Replacing $t$ by $tv$ would preserve all the odd
-rotations at $t$. We will produce one more, contradicting the fact
-that conjugate elements invert equally many odd-order elements.
+rotations at $t$. We will find an extra rotation at $tv$, although
+$t$ and $tv$ are conjugate and must invert equally many elements of odd~order.
 
 \begin{lemma}\label{squares:odd}
 Let $Q$ be a finite simple automorphic loop of even order with
@@ -1658,8 +1689,7 @@ keeping $t=P_c$ fixed.
 \draw[arr] (bc)--node[below] {$J$} (cb);
 \end{tikzpicture}
 \caption{On the left, both paths from $c'=\alpha_{bc}^{-1}(c)$
-end at $h_c(b)$, so $cc'=b\backslash h_c(b)$. On the right, inversion
-exchanges the two products.}
+end at $h_c(b)$, so $cc'=b\backslash h_c(b)$. On the right, inversion swaps the products.}
 \label{fig:exchange}
 \end{figure}
 
@@ -1791,8 +1821,8 @@ In particular $u(w)=w$.
 \begin{proof}
 Lemma~\ref{squares:transport}(b) gives $[\xi,u^2]=1$. Since $u$ has odd
 order, it is a power of $u^2$, so $[\xi,u]=1$. By \eqref{form:C2},
-$R_c\xi R_c^{-1}$ commutes with $X$. So does $s=uX$, by
-\eqref{form:I1}. Thus $\rho=sR_c\xi R_c^{-1}$ centralizes $X$.
+$R_c\xi R_c^{-1}$ commutes with $X$, as does $s=uX$ by~\eqref{form:I1}.
+Their product $\rho=sR_c\xi R_c^{-1}$ therefore commutes with~$X$.
 
 The permutation $\rho$ is the element $\rho_1\in H$ constructed in
 the proof of Lemma~\ref{squares:transport}(b). Lemma~\ref{inner:product} gives
@@ -2003,12 +2033,12 @@ involution by Theorem~\ref{squares:translations}.
 
 It suffices to follow the commutator at three points. Fixing $e$
 makes it an automorphism. Fixing $x$ and $y$ then makes it commute
-with both translations, so we can take powers in either entry.
+with both translations, allowing powers in either entry.
 
 \begin{lemma}\label{coprime:mixed}
 In any finite automorphic loop, if $x,y$ both have the inverse property, the order of $[R_x,L_y]$
-divides both $|R_x|$ and $|L_y|$. In particular $R_x$ and $L_y$ commute
-when their orders are coprime.
+divides both $|R_x|$ and $|L_y|$. Hence $R_x$ and $L_y$ commute
+if their orders are coprime.
 \end{lemma}
 
 \begin{proof}
@@ -2346,7 +2376,7 @@ of $H$ on vectors.
 \node[right] at (36,-7.5) {$\sigma_{a,b}$};
 \end{tikzpicture}
 \caption{The binary line through distinct nonzero $a,b$ and its
-image under $\sigma_{a,b}$. The middle arrow compares the two multiplications.}
+image under $\sigma_{a,b}$. The middle arrow compares the two products.}
 \label{fig:line}
 \end{figure}
 
@@ -2602,7 +2632,7 @@ are trilinear, so their equality extends to $V^3$, proving \eqref{form:E10}.
 
 We now set the loop aside. Proposition~\ref{two:kernel} will give a
 nonzero vector killed by every $d(a,b)$. The conditions we use here
-and in the final step correspond to \lean{Palomar.Ternary.Laws} in the formal proof.
+and in the final step correspond to \lean{Palomar.Ternary.Laws} in Lean.
 
 Let $V$ be a nonzero finite-dimensional vector space over $\mathbb F_2$,
 let $M$ be a spanning subset, and let $(a,b,x)\mapsto D(a,b)x$ be a
@@ -2657,10 +2687,9 @@ Here preservation means that images of members of $M$ belong to $M$.
 
 \begin{lemma}\label{two:products}
 If $a\in M$, then the product of any two operators $D$ with common
-argument $a$ vanishes. Explicitly,
+argument $a$ vanishes. Explicitly, for $\mu,\nu\in V$,
 \begin{equation*}
-  D(a,\mu)D(\nu,a)=D(a,\mu)D(a,\nu)=D(\mu,a)D(a,\nu)=D(\mu,a)D(\nu,a)=0
-  \qquad(\mu,\nu\in V).
+  D(a,\mu)D(\nu,a)=D(a,\mu)D(a,\nu)=D(\mu,a)D(a,\nu)=D(\mu,a)D(\nu,a)=0.
 \end{equation*}
 \end{lemma}
 
@@ -2924,35 +2953,37 @@ of this elementary abelian group, contrary to simplicity.
 \end{proof}
 
 \clearpage
+\raggedbottom
 \section{The formal proof}\label{sec:lean}
+
+\begin{center}
+\url{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops}
+\end{center}
 
 \subsection{Statement and scope}
 In \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/Solution.lean}{\lean{Solution.lean}} the statement of Theorem~\ref{thm:main} is
 \begin{center}
 \lean{Palomar.finite_simple_automorphic_loop_is_group}
 \end{center}
-It starts with a finite type, an identity and a binary operation.
-The hypotheses are the two identity laws, bijectivity of all
-translations, preservation of multiplication by the identity stabilizer
-and simplicity. Simplicity is expressed using invariant subsets
-containing the identity and closed under multiplication and both
-divisions. The resulting group structure has the given product and
-identity. The proof applies \lean{Palomar.kinyon} in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/Palomar/Main.lean}{\lean{Palomar/Main.lean}}.
+On a finite type the hypotheses give a two-sided identity, bijective
+translations, preservation of products by the identity stabilizer and
+simplicity. Simplicity means that the only subloops invariant under the
+stabilizer are the identity subloop and the entire loop. Subloops are
+closed under multiplication and both divisions. The proof applies
+\lean{Palomar.kinyon} in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/Palomar/Main.lean}{\lean{Palomar/Main.lean}}
+to obtain a group with the original multiplication and identity.
 
 \subsection{Following the argument}
-The \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/DECLARATIONS.md}{\emph{glossary and declaration index}}
-in \lean{docs/DECLARATIONS.md} links the numbered results to the Lean
-sources and records differences in the order of the arguments.
+The index in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/DECLARATIONS.md}{\lean{docs/DECLARATIONS.md}}
+links numbered results to Lean declarations and notes differences in proof order.
 In Lemma~\ref{squares:transport}, part~(a) follows the orbit of a right
 translation and part~(b) expresses that action in coordinates at $z$. The corresponding results are
 \lean{Loop.right_orbit} and \lean{Loop.displacement_shift_sq}.
 The file \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/SECTION6.md}{\lean{docs/SECTION6.md}} gives Lean statements and proofs
-for every numbered result in Section~\ref{sec:square}. In particular it
-identifies $s=R_{u(c)}R_c^{-1}$ with $uP_{cb}$ and extends the
-orbit formula from natural to integer powers.
+for every numbered result in Section~\ref{sec:square}. It identifies $s=R_{u(c)}R_c^{-1}$ with $uP_{cb}$ and extends the orbit formula
+to integer powers.
 
-For example, the library result used in Lemma~\ref{squares:odd}
-can be inspected after \lean{import Solution} with
+After \lean{import Solution}, inspect the result used in Lemma~\ref{squares:odd} with
 \begin{center}
 \texttt{\#check }\lean{Palomar.Loop.shift_difference_odd}
 \end{center}
@@ -2963,7 +2994,7 @@ Lemma~\ref{base:labels}, so $L_c\ne R_c$.
 The proof of \lean{Loop.shift_odd_of_nontrivial_inversion} in
 \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/SECTION6.md}{\lean{docs/SECTION6.md}} makes this deduction explicitly.
 
-\subsection{Independent checks}
+\subsection{Additional checks}
 The calculations in Example~\ref{base:A5} and the fixed subloop
 argument of Lemma~\ref{inner:fixed} are in \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/EXAMPLES.md}{\lean{docs/EXAMPLES.md}}.
 The file \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/DIHEDRAL.md}{\lean{docs/DIHEDRAL.md}} verifies Example~\ref{base:dihedral}
@@ -3002,11 +3033,12 @@ J.~L. Alperin and R.~Lyons,
 J. Algebra \textbf{19} (1971), 536--537.
 
 \bibitem{CFSG}
-AxiomMath, \href{https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0}{\emph{Classification of finite simple groups in Lean}},
-Lean source repository, revision \texttt{b74053fde8c0}.
-The selected sources include contributions from T.~Nie and the
-\href{https://github.com/Qiuzhen-CFSG/CFSG/tree/96b2a02085dc678f3e0a97b334c31ada599c55fd}{Qiuzhen-CFSG project},
-revision \texttt{96b2a02085dc}.
+AxiomMath, \emph{Classification of finite simple groups in Lean}, revision
+\href{https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0}{\texttt{b74053fde8c0}}.\\
+\url{https://github.com/AxiomMath/CFSG}\\
+Includes contributions from T.~Nie and the Qiuzhen-CFSG project, revision
+\href{https://github.com/Qiuzhen-CFSG/CFSG/tree/96b2a02085dc678f3e0a97b334c31ada599c55fd}{\texttt{96b2a02085dc}}.\\
+\url{https://github.com/Qiuzhen-CFSG/CFSG}
 
 \bibitem{Baer}
 R.~Baer,
@@ -3095,11 +3127,14 @@ unpublished manuscript.
 
 \section*{Checking the Lean proof}\label{sec:check}
 
-The main branch of \href{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops}{\lean{Finite-Simple-Automorphic-Loops}} uses Lean~4.37.0.
-The files \lean{lean-toolchain} and \lean{lake-manifest.json} specify the
-compiler and dependencies. The same sources were checked with
-Lean~4.37.0-rc2, the version specified by Mathlib at revision
-\lean{6111d4cc08ee}.
+The proof repository is
+\begin{center}
+\url{https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops}
+\end{center}
+The main branch uses Lean~4.37.0. The repository pins the compiler in
+\lean{lean-toolchain} and the dependencies in \lean{lake-manifest.json}.
+We also checked the same sources with Lean~4.37.0-rc2, the compiler
+specified by Mathlib at revision \lean{6111d4cc08ee}.
 
 \subsection*{Build and axiom check}
 With \href{https://lean-lang.org/install/}{Elan} and Git installed,
@@ -3142,10 +3177,5 @@ of the Lean sources computed by \lean{scripts/verify.py} is
 \begin{center}
 \small\lean{8dc5d4280a6dd4d7086255f6d01d8de0684abb41c18a7313165dd4aa62f3a325}
 \end{center}
-
-\subsection*{AI declaration}
-GPT 6.3 Astra had access to Visual Studio Code, Wolfram Alpha and Exa.
-GPT 6.3 Astra assisted substantially in Lean formalization, proof and
-manuscript writing. The author takes full responsibility for its contents.
 
 \end{document}

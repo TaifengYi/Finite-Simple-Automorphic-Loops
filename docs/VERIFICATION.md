@@ -162,7 +162,7 @@ The [index notes](DECLARATIONS.md#reading-the-proofs) describe differences in ho
 proofs are organized. Resolving names alone cannot establish equivalence of a prose
 argument and a formal statement.
 
-### Checks on the 34-page revision
+### Checks on the revised preprint
 
 On 24 December 2026, a fresh build of `Solution` used Lean 4.37.0-rc2
 and local copies of the pinned dependency sources. This is the compiler
@@ -179,15 +179,23 @@ the two corollaries. All were within the permitted axiom set. The dihedral
 checks include the minimum possible order and the identification of the
 six-element example with the multiplication table in Vojtěchovský’s survey.
 
-The source digest in the paper covers the original Lean files. The following
-digests identify the revised paper and the two separately checked files.
-A clean three-pass build reproduced the PDF byte for byte in the same TeX
-environment.
+The expanded proof of Corollary 1.2 counts the fibres of the quotient map
+and its restriction to the subloop. In [CONSEQUENCES.md](CONSEQUENCES.md),
+`Hom.card_eq_mul_kernel` uses the same bijection by left translation.
+The proof of `card_dvd_of_embedding` applies the count twice, then combines
+the induction hypotheses. The corollary is `Palomar.Loop.lagrange`.
+
+The paper records the Lean source digest. The two PDFs below use one LaTeX
+source. The standard layout has 34 pages and the compact layout has 44.
+A clean three-pass build reproduced each PDF byte for byte in the same
+TeX environment.
 
 | File | SHA-256 |
 | --- | --- |
-| [Proof.tex](Proof.tex) | `21a6b1266162b0e9cdfd343124e6b83c4f2d4206702736f740a57c08c3316cb0` |
-| [Proof.pdf](Proof.pdf) | `35736f1a600c27a5ff391930b5e574851f1883f97a060c13eb3903ca903eb709` |
+| [Proof.tex](Proof.tex) | `8df92aafe3078e9ea8a784fa25e0f819ba14e1a689c9252b18e46bbab6c4fafa` |
+| [Proof.pdf](Proof.pdf) | `e67c8b0eba91ff207d4da48ae352524832fef402c1424533079170e5c88dd00e` |
+| [Proof-Compact.pdf](Proof-Compact.pdf) | `e2b816bcb16da60e5a725ce8d0c1888b80a9d37ff50ce1fd8b5bf68a55fa5875` |
+| [CONSEQUENCES.md](CONSEQUENCES.md) | `a54c12355bdd84cae32635b4eb3fecce44e0c7e961123745f03239519640d0f5` |
 | [DIHEDRAL.md](DIHEDRAL.md) | `ed7f77401ccd3c995741c87c073cbad44c7b4c4e70d80e8c4b88757e125a249f` |
 | [SECTION6.md](SECTION6.md) | `6520cab6087bcf410589167f2bb4ca570932076029c8747ff138e06cd6f59f6a` |
 
@@ -202,7 +210,7 @@ python3 scripts/check_audit.py
 
 To make an archive with only `Proof.tex`, add `--arxiv-source Kinyon-arXiv-source.tar.gz` to the first command. Choose a path that does not already exist. This is a local packaging step. The bibliography is part of the source and no BibTeX run is required. The [suggested arXiv metadata](arXiv-metadata.txt) is separate. The paper checker compares its title, author and abstract with the TeX file, and its page count with the PDF when PDF checks are enabled. To compile just the preprint, copy `docs/Proof.tex` to an empty directory and run `pdflatex -no-shell-escape -halt-on-error Proof.tex` three times there.
 
-- The [paper check](../scripts/check_papers.py) checks the main preprint's numbering, references, statement and proof counts, bibliography and source digest. It also checks that the proof diagram, both examples and the tables of hypotheses and notation precede Theorem 6.6 and that the proof of Theorem 1.1 closes before the two appendices. It checks the earlier manuscript's numbered items and compares its table data with the GAP inputs. With `--readback` it reads the supplied PDFs with Poppler's `pdftotext`. With `--build` it runs pdfLaTeX three times per paper in a temporary directory with shell escape disabled, checks references, formatting warnings and code extraction, and verifies that the instructions and AI declaration appear on the last page. Add `--output new-directory` to keep the PDFs. The local run used TeX Live 2025 with amsart, Latin Modern, mathtools, booktabs, microtype, upquote, TikZ, float and the other packages in the preambles, including mathpazo and titlesec for the earlier documents, and Poppler 25.03.0. Font and package versions can change the PDF bytes.
+- The [paper check](../scripts/check_papers.py) checks the main preprint's numbering, references, statement and proof counts, bibliography and source digest. It also checks that the proof diagram, both examples and the tables of hypotheses and notation precede Theorem 6.6 and that the proof of Theorem 1.1 closes before the two appendices. It checks the earlier manuscript's numbered items and compares its table data with the GAP inputs. With `--readback` it reads the supplied PDFs with Poppler's `pdftotext`. With `--build` it runs pdfLaTeX three times per paper in a temporary directory with shell escape disabled, checks references, formatting warnings and code extraction, and checks the placement of the declaration and instructions. In both layouts of the preprint, the AI Declaration follows the abstract on page 1, Appendix B occupies one page and the final page contains the Lean commands. The check also verifies that the project address and the two repository addresses in reference [3] are visible in print. The two earlier documents retain their original placement of the declaration. Add `--output new-directory` to keep the PDFs. The local run used TeX Live 2025 with amsart, Latin Modern, mathtools, booktabs, microtype, upquote, TikZ, float and the other packages in the preambles, including mathpazo and titlesec for the earlier documents, and Poppler 25.03.0. Font and package versions can change the PDF bytes.
 - The [audit script](../scripts/check_audit.py) replays four GAP scripts and two Python calculations. GAP 4.14.0 with CTblLib 1.3.11 reproduced all six stored transcripts together with Python. Use `GAP=/path/to/gap` to select a specific GAP executable. The [reconstructed companion](audit/Automorphic_Loops_Certificates.g) covers all 18 rows of Table 6 and all 13 non-order witnesses. The table inputs, computational evidence and [correction record](audit/REVISION.md) can be read separately. These replays do not check every argument or reference in the paper.
 
 ## Palomar verification and review
