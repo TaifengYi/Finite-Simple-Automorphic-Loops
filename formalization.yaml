@@ -122,7 +122,11 @@ review:
     manuscript. See docs/MANUSCRIPT.md for qualifications and independent
     calculations. The proof and independent statement passed local
     comparison and six kernel checks. See docs/VERIFICATION.md.
-    No human peer review or Palomar review is claimed.
+    Palomar accepted and registered the Lean proof on 19 December 2026
+    as PALOMAR-2026-12-19-000073, version 1, at commit
+    04cc39b12feba760a6bea477c0d56be02c996aca.
+    The automated review recorded no warnings. No human peer review is claimed.
+    https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1
 alignment:
   namespace: "Palomar"
   statements:

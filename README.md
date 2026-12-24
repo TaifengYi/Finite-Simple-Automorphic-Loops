@@ -2,6 +2,8 @@
 
 **Yi Taifeng** · Lean 4 · Apache-2.0
 
+**Palomar accepted and registered the Lean proof on 19 December 2026.** See [PALOMAR-2026-12-19-000073, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=1) for commit [`04cc39b12feb`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/commit/04cc39b12feba760a6bea477c0d56be02c996aca).
+
 **Main preprint** · [Every finite simple automorphic loop is a group](docs/Proof.pdf) · [Standalone LaTeX](docs/Proof.tex) · [Suggested arXiv fields](docs/arXiv-metadata.txt)
 
 Theorem 1.1 settles Kinyon's conjecture. The paper gives the argument verified in Lean. Appendix B connects its sections to the formal proof. The last page gives the checking commands and the AI declaration.
@@ -16,7 +18,7 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Verified locally.** Comparator accepted the statement, the axioms and all six kernel checks on Lean 4.37.0 and on the compiler selected by the pinned Mathlib revision. The `main` branch uses Lean 4.37.0. The `palomar` branch uses Lean 4.37.0-rc2 to align exactly with that revision of Mathlib. The only file that differs is `lean-toolchain`. No submission has been made.
+**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). The branches share the same Lean proof sources. The [revised preprint](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/blob/main/docs/Proof.pdf) and additional checks on `main` postdate the registration.
 
 ## What Lean proves
 
@@ -100,13 +102,13 @@ The article consists of the single file [Proof.tex](docs/Proof.tex). It uses the
 python3 scripts/check_papers.py --readback --build --arxiv-source Kinyon-arXiv-source.tar.gz
 ```
 
-The archive contains only `Proof.tex`. The [metadata](docs/arXiv-metadata.txt) can be copied into the submission form separately. The command works locally and makes no submission. The Lean project, the earlier manuscript, its revision note and the numerical checks remain separate. See the [verification instructions](docs/VERIFICATION.md#papers-and-numerical-checks) for the tools needed.
+The archive contains only `Proof.tex`. The [metadata](docs/arXiv-metadata.txt) can be copied into the submission form separately. This command creates the archive locally for an arXiv upload. The Lean project, the earlier manuscript, its revision note and the numerical checks remain separate. See the [verification instructions](docs/VERIFICATION.md#papers-and-numerical-checks) for the tools needed.
 
 ## Sources, responsibility and license
 
 The problem comes from Johnson, Kinyon, Nagy and Vojtěchovský, [Problem 1.4](https://arxiv.org/abs/1006.3886), and [Kinyon's 2015 Durham lecture](https://www.maths.dur.ac.uk/events/Meetings/LMS/2015/PGTS15/talks/0663kiny.pdf), slide 25. The [structure theory](https://arxiv.org/abs/1210.1642) motivates the inversion and multiplication group arguments. The auxiliary law follows Jedlička, Kinyon and Vojtěchovský, [§6](https://arxiv.org/abs/0810.1065). The earlier [commutative solvability theorem](https://arxiv.org/abs/1111.7138) supplies background. All loop arguments needed here are proved in Lean. See [formalization.yaml](formalization.yaml) for the source relationships. Priority and novelty have not been established.
 
-Yi Taifeng is the project author and responsible maintainer. Proof components and manuscript calculations were checked in parallel by AI agents. There has been no separate human peer review or Palomar review of this package. It has not been submitted.
+Yi Taifeng is the project author and responsible maintainer. Proof components and manuscript calculations were checked in parallel by AI agents.
 
 The project is licensed under [Apache-2.0](LICENSE). Credit for the incorporated group proofs belongs to their respective contributors. See [NOTICE](NOTICE) and [vendor/PROVENANCE.md](vendor/PROVENANCE.md).
 
