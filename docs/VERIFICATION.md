@@ -196,9 +196,9 @@ TeX environment.
 
 | File | SHA-256 |
 | --- | --- |
-| [Proof.tex](Proof.tex) | `8df92aafe3078e9ea8a784fa25e0f819ba14e1a689c9252b18e46bbab6c4fafa` |
-| [Proof.pdf](Proof.pdf) | `e67c8b0eba91ff207d4da48ae352524832fef402c1424533079170e5c88dd00e` |
-| [Proof-Compact.pdf](Proof-Compact.pdf) | `e2b816bcb16da60e5a725ce8d0c1888b80a9d37ff50ce1fd8b5bf68a55fa5875` |
+| [Proof.tex](Proof.tex) | `6151bb78f34659ffd7ff29d5e49d4ee6dd080c8d9d07c0eef24ba25d81f6db65` |
+| [Proof.pdf](Proof.pdf) | `0af552ce41dfa1667575033625bc19599e815659ea311ffe857824e21d9d8f92` |
+| [Proof-Compact.pdf](Proof-Compact.pdf) | `aa711add41b2dfe5eda20c4019340fb5855384468a9c8311951c970ff6e0a892` |
 | [CONSEQUENCES.md](CONSEQUENCES.md) | `a54c12355bdd84cae32635b4eb3fecce44e0c7e961123745f03239519640d0f5` |
 | [DIHEDRAL.md](DIHEDRAL.md) | `ed7f77401ccd3c995741c87c073cbad44c7b4c4e70d80e8c4b88757e125a249f` |
 | [SECTION6.md](SECTION6.md) | `6520cab6087bcf410589167f2bb4ca570932076029c8747ff138e06cd6f59f6a` |
