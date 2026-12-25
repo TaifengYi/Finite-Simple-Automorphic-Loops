@@ -4,7 +4,7 @@
 
 **Preprint** · [Standard PDF, 34 pages](docs/Proof.pdf) · [Compact PDF, 44 pages](docs/Proof-Compact.pdf) · [Standalone LaTeX](docs/Proof.tex) · [Suggested arXiv fields](docs/arXiv-metadata.txt)
 
-**Cite the preprint.** Yi Taifeng (2026). *Every finite simple automorphic loop is a group*. Version 2.0, Zenodo. [https://doi.org/10.5281/zenodo.25611646](https://doi.org/10.5281/zenodo.25611646)
+**Cite the preprint.** Yi Taifeng (2026). *Every finite simple automorphic loop is a group*. Version 3.0, Zenodo. [https://doi.org/10.5281/zenodo.25629085](https://doi.org/10.5281/zenodo.25629085)
 
 **Registered Lean proof.** Palomar registered [PALOMAR-2026-12-19-000073 v2](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000073&version=2) on 24 December 2026 at [commit `a3d887468a20`](https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops/tree/a3d887468a20c3aa04099a6d29ad50b4f922056a). The proof passed mechanical verification and the automated editorial review identified no blocking problem. [Verification details](docs/VERIFICATION.md#palomar-verification-and-review)
 
@@ -22,7 +22,9 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches and the [Zenodo archive](https://doi.org/10.5281/zenodo.25611646) use the same Lean sources as the registered version 2 proof. The archived paper includes later revisions to the exposition and layout. The GitHub PDFs also describe the author’s checks on page 1, cite [Proposition 7.3](https://arxiv.org/pdf/1210.1642#page=18) beside Theorem 1.3 and link to the Palomar entry in Appendix B.
+**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches use the same Lean sources as the proof registered by Palomar as version 2.
+
+**Preprint version 3.0.** The AI declaration on page 1 describes the author’s checks of the proof structure and citations. The introduction credits [Proposition 7.3](https://arxiv.org/pdf/1210.1642#page=18) beside Theorem 1.3, and Appendix B links to the Palomar entry. The mathematical results and Lean sources are unchanged from [Zenodo version 2.0](https://doi.org/10.5281/zenodo.25611646).
 
 ## What Lean proves
 
