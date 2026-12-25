@@ -15,10 +15,9 @@ preferred-citation:
   authors:
     - family-names: Yi
       given-names: Taifeng
-  version: "2.0"
+  version: "3.0"
   year: 2026
-  date-published: "2026-12-24"
   publisher:
     name: Zenodo
-  doi: "10.5281/zenodo.25611646"
-  url: "https://doi.org/10.5281/zenodo.25611646"
+  doi: "10.5281/zenodo.25629085"
+  url: "https://doi.org/10.5281/zenodo.25629085"
