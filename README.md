@@ -22,7 +22,7 @@ A loop has a two-sided identity and unique left and right division. Its multipli
 | Consult the earlier local descent argument | [Manuscript](docs/LocalDescent.pdf) · [LaTeX](docs/LocalDescent.tex) · [GAP calculations](docs/audit/Automorphic_Loops_Certificates.g) |
 | Trace corrections to the original | [Revision note](docs/Errata.pdf) · [LaTeX](docs/Errata.tex) · [Audit](docs/MANUSCRIPT.md) · [Changes by section](docs/audit/REVISION.md) |
 
-**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches and the [Zenodo archive](https://doi.org/10.5281/zenodo.25611646) use the same Lean sources as the registered version 2 proof. The archived paper includes later revisions to the exposition and layout. The GitHub PDFs cite [Proposition 7.3](https://arxiv.org/pdf/1210.1642#page=18) both after Theorem 1.3 and in Section 3.
+**Local verification.** The statement comparison, axiom check and all six kernel checks passed on both Lean 4.37.0 (`main`) and Lean 4.37.0-rc2 (`palomar`). Both branches and the [Zenodo archive](https://doi.org/10.5281/zenodo.25611646) use the same Lean sources as the registered version 2 proof. The archived paper includes later revisions to the exposition and layout. The GitHub PDFs also describe the author’s checks on page 1, cite [Proposition 7.3](https://arxiv.org/pdf/1210.1642#page=18) beside Theorem 1.3 and link to the Palomar entry in Appendix B.
 
 ## What Lean proves
 
@@ -134,4 +134,4 @@ Yi Taifeng is the project author and responsible maintainer. Proof components an
 
 The project is licensed under [Apache-2.0](LICENSE). Credit for the incorporated group proofs belongs to their respective contributors. See [NOTICE](NOTICE) and [vendor/PROVENANCE.md](vendor/PROVENANCE.md).
 
-**AI Declaration.** The author made substantial use of GPT 6.3 Astra in Codex to develop the proof, formalize it in Lean 4, and draft and revise the manuscript. AI agents also checked individual arguments and calculations. The model had access to Visual Studio Code, Wolfram Alpha and Exa. The author takes full responsibility for the mathematics, code and text.
+**AI Declaration.** The author used GPT 6.3 Astra in Codex extensively to develop the proof, formalize it in Lean 4, and draft and revise the manuscript. AI agents checked arguments and calculations. The model had access to Visual Studio Code, Wolfram Alpha and Exa. The author has verified the proof structure and the citations in the manuscript and takes full responsibility for the mathematics, code and text.

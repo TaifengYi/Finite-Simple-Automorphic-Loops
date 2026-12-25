@@ -27,11 +27,11 @@ PAPERS = ("Proof", "LocalDescent", "Errata")
 COMPACT = "Proof-Compact"
 PROJECT_URL = "https://github.com/TaifengYi/Finite-Simple-Automorphic-Loops"
 PREPRINT_DISCLOSURE = (
-    "The author made substantial use of GPT 6.3 Astra in Codex to develop the proof, "
-    "formalize it in Lean 4, and draft and revise the manuscript. AI agents also "
-    "checked individual arguments and calculations. The model had access to "
-    "Visual Studio Code, Wolfram Alpha and Exa. The author takes full responsibility "
-    "for the mathematics, code and text."
+    "The author used GPT 6.3 Astra in Codex extensively to develop the proof, formalize it "
+    "in Lean 4, and draft and revise the manuscript. AI agents checked arguments and "
+    "calculations. The model had access to Visual Studio Code, Wolfram Alpha and Exa. The "
+    "author has verified the proof structure and the citations in the manuscript and takes "
+    "full responsibility for the mathematics, code and text."
 )
 DISCLOSURE = (
     "GPT 6.3 Astra had access to Visual Studio Code, Wolfram Alpha and Exa. "
@@ -222,6 +222,7 @@ def check_pdf(pdf: Path, commands: list[str]) -> None:
                 "Check the introduction, minimum order, Lemma 6.1 and Sections 6 and 7")
         appendix = [p for p in pages if "Appendix B. The formal proof" in p]
         require(len(appendix) == 1 and all(t in appendix[0] for t in (
+            "Palomar registry", "PALOMAR-2026-12-19-000073",
             "docs/DECLARATIONS.md", "docs/SECTION6.md", "docs/DIHEDRAL.md",
             "Group theory inputs.", "Supplement.lean", PROJECT_URL, "Additional checks."
         )), "Appendix B must fit on a single page with its repository links")
